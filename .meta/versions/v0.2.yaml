@@ -43,8 +43,8 @@ phase: merged
 title: null
 prd_locked: true
 impl_locked: true
-docs_commit: null
-code_base: null
+docs_commit: 93260177fa92405dbdd41f80cc23b552b040577d
+code_base: 6748e33f25e1fdf8b7178b6c8062c386a6125671
 code_result: 6748e33f25e1fdf8b7178b6c8062c386a6125671
 confirmed_plan:
   operations:
@@ -1582,7 +1582,9 @@ confirmed_plan:
         按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
   input_fingerprint: 609f1b9b1a6cd47df1b8a06761bda9bb8c46ec04322cd13217e23b92b9fcc396
   conflict_policy: use-version
-revert_anchor: null
+revert_anchor:
+  docs_ref: refs/tags/ait/v0.2
+  code_result: 6748e33f25e1fdf8b7178b6c8062c386a6125671
 recovery_journal: null
 historical_anchor_repairs:
   []
