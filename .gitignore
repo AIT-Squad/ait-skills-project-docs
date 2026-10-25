@@ -1,0 +1,4 @@
+versions/*/state.md
+.meta/snapshots/
+.ait/
+.meta/config.local.yaml
