@@ -1,0 +1,26 @@
+id: chg-004
+version: v0.1
+type: MODIFY
+target: fsd/[FSD]-ait-skill#[FSD]-ait-skill:takeover
+author: system
+date: 2026-10-25T08:46:26.893Z
+message: fsd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:3a6fda792c129860d00005b0b14594d71b1d833f980bd02cb6f7a05d264fa849
+base_content: null
+new_content: |-
+  <!-- @id:[FSD]-ait-skill:takeover -->
+  ## takeover Python 历史 project-docs 接管
+
+  ### 功能描述
+
+  在既有 Python AIT 管理的项目上使用 Node `ait-core` 继续开发，保留历史规格、索引、图、版本元数据和双仓 Git 历史。
+
+  ### 能力契约
+
+  - 接管前执行只读检查并报告骨架、索引、图和 wrapper 状态。
+  - 接管过程不直接重写历史 PRD/FSD/TDD 或 baseline。
+  - 接管后可以创建新 Node 版本并继续进行 PRD/FSD/TDD、codegen、验收和合入。
+  - 对无法读取或损坏的历史数据返回稳定诊断，不把损坏状态当成空项目。

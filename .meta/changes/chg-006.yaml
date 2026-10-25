@@ -1,0 +1,37 @@
+id: chg-006
+version: v0.1
+type: MODIFY
+target: fsd/[FSD]-ait-skill#[FSD]-ait-skill:orchestration
+author: system
+date: 2026-10-25T08:46:26.893Z
+message: fsd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:3a6fda792c129860d00005b0b14594d71b1d833f980bd02cb6f7a05d264fa849
+base_content: null
+new_content: >-
+  <!-- @id:[FSD]-ait-skill:orchestration -->
+
+  ## orchestration Skill 编排与生成收口
+
+
+  ### 功能描述
+
+
+  保留 Skill 层的讨论、上下文读取、隔离 codegen agent 和目标文件边界，并适配 Node core 的 memory/file delivery、generation receipt、verify 和 guard
+  接口。
+
+
+  ### 能力契约
+
+
+  - create 前先取得讨论背景和 context token；写入使用同一意图。
+
+  - codegen prepare 后读取完整 bundle，校验 bytes/SHA-256，再派生只接收 bundle 的生成 agent。
+
+  - 生成完成后登记 generation receipt，执行 acceptance 和 receipt verify，再进入 version confirm/merge。
+
+  - 每次实际工具写入前调用 Node guard；Skill 负责执行 block 决定。
+
+  - Skill 自身不修改 `project-docs/docs`、`versions`、`.meta`，不创建业务代码。

@@ -1,0 +1,30 @@
+id: chg-002
+version: v0.1
+type: MODIFY
+target: fsd/[FSD]-ait-skill#[FSD]-ait-skill
+author: system
+date: 2026-10-25T08:46:26.893Z
+message: fsd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:3a6fda792c129860d00005b0b14594d71b1d833f980bd02cb6f7a05d264fa849
+base_content: null
+new_content: >-
+  <!-- @id:[FSD]-ait-skill -->
+
+  ## ait-skill Node 迁移功能分解根
+
+
+  ### 功能范围
+
+
+  将现有 Claude AIT Skill 从 Python CLI 运行时迁移到 Node 版 `ait-core`，保留 Skill 的规格驱动编排能力，并通过可验证的项目
+  wrapper、历史数据接管、生成收口和分发验收形成稳定的宿主层。
+
+
+  ### 能力边界
+
+
+  本 FSD 只定义 Skill 对 Node core 的接入和分发契约，不实现 `ait-core` 内部的规格索引、版本门禁、SpecGraph、生成回执或 Git 合入算法；这些能力由 Node 包提供。Skill
+  负责路由、讨论、bundle 校验、隔离生成 agent 和宿主工具边界。

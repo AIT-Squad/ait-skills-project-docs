@@ -1,0 +1,246 @@
+version: 1
+scope: version
+version_name: v0.1
+based_on_hash: null
+status: merged
+chunks:
+  - id: "[PRD]-ait-skill:node_runtime"
+    file: prd/[PRD]-ait-skill
+    heading: Node AIT 运行时接管
+    level: 2
+    action: add
+    state: committed
+    commit_id: c1
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:d7349884f191bfb293c33f1e6399edcb87f997db3afe7f4782a6938ca36d3ef4
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill"
+    file: fsd/[FSD]-ait-skill
+    heading: ait-skill Node 迁移功能分解根
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:3a6fda792c129860d00005b0b14594d71b1d833f980bd02cb6f7a05d264fa849
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:runtime"
+    file: fsd/[FSD]-ait-skill
+    heading: runtime Node 运行时与安装
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:3a6fda792c129860d00005b0b14594d71b1d833f980bd02cb6f7a05d264fa849
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:takeover"
+    file: fsd/[FSD]-ait-skill
+    heading: takeover Python 历史 project-docs 接管
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:3a6fda792c129860d00005b0b14594d71b1d833f980bd02cb6f7a05d264fa849
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:wrapper"
+    file: fsd/[FSD]-ait-skill
+    heading: wrapper 项目入口与路径刷新
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:3a6fda792c129860d00005b0b14594d71b1d833f980bd02cb6f7a05d264fa849
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:orchestration"
+    file: fsd/[FSD]-ait-skill
+    heading: orchestration Skill 编排与生成收口
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:3a6fda792c129860d00005b0b14594d71b1d833f980bd02cb6f7a05d264fa849
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:distribution"
+    file: fsd/[FSD]-ait-skill
+    heading: distribution Skill 资产与验收
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:3a6fda792c129860d00005b0b14594d71b1d833f980bd02cb6f7a05d264fa849
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:TEST"
+    file: fsd/[FSD]-ait-skill
+    heading: TEST ait-skill Node 接管集成验收
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:3a6fda792c129860d00005b0b14594d71b1d833f980bd02cb6f7a05d264fa849
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-runtime-wrapper-cmd"
+    file: tdd/[TDD]-ait-skill-runtime-wrapper-cmd
+    heading: Windows Node AIT Skill wrapper
+    level: 2
+    action: add
+    state: committed
+    commit_id: c4
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:ca7d3411a5797c808ffeed7e205f0febcd6b4d5cc70f7badf939d8ad6c08a524
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-runtime-wrapper-posix"
+    file: tdd/[TDD]-ait-skill-runtime-wrapper-posix
+    heading: POSIX Node AIT Skill wrapper
+    level: 2
+    action: add
+    state: committed
+    commit_id: c4
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:9f885e3156ae45863f793cdc7304bff5fa4b82fecdae7320e27c1be64e5866d8
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-runtime-installer"
+    file: tdd/[TDD]-ait-skill-runtime-installer
+    heading: Node ait-core Skill 安装器
+    level: 2
+    action: add
+    state: committed
+    commit_id: c4
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:34e8661e94c07c2105fc8446f87d642e4b51b21840755979e5e449b954a86b84
+    summary: null
+    metadata:
+      {}
+commits:
+  - id: c1
+    timestamp: 2026-10-25T08:41:37.251Z
+    message: prd layer confirm
+    chunks:
+      - "[PRD]-ait-skill:node_runtime"
+    req_id: null
+  - id: c2
+    timestamp: 2026-10-25T08:46:26.893Z
+    message: fsd layer confirm
+    chunks:
+      - "[FSD]-ait-skill"
+      - "[FSD]-ait-skill:runtime"
+      - "[FSD]-ait-skill:takeover"
+      - "[FSD]-ait-skill:wrapper"
+      - "[FSD]-ait-skill:orchestration"
+      - "[FSD]-ait-skill:distribution"
+      - "[FSD]-ait-skill:TEST"
+    req_id: null
+  - id: c3
+    timestamp: 2026-10-25T08:55:49.191Z
+    message: tdd layer confirm
+    chunks:
+      - "[TDD]-ait-skill-runtime-wrapper-cmd"
+    req_id: null
+  - id: c4
+    timestamp: 2026-10-25T09:19:49.219Z
+    message: tdd layer confirm
+    chunks:
+      - "[TDD]-ait-skill-runtime-wrapper-cmd"
+      - "[TDD]-ait-skill-runtime-wrapper-posix"
+      - "[TDD]-ait-skill-runtime-installer"
+    req_id: null
+stats:
+  total_chunks: 11
+  by_action:
+    add: 4
+    modify: 7
+  by_state:
+    committed: 11
+  tasks_summary:
+    {}

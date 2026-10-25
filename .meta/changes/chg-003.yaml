@@ -1,0 +1,26 @@
+id: chg-003
+version: v0.1
+type: MODIFY
+target: fsd/[FSD]-ait-skill#[FSD]-ait-skill:runtime
+author: system
+date: 2026-10-25T08:46:26.893Z
+message: fsd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:3a6fda792c129860d00005b0b14594d71b1d833f980bd02cb6f7a05d264fa849
+base_content: null
+new_content: |-
+  <!-- @id:[FSD]-ait-skill:runtime -->
+  ## runtime Node 运行时与安装
+
+  ### 功能描述
+
+  提供不依赖 Python AIT 的 Skill 运行入口，使用 Node.js >=22 和可确定版本的 `ait-core` 包完成首次初始化、CLI 调用和升级。
+
+  ### 能力契约
+
+  - 提供 Windows 与 POSIX 的 Skill 入口。
+  - 首次调用能够定位已安装的 Node `ait-core` bin，或报告可恢复的安装错误。
+  - 安装、升级和卸载不修改项目规格内容；项目规格写入只由 Node wrapper 完成。
+  - 运行结果遵循 core 的 stdout JSON、stderr progress 和退出码契约。

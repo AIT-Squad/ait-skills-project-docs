@@ -1,0 +1,612 @@
+version: v0.1
+created_at: 2026-10-25T08:38:36.562Z
+merged_at: 2026-10-25T09:25:30.119Z
+owner: system
+changes:
+  - chg-001
+  - chg-002
+  - chg-003
+  - chg-004
+  - chg-005
+  - chg-006
+  - chg-007
+  - chg-008
+  - chg-009
+  - chg-010
+  - chg-011
+  - chg-012
+dependencies:
+  based_on: null
+  conflicts_with:
+    []
+  merge_after:
+    []
+snapshot: null
+phase: merged
+title: null
+prd_locked: true
+impl_locked: true
+docs_commit: null
+code_base: null
+code_result: c37fab1ec258f0a46a22220b15087ea406ade549
+confirmed_plan:
+  operations:
+    - file: prd/[PRD]-ait-skill
+      chunk_id: "[PRD]-ait-skill:node_runtime"
+      action: add
+      target_id: "[PRD]-ait-skill:node_runtime"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[PRD]-ait-skill:node_runtime -->
+
+        ## Node AIT 运行时接管
+
+
+        **用户故事:** 作为 ait-skill 维护者，我希望 Skill 的规格版本控制和项目状态读写统一由 Node 版 AIT 执行，以便在移除 Python 运行时后继续稳定开发和维护 ait-skill。
+
+
+        #### 验收标准
+
+
+        1. WHEN 维护者在安装了 Node 版 AIT 的项目根执行 ait-skill 的 AIT 操作 THEN 系统 SHALL 通过 Node
+        运行时完成初始化、规格写入、状态查询、版本确认和合入，并返回统一的结构化结果。
+
+        2. WHEN 维护者接管一个由 Python 版 AIT 已经管理的 project-docs THEN 系统 SHALL 保留既有 PRD、FSD、TDD、版本索引和 SpecGraph 数据，并允许 Node 版
+        AIT 继续读取和创建后续版本。
+
+        3. WHEN 维护者执行 AIT CLI 命令 THEN 系统 SHALL 将业务结果保持为单个 JSON 输出，并将阶段进度与诊断信息放在 stderr，不把运行时日志混入业务结果。
+
+        4. WHEN 项目 wrapper、Node 安装位置或 Skill 安装位置发生变化 THEN 系统 SHALL 提供可重复执行的 wrapper 刷新路径，并使后续 AIT 操作指向当前 Node 运行时。
+
+        5. WHEN 正常使用 ait-skill THEN 系统 SHALL 不要求 Python、Python 虚拟环境或 Python AIT 包参与规格状态的读写、版本确认或版本合入。
+
+        6. WHEN Node 运行时遇到非法参数、损坏的项目状态或不满足版本门禁的操作 THEN 系统 SHALL 返回稳定错误码和可定位信息，并保持 AIT 管理数据不产生部分写入。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill"
+      action: modify
+      target_id: "[FSD]-ait-skill"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill -->
+
+        ## ait-skill Node 迁移功能分解根
+
+
+        ### 功能范围
+
+
+        将现有 Claude AIT Skill 从 Python CLI 运行时迁移到 Node 版 `ait-core`，保留 Skill 的规格驱动编排能力，并通过可验证的项目
+        wrapper、历史数据接管、生成收口和分发验收形成稳定的宿主层。
+
+
+        ### 能力边界
+
+
+        本 FSD 只定义 Skill 对 Node core 的接入和分发契约，不实现 `ait-core` 内部的规格索引、版本门禁、SpecGraph、生成回执或 Git 合入算法；这些能力由 Node 包提供。Skill
+        负责路由、讨论、bundle 校验、隔离生成 agent 和宿主工具边界。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:runtime"
+      action: add
+      target_id: null
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[FSD]-ait-skill:runtime -->
+        ## runtime Node 运行时与安装
+
+        ### 功能描述
+
+        提供不依赖 Python AIT 的 Skill 运行入口，使用 Node.js >=22 和可确定版本的 `ait-core` 包完成首次初始化、CLI 调用和升级。
+
+        ### 能力契约
+
+        - 提供 Windows 与 POSIX 的 Skill 入口。
+        - 首次调用能够定位已安装的 Node `ait-core` bin，或报告可恢复的安装错误。
+        - 安装、升级和卸载不修改项目规格内容；项目规格写入只由 Node wrapper 完成。
+        - 运行结果遵循 core 的 stdout JSON、stderr progress 和退出码契约。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:takeover"
+      action: add
+      target_id: null
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[FSD]-ait-skill:takeover -->
+        ## takeover Python 历史 project-docs 接管
+
+        ### 功能描述
+
+        在既有 Python AIT 管理的项目上使用 Node `ait-core` 继续开发，保留历史规格、索引、图、版本元数据和双仓 Git 历史。
+
+        ### 能力契约
+
+        - 接管前执行只读检查并报告骨架、索引、图和 wrapper 状态。
+        - 接管过程不直接重写历史 PRD/FSD/TDD 或 baseline。
+        - 接管后可以创建新 Node 版本并继续进行 PRD/FSD/TDD、codegen、验收和合入。
+        - 对无法读取或损坏的历史数据返回稳定诊断，不把损坏状态当成空项目。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:wrapper"
+      action: add
+      target_id: null
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[FSD]-ait-skill:wrapper -->
+        ## wrapper 项目入口与路径刷新
+
+        ### 功能描述
+
+        维护 `project-docs/.ait/ait-cli` 项目本地入口，使其始终指向当前 Node `ait-core` bin，并支持安装位置变化后的幂等刷新。
+
+        ### 能力契约
+
+        - Windows 生成 `ait-cli.cmd`，POSIX 生成可执行 `ait-cli`。
+        - wrapper 显式调用当前 Node 可执行文件和 `ait-core` bin，保留工作目录、参数和退出码。
+        - `init --check` 只读检查 wrapper 和项目骨架；`init --refresh-wrapper` 只刷新入口。
+        - wrapper 失败时不能写入占位入口冒充成功。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:orchestration"
+      action: add
+      target_id: null
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill:orchestration -->
+
+        ## orchestration Skill 编排与生成收口
+
+
+        ### 功能描述
+
+
+        保留 Skill 层的讨论、上下文读取、隔离 codegen agent 和目标文件边界，并适配 Node core 的 memory/file delivery、generation receipt、verify 和
+        guard 接口。
+
+
+        ### 能力契约
+
+
+        - create 前先取得讨论背景和 context token；写入使用同一意图。
+
+        - codegen prepare 后读取完整 bundle，校验 bytes/SHA-256，再派生只接收 bundle 的生成 agent。
+
+        - 生成完成后登记 generation receipt，执行 acceptance 和 receipt verify，再进入 version confirm/merge。
+
+        - 每次实际工具写入前调用 Node guard；Skill 负责执行 block 决定。
+
+        - Skill 自身不修改 `project-docs/docs`、`versions`、`.meta`，不创建业务代码。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:distribution"
+      action: add
+      target_id: null
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[FSD]-ait-skill:distribution -->
+        ## distribution Skill 资产与验收
+
+        ### 功能描述
+
+        交付主 Skill、sub-skills、agent 定义、模板、参考文档和安装元数据，并用 Node AIT 管理这些资产的规格与验收。
+
+        ### 能力契约
+
+        - 分发资产的 target_file 唯一且可由 TDD 追溯。
+        - 文档中的 CLI 参数、错误码、wrapper 路径和 Node 版本要求与实际 `ait-core` 一致。
+        - 验收覆盖安装、升级、首次初始化、历史项目接管、wrapper 刷新、CLI 输出隔离和 codegen 收口。
+        - Python 实现、Python venv 和旧运行时入口从正式分发中移除或明确隔离为历史迁移材料。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:TEST"
+      action: add
+      target_id: null
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill:TEST -->
+
+        ## TEST ait-skill Node 接管集成验收
+
+
+        ### 验收范围
+
+
+        覆盖空项目初始化、现有 Python project-docs 只读接管、Node wrapper、Skill 资产安装、讨论令牌、codegen bundle
+        校验、目标文件写入边界、receipt/verify、acceptance、version confirm/merge 和失败零部分写入。
+
+
+        ### 反向要求
+
+
+        测试不得依赖 Python AIT CLI 作为被测实现；不得把单纯的文档静态检查当作 Node core 接管闭环；不得修改真实历史项目或远端仓库。
+    - file: tdd/[TDD]-ait-skill-runtime-wrapper-cmd
+      chunk_id: "[TDD]-ait-skill-runtime-wrapper-cmd"
+      action: add
+      target_id: "[TDD]-ait-skill-runtime-wrapper-cmd"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-runtime-wrapper-cmd -->
+
+        ## Windows Node AIT Skill wrapper
+
+
+        ```yaml
+
+        target_file: skill/ait/bin/ait.cmd
+
+        ```
+
+
+        ### 技术栈与实现约束
+
+
+        - **技术栈**：Windows CMD、Node.js >=22、ait-core `dist/src/bin.js`。
+
+        - **项目模式**：Skill 入口只负责解析自身位置和选择 Node core bin；业务参数与项目根由 ait-core 处理。
+
+        - **兼容性**：支持包含空格、Unicode 和 `&` 等普通路径的 Skill 安装目录；保留参数、当前工作目录、stdout、stderr 与真实退出码。
+
+        - **禁止事项**：不得调用 Python、pip、`.venv`、旧 `python -m ait.cli`；不得把诊断或进度写进 stdout；不得直接写 project-docs。
+
+
+        ### 文件职责
+
+
+        本文件负责：
+
+
+        - 找到当前 Skill 目录。
+
+        - 按稳定优先级解析 ait-core CLI：`AIT_CORE_BIN` → Skill 目录下 `node_modules/ait-core/dist/src/bin.js` → Skill 目录旁的开发期
+        `node_modules`。
+
+        - 找不到 Node、bin 或 Node 版本低于 22 时返回单个结构化错误 JSON 并以非零退出。
+
+        - 调用 Node bin 并原样转发所有参数。
+
+
+        本文件不负责：
+
+
+        - 规格读写、版本门禁、SpecGraph、生成回执或 Git 操作；这些由 ait-core 负责。
+
+        - 安装依赖；安装/升级由 Skill 安装器 TDD 负责。
+
+        - 解析项目目录；工作根由 ait-core 根据当前 cwd 解析。
+
+
+        ### 代码结构
+
+
+        - 入口使用 `%~dp0` 解析 wrapper 自身路径，不依赖调用方 cwd。
+
+        - 先检查 `AIT_CORE_BIN` 是否为可读文件。
+
+        - 默认候选为 `%SKILL_DIR%\node_modules\ait-core\dist\src\bin.js`。
+
+        - 使用 `node.exe -e` 检查 `process.versions.node` 的主版本不小于 22。
+
+        - 失败时输出 `{"ok":false,"code":"NODE_MISSING|AIT_CORE_BIN_MISSING|NODE_VERSION_UNSUPPORTED","error":"..."}` 到
+        stdout，返回 1。
+
+        - 成功时执行 `node.exe <bin> %*`，不捕获、不重写子进程输出。
+
+
+        ### 核心实现逻辑
+
+
+        1. 解析 Skill 目录并读取环境覆盖值。
+
+        2. 选择可读的 ait-core bin；没有候选时立即结构化失败。
+
+        3. 检查 Node 版本；版本不足时立即结构化失败。
+
+        4. 使用 `setlocal DisableDelayedExpansion` 和显式引号调用 Node bin。
+
+        5. `exit /b %errorlevel%` 透传 core 的退出码。
+
+
+        ### 错误处理与边界条件
+
+
+        | 场景 | 处理方式 |
+
+        |---|---|
+
+        | Node 不在 PATH | 单 JSON `NODE_MISSING`，退出 1 |
+
+        | bin 不存在且未设置覆盖 | 单 JSON `AIT_CORE_BIN_MISSING`，退出 1 |
+
+        | Node 主版本小于 22 | 单 JSON `NODE_VERSION_UNSUPPORTED`，退出 1 |
+
+        | 参数含空格或 Unicode | 原样转发，不能被 CMD 再解析成多参数 |
+
+        | core 返回业务错误 | 保留 core stdout/stderr 与退出码，不再包一层 |
+
+        | 重复执行 | 无写入、无缓存、行为幂等 |
+
+
+        ### 单元测试要求
+
+
+        - **测试文件路径**：`tests/runtime-wrapper.test.ts`
+
+        - **测试框架**：Vitest；使用临时 Skill 目录、临时 fake Node/bin 和真实 CMD 调用。
+
+
+        正常路径：
+
+
+        - `AIT_CORE_BIN` 指向 fake Node bin 时，参数、cwd、stdout、stderr、退出码全部保持。
+
+        - 安装目录下存在 `node_modules/ait-core/dist/src/bin.js` 时，不设置覆盖也能调用。
+
+
+        边界条件：
+
+
+        - Skill 路径含空格和 Unicode。
+
+        - 参数含空格、中文和 `&`。
+
+        - core 返回退出码 7 时 wrapper 返回 7。
+
+
+        错误路径：
+
+
+        - Node 缺失、bin 缺失、Node 版本低于 22 分别返回稳定 code。
+
+        - 错误输出仍只有一个 JSON，不能混入 CMD 提示。
+
+
+        独立运行命令：
+
+
+        ```bash
+
+        npm test -- tests/runtime-wrapper.test.ts
+
+        ```
+
+
+        通过标准：
+
+
+        - 所有 wrapper 用例通过，且不调用 Python、pip 或真实 project-docs 写入。
+    - file: tdd/[TDD]-ait-skill-runtime-wrapper-posix
+      chunk_id: "[TDD]-ait-skill-runtime-wrapper-posix"
+      action: add
+      target_id: "[TDD]-ait-skill-runtime-wrapper-posix"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-runtime-wrapper-posix -->
+        ## POSIX Node AIT Skill wrapper
+
+        ```yaml
+        target_file: skill/ait/bin/ait
+        ```
+
+        ### 技术栈与实现约束
+
+        - **技术栈**：POSIX `/bin/sh`、Node.js >=22、ait-core `dist/src/bin.js`。
+        - **项目模式**：入口只解析自身目录和 Node core bin；业务语义由 ait-core 处理。
+        - **兼容性**：支持空格、Unicode 和 shell 特殊字符路径；使用 `exec` 保持 stdout、stderr、cwd 和退出码。
+        - **禁止事项**：不得调用 Python、pip 或 `.venv`；不得把诊断写进 stdout；不得直接写 project-docs。
+
+        ### 文件职责
+
+        本文件负责：
+
+        - 解析 Skill 安装目录。
+        - 按 `AIT_CORE_BIN` 优先、Skill 本地 `node_modules` 其次的顺序定位 Node bin。
+        - 检查 Node 主版本 >=22。
+        - 将全部参数原样转发给 Node bin，并透传退出码。
+
+        本文件不负责：
+
+        - 安装依赖、刷新项目 wrapper 或执行规格业务。
+        - 读取或修改 AIT 管理目录。
+
+        ### 核心实现逻辑
+
+        1. 使用 `SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)` 得到真实 Skill 目录。
+        2. 读取 `AIT_CORE_BIN`，未设置时使用 `$SKILL_DIR/node_modules/ait-core/dist/src/bin.js`。
+        3. 检查 `node` 可执行文件和主版本。
+        4. 失败时输出单个 JSON 错误并退出 1。
+        5. 成功时 `exec node "$CORE_BIN" "$@"`。
+
+        ### 错误处理与边界条件
+
+        | 场景 | 处理方式 |
+        |---|---|
+        | node 不存在 | `NODE_MISSING` 单 JSON，退出 1 |
+        | core bin 不存在 | `AIT_CORE_BIN_MISSING` 单 JSON，退出 1 |
+        | Node 版本不足 | `NODE_VERSION_UNSUPPORTED` 单 JSON，退出 1 |
+        | 参数带空格/Unicode | 使用 `"$@"` 原样转发 |
+        | core 返回错误 | 不包裹、不改写 core 输出和退出码 |
+
+        ### 单元测试要求
+
+        - **测试文件路径**：`tests/runtime-wrapper.test.ts`
+        - **测试框架**：Vitest；在 POSIX 环境执行真实 shell wrapper，Windows CI 只做静态契约检查。
+
+        正常路径：
+
+        - 环境覆盖 bin 能成功运行并保留参数。
+        - 本地 node_modules bin 能成功运行。
+
+        错误路径：
+
+        - 缺少 Node、bin 或版本过低时稳定失败。
+
+        独立运行命令：
+
+        ```bash
+        npm test -- tests/runtime-wrapper.test.ts
+        ```
+    - file: tdd/[TDD]-ait-skill-runtime-installer
+      chunk_id: "[TDD]-ait-skill-runtime-installer"
+      action: add
+      target_id: "[TDD]-ait-skill-runtime-installer"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-runtime-installer -->
+
+        ## Node ait-core Skill 安装器
+
+
+        ```yaml
+
+        target_file: skill/ait/install.mjs
+
+        ```
+
+
+        ### 技术栈与实现约束
+
+
+        - **技术栈**：Node.js >=22 ESM、`node:child_process`、`node:fs`、`node:path`。
+
+        - **项目模式**：安装器只管理 Skill 目录下的 `node_modules/ait-core`，不修改宿主项目和 project-docs。
+
+        - **分发输入**：默认从 `AIT_CORE_TARBALL` 读取 tarball，也支持 `--core-tarball <path>`；不隐式访问网络或 registry。
+
+        - **禁止事项**：不得创建 Python venv、调用 pip、执行 Python AIT；不得执行 project-docs 写操作。
+
+
+        ### 文件职责
+
+
+        本文件负责：
+
+
+        - 检查当前 Node 主版本 >=22。
+
+        - 将指定 `ait-core` tarball 安装或升级到当前 Skill 的 `node_modules`。
+
+        - 提供 `--check` 只读检查，返回 Node 版本、包版本和 bin 路径。
+
+        - 安装成功后验证 `dist/src/bin.js` 存在且 package.json 的 `bin.ait` 指向它。
+
+        - 输出单个 JSON 结果；npm 的诊断只进入 stderr。
+
+
+        本文件不负责：
+
+
+        - 复制 Skill 资产到 Claude 安装目录；外层分发器负责。
+
+        - 生成项目本地 `project-docs/.ait/ait-cli`；由 `ait init` 负责。
+
+        - 运行 AIT 业务命令或修改规格。
+
+
+        ### 命令契约
+
+
+        ```text
+
+        node skill/ait/install.mjs --core-tarball <absolute-or-relative-tgz>
+
+        node skill/ait/install.mjs --check
+
+        ```
+
+
+        成功安装返回：
+
+
+        ```json
+
+        {"ok":true,"data":{"skill_dir":"...","package":"ait-core","version":"...","bin":"..."}}
+
+        ```
+
+
+        失败返回 `NODE_VERSION_UNSUPPORTED`、`CORE_TARBALL_REQUIRED`、`CORE_TARBALL_NOT_FOUND`、`CORE_INSTALL_FAILED` 或
+        `CORE_BIN_MISSING`。
+
+
+        ### 核心实现逻辑
+
+
+        1. 解析自身目录并检查 Node 版本。
+
+        2. `--check` 时只读取当前 Skill 的 package 和 bin，不执行 npm。
+
+        3. 安装模式校验 tarball 存在，使用当前 Node 对应的 npm CLI 执行 `npm install --no-save --no-package-lock --prefix <skill_dir>
+        <tarball>`。
+
+        4. 屏蔽 npm stdout，保留 stderr 作为诊断；以 npm 非零退出映射 `CORE_INSTALL_FAILED`。
+
+        5. 安装后读取 package.json，验证包名、版本和 `bin.ait` 文件。
+
+        6. 返回结构化结果。
+
+
+        ### 错误处理与边界条件
+
+
+        | 场景 | 处理方式 |
+
+        |---|---|
+
+        | Node 版本不足 | 不执行 npm，返回 `NODE_VERSION_UNSUPPORTED` |
+
+        | 未给 tarball | 返回 `CORE_TARBALL_REQUIRED` |
+
+        | tarball 不存在 | 返回 `CORE_TARBALL_NOT_FOUND` |
+
+        | npm 安装失败 | 返回 `CORE_INSTALL_FAILED`，不伪造成功 |
+
+        | 包安装后 bin 缺失 | 返回 `CORE_BIN_MISSING` |
+
+        | `--check` | 零写入，不执行 npm |
+
+        | 重复安装同一版本 | 幂等成功，返回当前版本 |
+
+
+        ### 单元测试要求
+
+
+        - **测试文件路径**：`tests/runtime-installer.test.ts`
+
+        - **测试框架**：Vitest；使用临时 Skill 目录和当前 ait-core tarball。
+
+
+        正常路径：
+
+
+        - 安装本地 tarball 后 `--check` 能读出版本和 bin。
+
+        - 同一 tarball 重复安装不破坏 bin。
+
+
+        错误路径：
+
+
+        - 缺 tarball、路径不存在、npm 失败、包 bin 缺失均返回稳定 code。
+
+        - `--check` 不改变目录字节。
+
+
+        独立运行命令：
+
+
+        ```bash
+
+        npm test -- tests/runtime-installer.test.ts
+
+        ```
+  input_fingerprint: be935ff460e5aa6b6a3054ef76c8dd26f361ccf484e145242414e7962430a0f6
+  conflict_policy: use-version
+revert_anchor: null
+recovery_journal: null
+historical_anchor_repairs:
+  []
+generation: null

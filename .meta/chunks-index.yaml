@@ -1,5 +1,88 @@
 version: 1
 scope: global
-updated: 2026-10-25T08:38:00.226Z
+updated: 2026-10-25T09:25:30.086Z
 chunks:
-  []
+  - id: "[FSD]-ait-skill"
+    file: fsd/[FSD]-ait-skill
+    heading: ait-skill Node 迁移功能分解根
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:TEST"
+    file: fsd/[FSD]-ait-skill
+    heading: TEST ait-skill Node 接管集成验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:distribution"
+    file: fsd/[FSD]-ait-skill
+    heading: distribution Skill 资产与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:orchestration"
+    file: fsd/[FSD]-ait-skill
+    heading: orchestration Skill 编排与生成收口
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:runtime"
+    file: fsd/[FSD]-ait-skill
+    heading: runtime Node 运行时与安装
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:takeover"
+    file: fsd/[FSD]-ait-skill
+    heading: takeover Python 历史 project-docs 接管
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:wrapper"
+    file: fsd/[FSD]-ait-skill
+    heading: wrapper 项目入口与路径刷新
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[PRD]-ait-skill"
+    file: prd/[PRD]-ait-skill
+    heading: ait-skill 产品 PRD
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[PRD]-ait-skill:node_runtime"
+    file: prd/[PRD]-ait-skill
+    heading: Node AIT 运行时接管
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-runtime-installer"
+    file: tdd/[TDD]-ait-skill-runtime-installer
+    heading: Node ait-core Skill 安装器
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-runtime-wrapper-cmd"
+    file: tdd/[TDD]-ait-skill-runtime-wrapper-cmd
+    heading: Windows Node AIT Skill wrapper
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-runtime-wrapper-posix"
+    file: tdd/[TDD]-ait-skill-runtime-wrapper-posix
+    heading: POSIX Node AIT Skill wrapper
+    level: 2
+    summary: null
+    metadata:
+      {}
