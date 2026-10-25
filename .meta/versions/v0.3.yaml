@@ -27,8 +27,8 @@ phase: merged
 title: null
 prd_locked: true
 impl_locked: true
-docs_commit: null
-code_base: null
+docs_commit: 213dccceb7f16748e9602a1b009ffd47afa0f7a8
+code_base: ffbe3f5593246ddc585fce86ca368a6636f61b53
 code_result: ffbe3f5593246ddc585fce86ca368a6636f61b53
 confirmed_plan:
   operations:
@@ -682,7 +682,9 @@ confirmed_plan:
         仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。
   input_fingerprint: 6d8f5d1e8ddb9a48724a2ba941e5f2269b8ad93cfea03537c371bfecdc8ce403
   conflict_policy: use-version
-revert_anchor: null
+revert_anchor:
+  docs_ref: refs/tags/ait/v0.3
+  code_result: ffbe3f5593246ddc585fce86ca368a6636f61b53
 recovery_journal: null
 historical_anchor_repairs:
   []
