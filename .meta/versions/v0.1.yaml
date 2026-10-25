@@ -26,8 +26,8 @@ phase: merged
 title: null
 prd_locked: true
 impl_locked: true
-docs_commit: null
-code_base: null
+docs_commit: 68ef6c1ab18bb6574358a6333154df034de3ea8c
+code_base: c37fab1ec258f0a46a22220b15087ea406ade549
 code_result: c37fab1ec258f0a46a22220b15087ea406ade549
 confirmed_plan:
   operations:
@@ -605,7 +605,9 @@ confirmed_plan:
         ```
   input_fingerprint: be935ff460e5aa6b6a3054ef76c8dd26f361ccf484e145242414e7962430a0f6
   conflict_policy: use-version
-revert_anchor: null
+revert_anchor:
+  docs_ref: refs/tags/ait/v0.1
+  code_result: c37fab1ec258f0a46a22220b15087ea406ade549
 recovery_journal: null
 historical_anchor_repairs:
   []
