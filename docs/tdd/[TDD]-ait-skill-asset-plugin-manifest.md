@@ -34,3 +34,10 @@ JSON插件元数据 name=ait version=0.2.0 author保持AIT contributors；描述
 ### 实现与验证
 
 按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
+
+### 本轮明确增量（覆盖此前冲突描述）
+
+更新version0.3.0；远端仓用户已确定 https://github.com/AIT-Squad/ait-skills.git 可记录repository；保留name/skills/agents布局，真实claude plugin validate校验，不加自动安装hook。
+
+### 生成执行与验收边界
+仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。

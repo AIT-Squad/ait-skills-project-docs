@@ -1,0 +1,217 @@
+version: 1
+updated: 2026-10-25T13:28:43.985Z
+specs:
+  - uri: spec:fsd:v0.3:[FSD]-ait-skill:distribution
+    title: distribution Skill 资产与 Node 契约
+    type: fsd
+    version: v0.3
+    chunk_id: "[FSD]-ait-skill:distribution"
+    file: fsd/[FSD]-ait-skill
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c2
+      fsd_declaration_overrides:
+        derives: true
+  - uri: spec:fsd:v0.3:[FSD]-ait-skill:runtime
+    title: runtime Node 运行时与安装
+    type: fsd
+    version: v0.3
+    chunk_id: "[FSD]-ait-skill:runtime"
+    file: fsd/[FSD]-ait-skill
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c2
+      fsd_declaration_overrides:
+        derives: true
+  - uri: spec:prd:v0.3:[PRD]-ait-skill:asset_migration
+    title: Skill 资产迁移与 Node 契约对齐
+    type: prd
+    version: v0.3
+    chunk_id: "[PRD]-ait-skill:asset_migration"
+    file: prd/[PRD]-ait-skill
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c1
+  - uri: spec:prd:v0.3:[PRD]-ait-skill:node_runtime
+    title: Node AIT 运行时接管
+    type: prd
+    version: v0.3
+    chunk_id: "[PRD]-ait-skill:node_runtime"
+    file: prd/[PRD]-ait-skill
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c1
+  - uri: spec:tdd:v0.3:[TDD]-ait-skill-asset-contract-tests
+    title: tests/asset-contracts.test.mjs Node 迁移与验收
+    type: tdd
+    version: v0.3
+    chunk_id: "[TDD]-ait-skill-asset-contract-tests"
+    file: tdd/[TDD]-ait-skill-asset-contract-tests
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c3
+  - uri: spec:tdd:v0.3:[TDD]-ait-skill-asset-package-manifest
+    title: package.json Node 迁移与验收
+    type: tdd
+    version: v0.3
+    chunk_id: "[TDD]-ait-skill-asset-package-manifest"
+    file: tdd/[TDD]-ait-skill-asset-package-manifest
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c3
+  - uri: spec:tdd:v0.3:[TDD]-ait-skill-asset-plugin-manifest
+    title: skill/ait/.claude-plugin/plugin.json Node 迁移与验收
+    type: tdd
+    version: v0.3
+    chunk_id: "[TDD]-ait-skill-asset-plugin-manifest"
+    file: tdd/[TDD]-ait-skill-asset-plugin-manifest
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c3
+  - uri: spec:tdd:v0.3:[TDD]-ait-skill-asset-readme
+    title: skill/ait/README.md Node 迁移与验收
+    type: tdd
+    version: v0.3
+    chunk_id: "[TDD]-ait-skill-asset-readme"
+    file: tdd/[TDD]-ait-skill-asset-readme
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c3
+  - uri: spec:tdd:v0.3:[TDD]-ait-skill-asset-resume-subskill
+    title: skill/ait/sub-skills/ait-resume/SKILL.md Node 迁移与验收
+    type: tdd
+    version: v0.3
+    chunk_id: "[TDD]-ait-skill-asset-resume-subskill"
+    file: tdd/[TDD]-ait-skill-asset-resume-subskill
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c3
+  - uri: spec:tdd:v0.3:[TDD]-ait-skill-asset-skill-manifest
+    title: skill/ait/SKILL.md Node 迁移与验收
+    type: tdd
+    version: v0.3
+    chunk_id: "[TDD]-ait-skill-asset-skill-manifest"
+    file: tdd/[TDD]-ait-skill-asset-skill-manifest
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c3
+  - uri: spec:tdd:v0.3:[TDD]-ait-skill-ref-version-manager
+    title: skill/ait/references/version-manager.md Node 迁移与验收
+    type: tdd
+    version: v0.3
+    chunk_id: "[TDD]-ait-skill-ref-version-manager"
+    file: tdd/[TDD]-ait-skill-ref-version-manager
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c3
+  - uri: spec:tdd:v0.3:[TDD]-ait-skill-runtime-install-tests
+    title: tests/installation.test.mjs 文件级设计
+    type: tdd
+    version: v0.3
+    chunk_id: "[TDD]-ait-skill-runtime-install-tests"
+    file: tdd/[TDD]-ait-skill-runtime-install-tests
+    metadata:
+      source: version
+      state: committed
+      action: add
+      commit_id: c3
+  - uri: spec:tdd:v0.3:[TDD]-ait-skill-runtime-installer
+    title: Node ait-core Skill 安装器
+    type: tdd
+    version: v0.3
+    chunk_id: "[TDD]-ait-skill-runtime-installer"
+    file: tdd/[TDD]-ait-skill-runtime-installer
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c3
+edges:
+  - src: spec:prd:v0.3:[PRD]-ait-skill:node_runtime
+    dst: spec:fsd:v0.3:[FSD]-ait-skill:runtime
+    rel: derives
+    weight: 1
+    metadata:
+      source: fsd-declaration
+  - src: spec:prd:v0.3:[PRD]-ait-skill:asset_migration
+    dst: spec:fsd:v0.3:[FSD]-ait-skill:distribution
+    rel: derives
+    weight: 1
+    metadata:
+      source: fsd-declaration
+  - src: spec:fsd:v0.3:[FSD]-ait-skill:runtime
+    dst: spec:tdd:v0.3:[TDD]-ait-skill-runtime-installer
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:fsd:v0.3:[FSD]-ait-skill:TEST
+    dst: spec:tdd:v0.3:[TDD]-ait-skill-runtime-install-tests
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:fsd:v0.3:[FSD]-ait-skill:TEST
+    dst: spec:tdd:v0.3:[TDD]-ait-skill-asset-contract-tests
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:fsd:v0.3:[FSD]-ait-skill:distribution
+    dst: spec:tdd:v0.3:[TDD]-ait-skill-asset-package-manifest
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:fsd:v0.3:[FSD]-ait-skill:distribution
+    dst: spec:tdd:v0.3:[TDD]-ait-skill-asset-plugin-manifest
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:fsd:v0.3:[FSD]-ait-skill:distribution
+    dst: spec:tdd:v0.3:[TDD]-ait-skill-asset-readme
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:fsd:v0.3:[FSD]-ait-skill:distribution
+    dst: spec:tdd:v0.3:[TDD]-ait-skill-asset-skill-manifest
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:fsd:v0.3:[FSD]-ait-skill:distribution
+    dst: spec:tdd:v0.3:[TDD]-ait-skill-ref-version-manager
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:fsd:v0.3:[FSD]-ait-skill:distribution
+    dst: spec:tdd:v0.3:[TDD]-ait-skill-asset-resume-subskill
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli

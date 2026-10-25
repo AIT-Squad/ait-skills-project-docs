@@ -34,3 +34,10 @@ target_file: skill/ait/references/version-manager.md
 ### 实现与验证
 
 按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
+
+### 本轮明确增量（覆盖此前冲突描述）
+
+只更新receipt章节：已合入版本的 verify/status 是历史交付身份和当前制品字节比对，不重新判断旧令牌是否可写入；旧令牌仍不得 registerReceipt。历史核验不得套用当前 baseline 的 TDD target_file，应按该版本保留的TDD/交付定位；不能因之后新版本改路径/规格而误查新制品。记录已存在且字节相同不应因 phase=merged 报 TOKEN_STALE；缺回执/MISSING/UNREADABLE/CHANGED 仍诊断。历史记录身份 version/created_at/receipt-vs-delivery/schema 一致性不可放宽。历史source损坏/缺失保留诊断，不谎报当前文件 absent。历史比对不重新认证旧上下文完整指纹或业务语义，文档明确与活动版本严格现状核验的区别。完全只读，无临时bundle/重新prepare/文件写入，不为过期令牌创建新记录。API形状不改，report/block含义保持。 其他版本命令/失败范围保持。
+
+### 生成执行与验收边界
+仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。

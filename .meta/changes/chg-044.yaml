@@ -1,0 +1,40 @@
+id: chg-044
+version: v0.3
+type: MODIFY
+target: fsd/[FSD]-ait-skill#[FSD]-ait-skill:runtime
+author: system
+date: 2026-10-25T13:28:35.580Z
+message: fsd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:870f983e38ff908a1b71cb58e377aceba6f0ec797e494fd841d497b3a2da17fb
+base_content: null
+new_content: >-
+  <!-- @id:[FSD]-ait-skill:runtime -->
+
+  ## runtime Node 运行时与安装
+
+
+  ### 功能描述
+
+
+  提供不依赖 Python AIT 的 Skill 运行入口，使用 Node.js >=22 和可确定版本的 `ait-core` 包完成首次初始化、CLI 调用和升级。
+
+
+  ### 能力契约
+
+
+  - 提供 Windows 与 POSIX 的 Skill 入口。
+
+  - 首次调用能够定位已安装的 Node `ait-core` bin，或报告可恢复的安装错误。
+
+  - 安装、升级和卸载不修改项目规格内容；项目规格写入只由 Node wrapper 完成。
+
+  - 运行结果遵循 core 的 stdout JSON、stderr progress 和退出码契约。
+
+
+  ### 安装管理与安全切换
+
+  install.mjs保留core安装/check，新增install/update/uninstall/check --prefix
+  <dir>。显式目标、staging验证、备份切换与失败恢复，旧Python安装--replace-legacy才替换。安装管理不修改project-docs/宿主全局配置；Node core更新至0.2.1，离线/缓存限制真实报告。

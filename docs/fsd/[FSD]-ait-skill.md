@@ -23,6 +23,9 @@
 - 安装、升级和卸载不修改项目规格内容；项目规格写入只由 Node wrapper 完成。
 - 运行结果遵循 core 的 stdout JSON、stderr progress 和退出码契约。
 
+### 安装管理与安全切换
+install.mjs保留core安装/check，新增install/update/uninstall/check --prefix <dir>。显式目标、staging验证、备份切换与失败恢复，旧Python安装--replace-legacy才替换。安装管理不修改project-docs/宿主全局配置；Node core更新至0.2.1，离线/缓存限制真实报告。
+
 <!-- @id:[FSD]-ait-skill:takeover -->
 ## takeover Python 历史 project-docs 接管
 
@@ -85,6 +88,9 @@
 ### 验收与反向要求
 
 资产验收由各自 target_file 的 TDD 负责，Skill 分发测试验证安装、wrapper、命令契约和 codegen 说明的一致性。本 FSD 不实现 ait-core 内部业务，也不直接写 `project-docs` 受管目录。
+
+### v0.3 分发与验证
+版本0.3.0，core依赖0.2.1；维护外层install/update/uninstall用法与历史回执只读语义。使用实际宿主加载验证，自动化报告与真实LLM行为分开。没有钩子仍为约定性治理。
 
 <!-- @id:[FSD]-ait-skill:TEST -->
 ## TEST ait-skill Node 接管集成验收

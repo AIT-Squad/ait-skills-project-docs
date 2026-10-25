@@ -34,3 +34,10 @@ target_file: skill/ait/SKILL.md
 ### 实现与验证
 
 按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
+
+### 本轮明确增量（覆盖此前冲突描述）
+
+保留v0.2方法论，开头运行时要求core0.2.1+；补安装器install/update/uninstall/check简要路由并链接README；codegen verify历史版现在只读比对record/当前制品，不用历史token重新登记。Codex可用$ait/自然请求加载，Claude standalone /ait，插件命名可能/ait:ait以实际发现为准；不宣称所有host识别相同trigger。已有授权延续，不自动修改其它项目；scope保持。
+
+### 生成执行与验收边界
+仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。

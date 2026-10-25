@@ -17,6 +17,9 @@
 5. WHEN 正常使用 ait-skill THEN 系统 SHALL 不要求 Python、Python 虚拟环境或 Python AIT 包参与规格状态的读写、版本确认或版本合入。
 6. WHEN Node 运行时遇到非法参数、损坏的项目状态或不满足版本门禁的操作 THEN 系统 SHALL 返回稳定错误码和可定位信息，并保持 AIT 管理数据不产生部分写入。
 
+7. WHEN 用户安装、升级或移除 Skill THEN 系统 SHALL 提供明确的目标位置和可核验结果，保留既有安装的可恢复备份，并在准备失败时保持旧安装可用。
+8. WHEN 用户明确从旧版切换到新版 THEN 系统 SHALL 避免保留可被继续误调用的旧入口，同时不改变用户的业务项目、认证或其它技能。
+
 <!-- @id:[PRD]-ait-skill:asset_migration -->
 ## Skill 资产迁移与 Node 契约对齐
 
@@ -29,3 +32,5 @@
 3. WHEN 用户查看或安装 Skill 资产 THEN 正式分发 SHALL 包含主 Skill、sub-skills、agent 定义、模板和参考文档，并 SHALL 排除 Python 实现、Python 虚拟环境和旧运行时入口。
 4. WHEN 用户在已有 Python AIT 项目上使用迁移后的 Skill THEN 资产文档 SHALL 明确 Node 单向接管边界、wrapper 刷新方式和不保证 Python 反向读取 Node 扩展数据的限制。
 5. WHEN 资产文档、agent 定义或模板发生变更 THEN 每项变更 SHALL 有唯一 target_file 的 TDD 和可执行验收，且不得直接修改 `project-docs` 受管目录绕过 AIT。
+
+6. WHEN 用户在真实宿主启用新版 Skill THEN 系统 SHALL 明确区分发现加载、实际生成、工具拦截和测试各自已完成的证据，不以静态清单验证替代真实运行结果。

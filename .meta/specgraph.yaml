@@ -1,5 +1,5 @@
 version: 1
-updated: 2026-10-25T11:04:17.704Z
+updated: 2026-10-25T14:17:07.759Z
 specs:
   - uri: spec:fsd:baseline:[FSD]-ait-skill
     title: ait-skill Node 迁移功能分解根
@@ -201,6 +201,14 @@ specs:
     file: tdd/[TDD]-ait-skill-ref-version-manager
     metadata:
       source: baseline
+  - uri: spec:tdd:baseline:[TDD]-ait-skill-runtime-install-tests
+    title: tests/installation.test.mjs 文件级设计
+    type: tdd
+    version: baseline
+    chunk_id: "[TDD]-ait-skill-runtime-install-tests"
+    file: tdd/[TDD]-ait-skill-runtime-install-tests
+    metadata:
+      source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-runtime-installer
     title: Node ait-core Skill 安装器
     type: tdd
@@ -378,6 +386,24 @@ edges:
       source: new-model-cli
   - src: spec:fsd:baseline:[FSD]-ait-skill:TEST
     dst: spec:tdd:baseline:[TDD]-ait-skill-asset-contract-tests
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:prd:baseline:[PRD]-ait-skill:node_runtime
+    dst: spec:fsd:baseline:[FSD]-ait-skill:runtime
+    rel: derives
+    weight: 1
+    metadata:
+      source: fsd-declaration
+  - src: spec:prd:baseline:[PRD]-ait-skill:asset_migration
+    dst: spec:fsd:baseline:[FSD]-ait-skill:distribution
+    rel: derives
+    weight: 1
+    metadata:
+      source: fsd-declaration
+  - src: spec:fsd:baseline:[FSD]-ait-skill:TEST
+    dst: spec:tdd:baseline:[TDD]-ait-skill-runtime-install-tests
     rel: details
     weight: 1
     metadata:

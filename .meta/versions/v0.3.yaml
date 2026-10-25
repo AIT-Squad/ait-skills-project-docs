@@ -1,0 +1,862 @@
+version: v0.3
+created_at: 2026-10-25T13:28:31.429Z
+merged_at: 2026-10-25T14:17:07.770Z
+owner: system
+changes:
+  - chg-042
+  - chg-043
+  - chg-044
+  - chg-045
+  - chg-046
+  - chg-047
+  - chg-048
+  - chg-049
+  - chg-050
+  - chg-051
+  - chg-052
+  - chg-053
+  - chg-054
+dependencies:
+  based_on: v0.2
+  conflicts_with:
+    []
+  merge_after:
+    []
+snapshot: null
+phase: merged
+title: null
+prd_locked: true
+impl_locked: true
+docs_commit: null
+code_base: null
+code_result: ffbe3f5593246ddc585fce86ca368a6636f61b53
+confirmed_plan:
+  operations:
+    - file: prd/[PRD]-ait-skill
+      chunk_id: "[PRD]-ait-skill:node_runtime"
+      action: modify
+      target_id: "[PRD]-ait-skill:node_runtime"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[PRD]-ait-skill:node_runtime -->
+
+        ## Node AIT 运行时接管
+
+
+        **用户故事:** 作为 ait-skill 维护者，我希望 Skill 的规格版本控制和项目状态读写统一由 Node 版 AIT 执行，以便在移除 Python 运行时后继续稳定开发和维护 ait-skill。
+
+
+        #### 验收标准
+
+
+        1. WHEN 维护者在安装了 Node 版 AIT 的项目根执行 ait-skill 的 AIT 操作 THEN 系统 SHALL 通过 Node
+        运行时完成初始化、规格写入、状态查询、版本确认和合入，并返回统一的结构化结果。
+
+        2. WHEN 维护者接管一个由 Python 版 AIT 已经管理的 project-docs THEN 系统 SHALL 保留既有 PRD、FSD、TDD、版本索引和 SpecGraph 数据，并允许 Node 版
+        AIT 继续读取和创建后续版本。
+
+        3. WHEN 维护者执行 AIT CLI 命令 THEN 系统 SHALL 将业务结果保持为单个 JSON 输出，并将阶段进度与诊断信息放在 stderr，不把运行时日志混入业务结果。
+
+        4. WHEN 项目 wrapper、Node 安装位置或 Skill 安装位置发生变化 THEN 系统 SHALL 提供可重复执行的 wrapper 刷新路径，并使后续 AIT 操作指向当前 Node 运行时。
+
+        5. WHEN 正常使用 ait-skill THEN 系统 SHALL 不要求 Python、Python 虚拟环境或 Python AIT 包参与规格状态的读写、版本确认或版本合入。
+
+        6. WHEN Node 运行时遇到非法参数、损坏的项目状态或不满足版本门禁的操作 THEN 系统 SHALL 返回稳定错误码和可定位信息，并保持 AIT 管理数据不产生部分写入。
+
+
+        7. WHEN 用户安装、升级或移除 Skill THEN 系统 SHALL 提供明确的目标位置和可核验结果，保留既有安装的可恢复备份，并在准备失败时保持旧安装可用。
+
+        8. WHEN 用户明确从旧版切换到新版 THEN 系统 SHALL 避免保留可被继续误调用的旧入口，同时不改变用户的业务项目、认证或其它技能。
+    - file: prd/[PRD]-ait-skill
+      chunk_id: "[PRD]-ait-skill:asset_migration"
+      action: modify
+      target_id: "[PRD]-ait-skill:asset_migration"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[PRD]-ait-skill:asset_migration -->
+
+        ## Skill 资产迁移与 Node 契约对齐
+
+
+        **用户故事:** 作为 ait-skill 使用者，我希望主 Skill、sub-skills、codegen agent、模板和参考文档与 Node 版 AIT 的真实命令和结果契约一致，以便按 `/ait`
+        指令完成规格讨论、代码生成和版本收口时不会触发过时的 Python 语义。
+
+
+        #### 验收标准
+
+
+        1. WHEN 用户读取或触发主 Skill 与 sub-skill THEN 其入口、命令参数、错误码、状态字段和 Node 版本要求 SHALL 与当前 `ait-core` CLI 文档一致。
+
+        2. WHEN 用户执行 codegen 流程 THEN Skill SHALL 说明完整 bundle 的读取与 SHA-256 校验、生成回执登记、回执核验、验收和版本确认的顺序。
+
+        3. WHEN 用户查看或安装 Skill 资产 THEN 正式分发 SHALL 包含主 Skill、sub-skills、agent 定义、模板和参考文档，并 SHALL 排除 Python 实现、Python
+        虚拟环境和旧运行时入口。
+
+        4. WHEN 用户在已有 Python AIT 项目上使用迁移后的 Skill THEN 资产文档 SHALL 明确 Node 单向接管边界、wrapper 刷新方式和不保证 Python 反向读取 Node
+        扩展数据的限制。
+
+        5. WHEN 资产文档、agent 定义或模板发生变更 THEN 每项变更 SHALL 有唯一 target_file 的 TDD 和可执行验收，且不得直接修改 `project-docs` 受管目录绕过 AIT。
+
+
+        6. WHEN 用户在真实宿主启用新版 Skill THEN 系统 SHALL 明确区分发现加载、实际生成、工具拦截和测试各自已完成的证据，不以静态清单验证替代真实运行结果。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:runtime"
+      action: modify
+      target_id: "[FSD]-ait-skill:runtime"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill:runtime -->
+
+        ## runtime Node 运行时与安装
+
+
+        ### 功能描述
+
+
+        提供不依赖 Python AIT 的 Skill 运行入口，使用 Node.js >=22 和可确定版本的 `ait-core` 包完成首次初始化、CLI 调用和升级。
+
+
+        ### 能力契约
+
+
+        - 提供 Windows 与 POSIX 的 Skill 入口。
+
+        - 首次调用能够定位已安装的 Node `ait-core` bin，或报告可恢复的安装错误。
+
+        - 安装、升级和卸载不修改项目规格内容；项目规格写入只由 Node wrapper 完成。
+
+        - 运行结果遵循 core 的 stdout JSON、stderr progress 和退出码契约。
+
+
+        ### 安装管理与安全切换
+
+        install.mjs保留core安装/check，新增install/update/uninstall/check --prefix
+        <dir>。显式目标、staging验证、备份切换与失败恢复，旧Python安装--replace-legacy才替换。安装管理不修改project-docs/宿主全局配置；Node
+        core更新至0.2.1，离线/缓存限制真实报告。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:distribution"
+      action: modify
+      target_id: "[FSD]-ait-skill:distribution"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill:distribution -->
+
+        ## distribution Skill 资产与 Node 契约
+
+
+        ### 功能描述
+
+
+        交付主 Skill、sub-skills、agent 定义、模板和参考文档，并使每项资产的命令、错误码、Node 版本、wrapper 路径和 codegen 收口说明与当前 `ait-core` 0.2.0 契约一致。
+
+
+        ### 能力契约
+
+
+        - 主 Skill 使用项目本地 `project-docs/.ait/ait-cli`，首次初始化使用随安装位置解析的 Node 入口。
+
+        - 文档不再要求 Python、pip、`.venv` 或 `python -m ait.cli`；Node.js >=22 和 `ait-core` 包是运行时前提。
+
+        - 主 Skill 与 sub-skills 明确 Node CLI 的 stderr progress、单 JSON stdout、退出码和业务检查字段。
+
+        - codegen 流程包含完整 bundle 读取、bytes/SHA-256 校验、目标文件范围、generation receipt、receipt verify、acceptance、version confirm
+        和 merge。
+
+        - 正式分发包含 Skill 文档资产和 Node wrapper/安装器，不包含 Python 实现、Python 虚拟环境或旧运行时入口。
+
+        - 旧 Python AIT 项目只支持 Node 单向接管；文档必须明确历史数据保留、wrapper 刷新和 Python 反向读取不保证。
+
+
+        ### 验收与反向要求
+
+
+        资产验收由各自 target_file 的 TDD 负责，Skill 分发测试验证安装、wrapper、命令契约和 codegen 说明的一致性。本 FSD 不实现 ait-core 内部业务，也不直接写
+        `project-docs` 受管目录。
+
+
+        ### v0.3 分发与验证
+
+        版本0.3.0，core依赖0.2.1；维护外层install/update/uninstall用法与历史回执只读语义。使用实际宿主加载验证，自动化报告与真实LLM行为分开。没有钩子仍为约定性治理。
+    - file: tdd/[TDD]-ait-skill-runtime-installer
+      chunk_id: "[TDD]-ait-skill-runtime-installer"
+      action: modify
+      target_id: "[TDD]-ait-skill-runtime-installer"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-runtime-installer -->
+        ## Node ait-core Skill 安装器
+
+        ```yaml
+        target_file: skill/ait/install.mjs
+        ```
+
+        ### 技术栈与实现约束
+
+        - **技术栈**：Node.js >=22 ESM、`node:child_process`、`node:fs`、`node:path`。
+        - **项目模式**：安装器只管理 Skill 目录下的 `node_modules/ait-core`，不修改宿主项目和 project-docs。
+        - **分发输入**：默认从 `AIT_CORE_TARBALL` 读取 tarball，也支持 `--core-tarball <path>`；不隐式访问网络或 registry。
+        - **禁止事项**：不得创建 Python venv、调用 pip、执行 Python AIT；不得执行 project-docs 写操作。
+
+        ### 文件职责
+
+        本文件负责：
+
+        - 检查当前 Node 主版本 >=22。
+        - 将指定 `ait-core` tarball 安装或升级到当前 Skill 的 `node_modules`。
+        - 提供 `--check` 只读检查，返回 Node 版本、包版本和 bin 路径。
+        - 安装成功后验证 `dist/src/bin.js` 存在且 package.json 的 `bin.ait` 指向它。
+        - 输出单个 JSON 结果；npm 的诊断只进入 stderr。
+
+        本文件不负责：
+
+        - 复制 Skill 资产到 Claude 安装目录；外层分发器负责。
+        - 生成项目本地 `project-docs/.ait/ait-cli`；由 `ait init` 负责。
+        - 运行 AIT 业务命令或修改规格。
+
+        ### 命令契约
+
+        ```text
+        node skill/ait/install.mjs --core-tarball <absolute-or-relative-tgz>
+        node skill/ait/install.mjs --check
+        ```
+
+        成功安装返回：
+
+        ```json
+        {"ok":true,"data":{"skill_dir":"...","package":"ait-core","version":"...","bin":"..."}}
+        ```
+
+        失败返回 `NODE_VERSION_UNSUPPORTED`、`CORE_TARBALL_REQUIRED`、`CORE_TARBALL_NOT_FOUND`、`CORE_INSTALL_FAILED` 或 `CORE_BIN_MISSING`。
+
+        ### 核心实现逻辑
+
+        1. 解析自身目录并检查 Node 版本。
+        2. `--check` 时只读取当前 Skill 的 package 和 bin，不执行 npm。
+        3. 安装模式校验 tarball 存在，使用当前 Node 对应的 npm CLI 执行 `npm install --no-save --no-package-lock --prefix <skill_dir> <tarball>`。
+        4. 屏蔽 npm stdout，保留 stderr 作为诊断；以 npm 非零退出映射 `CORE_INSTALL_FAILED`。
+        5. 安装后读取 package.json，验证包名、版本和 `bin.ait` 文件。
+        6. 返回结构化结果。
+
+        ### 错误处理与边界条件
+
+        | 场景 | 处理方式 |
+        |---|---|
+        | Node 版本不足 | 不执行 npm，返回 `NODE_VERSION_UNSUPPORTED` |
+        | 未给 tarball | 返回 `CORE_TARBALL_REQUIRED` |
+        | tarball 不存在 | 返回 `CORE_TARBALL_NOT_FOUND` |
+        | npm 安装失败 | 返回 `CORE_INSTALL_FAILED`，不伪造成功 |
+        | 包安装后 bin 缺失 | 返回 `CORE_BIN_MISSING` |
+        | `--check` | 零写入，不执行 npm |
+        | 重复安装同一版本 | 幂等成功，返回当前版本 |
+
+        ### 单元测试要求
+
+        - **测试文件路径**：`tests/runtime-installer.test.ts`
+        - **测试框架**：Vitest；使用临时 Skill 目录和当前 ait-core tarball。
+
+        正常路径：
+
+        - 安装本地 tarball 后 `--check` 能读出版本和 bin。
+        - 同一 tarball 重复安装不破坏 bin。
+
+        错误路径：
+
+        - 缺 tarball、路径不存在、npm 失败、包 bin 缺失均返回稳定 code。
+        - `--check` 不改变目录字节。
+
+        独立运行命令：
+
+        ```bash
+        npm test -- tests/runtime-installer.test.ts
+        ```
+
+        ### 本轮明确增量（覆盖此前冲突描述）
+
+        实现单个 Node ESM 安装管理入口（无第三方开发依赖），保留旧的 node install.mjs --core-tarball <tgz> 和 --check（原地runtime检查）用法，新增 install/update/uninstall/check --prefix <absolute-or-relative-path> [--core-tarball <tgz>] [--replace-legacy]。
+        所有外层变更必须显式给prefix，不默认全局目录。版本来自分发plugin manifest（本次0.3.0），core要求0.2.1；可从环境AIT_CORE_TARBALL读取tgz但不隐式全局安装。路径在当前cwd解析，sourceDir通过import.meta.url；保持用户cwd，不初始化任何project-docs。成功失败单JSON到stdout，npm stdout/stderr诊断只走stderr；错误exit1，未知/矛盾参数USAGE_ERROR；--check与变更参数互斥，新check只读输出安装/版本/bin/node与managed状态。
+        install目标不存在才安装；已存在拒绝并提示update（不自动覆盖），update要求已受本安装器管理或显式--replace-legacy且目标具name:ait的SKILL.md、bin入口和可辨识Python AIT目录/pyproject；不因为目录叫ait就删除。必须识别阻断空prefix、卷根、用户根、源目录本身、源目录祖先/后代、任意含project-docs/.git的项目根、目标/父链符号链接junction，不能修改非AIT目录。所有操作用fs/path argv不拼shell；验证解析后的绝对路径，后续递归清理只在自己本次mkdtemp staging目录中。拒绝source内symlink，复制资产白名单为SKILL.md README.md install.mjs bin agents references sub-skills templates .claude-plugin；exclude node_modules,Python文件/runtime,.venv,build,cache。必须保留POSIX bin/ait执行位并规范LF，不能复制用户认证配置。
+        外层install/update均先在同文件系统staging复制分发文件，安装core tgz并验证包name/version有效、bin在包内且是regular readable file；用npm-cli.js（env npm_execpath或当前Node安装定位）在Windows直接通过process.execPath执行，不能spawn npm.cmd且不得shell:true。无法定位明确CORE_INSTALL_FAILED，失败保留旧安装。npm --ignore-scripts --no-audit --no-fund --no-save --no-package-lock --prefix staging <tgz>；离线通过npm配置缓存支持，不声称tgz不需要network。可测试真实本地tarball，安装前检查tgz为regular file，不是随意目录。安装runtime完成并以core入口--version验证成功后再切换。
+        运行元数据.at-install.json（或明确唯一名字）记录schemaVersion、kind ait-skills、skillVersion、coreVersion、时间、资产manifest hashes；每个文件摘要不包括runtime/node_modules。check必须验证元数据和内容以及core依赖可导入。更新自动备份旧目录（包含旧依赖/.venv和用户额外文件，保持原bytes）到不被技能递归发现的备份根：默认os.homedir()/.ait-skills-backups可配置 --backup-dir，仅允许新唯一子目录，不覆盖；stage rename到prefix失败应补偿恢复旧目录，跨磁盘备份若rename不支持则先复制完整备份校验后才删除旧目标（更推荐备份选同盘可控路径并不在skills扫描根下），实现不用跨磁盘复制复杂化时明确失败可恢复。uninstall必须先验证管理标识/目录边界，只把已管理安装移到备份后报告（可恢复卸载，不递归抹除用户数据）；不自动卸载旧Python包，旧替换必须显式标志且备份。backup文件冲突不得覆盖。旧安装的额外自定义文件在备份保留并在结果清楚提示。
+        升级目标应使用--prefix处最终路径，不能留下staging绝对路径写到配置；Skill指令从自身文件定位bin。不得改用户其他配置、不移动源仓项目、不中止宿主会话。文档要提示已生成项目wrapper指向旧路径需由新入口refresh，正常同prefix覆盖Node bin路径保持可用。当前用户授权替换两处旧AIT安装但生成agent不能执行；只实现安装器。
+
+        ### 生成执行与验收边界
+        仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。
+    - file: tdd/[TDD]-ait-skill-runtime-install-tests
+      chunk_id: "[TDD]-ait-skill-runtime-install-tests"
+      action: add
+      target_id: "[TDD]-ait-skill-runtime-install-tests"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-runtime-install-tests -->
+        ## tests/installation.test.mjs 文件级设计
+
+        ```yaml
+        target_file: tests/installation.test.mjs
+        ```
+
+        ### 本轮明确增量（覆盖此前冲突描述）
+
+        实现单个 Node ESM 安装管理入口（无第三方开发依赖），保留旧的 node install.mjs --core-tarball <tgz> 和 --check（原地runtime检查）用法，新增 install/update/uninstall/check --prefix <absolute-or-relative-path> [--core-tarball <tgz>] [--replace-legacy]。
+        所有外层变更必须显式给prefix，不默认全局目录。版本来自分发plugin manifest（本次0.3.0），core要求0.2.1；可从环境AIT_CORE_TARBALL读取tgz但不隐式全局安装。路径在当前cwd解析，sourceDir通过import.meta.url；保持用户cwd，不初始化任何project-docs。成功失败单JSON到stdout，npm stdout/stderr诊断只走stderr；错误exit1，未知/矛盾参数USAGE_ERROR；--check与变更参数互斥，新check只读输出安装/版本/bin/node与managed状态。
+        install目标不存在才安装；已存在拒绝并提示update（不自动覆盖），update要求已受本安装器管理或显式--replace-legacy且目标具name:ait的SKILL.md、bin入口和可辨识Python AIT目录/pyproject；不因为目录叫ait就删除。必须识别阻断空prefix、卷根、用户根、源目录本身、源目录祖先/后代、任意含project-docs/.git的项目根、目标/父链符号链接junction，不能修改非AIT目录。所有操作用fs/path argv不拼shell；验证解析后的绝对路径，后续递归清理只在自己本次mkdtemp staging目录中。拒绝source内symlink，复制资产白名单为SKILL.md README.md install.mjs bin agents references sub-skills templates .claude-plugin；exclude node_modules,Python文件/runtime,.venv,build,cache。必须保留POSIX bin/ait执行位并规范LF，不能复制用户认证配置。
+        外层install/update均先在同文件系统staging复制分发文件，安装core tgz并验证包name/version有效、bin在包内且是regular readable file；用npm-cli.js（env npm_execpath或当前Node安装定位）在Windows直接通过process.execPath执行，不能spawn npm.cmd且不得shell:true。无法定位明确CORE_INSTALL_FAILED，失败保留旧安装。npm --ignore-scripts --no-audit --no-fund --no-save --no-package-lock --prefix staging <tgz>；离线通过npm配置缓存支持，不声称tgz不需要network。可测试真实本地tarball，安装前检查tgz为regular file，不是随意目录。安装runtime完成并以core入口--version验证成功后再切换。
+        运行元数据.at-install.json（或明确唯一名字）记录schemaVersion、kind ait-skills、skillVersion、coreVersion、时间、资产manifest hashes；每个文件摘要不包括runtime/node_modules。check必须验证元数据和内容以及core依赖可导入。更新自动备份旧目录（包含旧依赖/.venv和用户额外文件，保持原bytes）到不被技能递归发现的备份根：默认os.homedir()/.ait-skills-backups可配置 --backup-dir，仅允许新唯一子目录，不覆盖；stage rename到prefix失败应补偿恢复旧目录，跨磁盘备份若rename不支持则先复制完整备份校验后才删除旧目标（更推荐备份选同盘可控路径并不在skills扫描根下），实现不用跨磁盘复制复杂化时明确失败可恢复。uninstall必须先验证管理标识/目录边界，只把已管理安装移到备份后报告（可恢复卸载，不递归抹除用户数据）；不自动卸载旧Python包，旧替换必须显式标志且备份。backup文件冲突不得覆盖。旧安装的额外自定义文件在备份保留并在结果清楚提示。
+        升级目标应使用--prefix处最终路径，不能留下staging绝对路径写到配置；Skill指令从自身文件定位bin。不得改用户其他配置、不移动源仓项目、不中止宿主会话。文档要提示已生成项目wrapper指向旧路径需由新入口refresh，正常同prefix覆盖Node bin路径保持可用。当前用户授权替换两处旧AIT安装但生成agent不能执行；只实现安装器。
+        本文件为Node内置test/assert集成测试，只允许临时目录。实际进程测试install/check/update/uninstall/legacy replacement、失败npm或tgz保留旧安装bytes、未知目录拒绝、dangerous prefix拒绝、符号链接/junction拒绝、备份包含旧自定义内容、无Python进入新安装、路径空格Unicode，stdin不询问。使用真实core本地tarball环境AIT_TEST_CORE_TARBALL；可用npm pack --ignore-scripts从已安装core打包并cache existing deps离线测试；常规npm test不得网络依赖，不用skip冒充安装可用。fixture npm可控制fail但至少一条真实离线安装/更新闭环（记录实际依赖就位）。禁止删真实用户目录。
+
+        ### 生成执行与验收边界
+        仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。
+    - file: tdd/[TDD]-ait-skill-asset-contract-tests
+      chunk_id: "[TDD]-ait-skill-asset-contract-tests"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-contract-tests"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-asset-contract-tests -->
+        ## tests/asset-contracts.test.mjs Node 迁移与验收
+
+        ```yaml
+        target_file: tests/asset-contracts.test.mjs
+        ```
+
+        ### 文件职责与范围
+
+        使用Node内置node:test/assert，验收已安装core0.2.0和正式Skill资产的真实行为；不得用Python/网络或改真实宿主project-docs。所有写测试仅os.tmpdir()中新建ait-skills-test-前缀目录，after清理先验证父目录/前缀/无越界；不要清理别人目录。当前Node=24且须兼容22。
+
+        独立命令 node --test tests/asset-contracts.test.mjs，npm test同义。用createRequire基于项目skill/ait/install.mjs解析ait-core包及yaml依赖，再动态import包根；不深层导入内部实现。通过cwd绑定client时立即构造再还原cwd，测试不并发全局chdir；普通CLI用execFile/spawn运行Node bin（从manifest bin解析），至少有一条真正Windows .cmd/POSIX wrapper调用验证cwd/Unicode/参数/stdout/stderr/退出码。Windows .cmd传参应通过ComSpec /d /s /v:on /c 和固定环境变量名传值，windowsVerbatimArguments:true（值中的!不重新扫描），不使用spawn npm.cmd。
+
+        有意义的验收项目（至少覆盖这些，不以简单匹配标题当充分证明）：
+        1. 遍历正式分发目录（排除node_modules），frontmatter用已安装yaml解析检查name/description、实际资源链接解析存在、所有可执行资源存在；manifest字段name/version/skills/agents合法且相对路径真存在；没有未填充{{AIT_ENTRY}}，不要禁止模板业务占位符。
+        2. 以真实core graph.export及version.list读取当前项目的组合有效目标元数据或只读TDD正文，验证每个正式分发文件有且仅有一个有效TDD target_file（所有运行文件基线和v0.2资产），不把同一个TDD的基线+版本视图当多个属主。测试本身和package也要覆盖。使用公开查询/只读源文件，不写元数据。
+        3. 填充三个模板（确定semantic_name=smoke、requirement_name=behavior、split_name=feature、target_file=hello.mjs、test_command=node hello.mjs，其他占位换具体测试正文）在临时项目经init→version create→无正文create取token→写入→层confirm，不能skipContext。FSD从PRD根派生，TDD父功能split。验证临时声明消费并产生PRD需求→split边，保留根/TEST。
+        4. 真实CLI codegen prepare得到文件指针，验证bytes/hash/非项目内路径并完整读bundle；核对目标。固定测试生成方写hello.mjs（包含Node断言的可运行制品），执行测试，再CLI receipt/verify，assert findings为空。acceptance设置node hello.mjs，再version confirm和merge，assert ran和passed以及phase merged。不要把这条固定fixture当LLM语义质量证明。
+        5. 负向：旧token在重新prepare后不可登记；receipt后改目标verify发现ARTIFACT_CHANGED，恢复后或重prepare核对再登记才合入；验收失败外层ok仍true但data.passed=false；confirm失败不可进入merge。模板/命令测试能捕捉current契约漂移；捕捉specgraph查询--depends-on direction、baseline-summary YAML与JSON投影一致、state数据read-only且无活动返回NO_VERSION。
+        6. 运行install.mjs --check的前后文件内容快照不变；已有runtime本地能用；读取退出码和stderr规范，不需要再次下载安装包。Skill旧Python流程特征只禁止可执行旧入口/失效参数，不把宿主Python业务代码误判。读.md中的错误承诺可有限断言但不覆盖真实流程。
+        7. 列表统计明确真正执行/skip，不把缺core等前提失败写成通过。避免测试依赖开发机器绝对D盘路径。清理仅自己拥有的测试目录和其codegen临时目录。
+
+        可读取一次最终分发文件以运行资产验收，不更改其他文件；若模板接口不一致报告主编排者，由对应目标任务修改。
+
+        只负责本 target_file，不改其他目标、规格、Git历史或真实历史项目。保持原Skill有用的写作方法，移除与当前Node契约冲突的旧运行说明。不把未实现的安装器、宿主钩子或测试说成已有。
+
+        ### 已核对的 ait-core 0.2.0 契约
+
+        - Node.js >=22；Skill 的 bin/ait.cmd（Windows）或 bin/ait（POSIX）可通过 AIT_CORE_BIN 显式覆盖，默认用 Skill 自身 node_modules/ait-core/dist/src/bin.js。install.mjs --core-tarball <tgz> 只安装 core 依赖；--check 只读检查安装。tarball 的传递依赖可能访问 npm 配置的 registry；离线须预先缓存且设置 npm_config_offline=true。安装器不会复制 Skill 到用户目录，也不替换占位符，不安装宿主钩子。
+        - 引导命令必须从目标项目根运行，不能 cd 到 Skill 目录后初始化用户项目。定位本次读取的 SKILL.md 的绝对目录，调用同目录 bin 下入口。文档不依赖 {{AIT_ENTRY}} 被未实现的安装器替换，不使用未定义的宿主环境变量定位。初始化后优先项目 wrapper；切换包/Node 路径用新入口 init --refresh-wrapper。只刷新 wrapper，不清理历史 config.local.yaml 的旧 skill_dir/cli_path 字段。
+        - stdout 通常是单 JSON {ok:true,data} / {ok:false,code,error}；baseline-summary 成功缺省是 YAML 数组，--format json 是 {ok:true,data:items}。stderr 是阶段进度 JSON 行。exit 0/1 只反映外层 ok。
+        - init --check 返回内层 {ok,missing}，检查骨架、索引/图是否存在、根文档和入口，不替代图/元数据完整性验证。--version 返回文档版本 JSON，不是 npm 包版本；包版本读已安装 package.json 或 install.mjs --check。
+        - version create/commit/status/confirm/merge <v>；version revert <v> --confirm；backfill-tags 无位置参数。layer create/confirm/revert、fsd decompose 不接受 --version。version commit 无 -m/--message；confirm 无 conflict-policy；merge 无 allow-dirty-git；create 无 based-on。
+        - create 无正文取 background/context_token，有正文携同一意图令牌。--content 与 --content-file 互斥。默认 action 对已存在基线 ID 为 modify，否则 add。--file 允许本层前缀与可选 .md，split 默认父文件；正文包含请求的 chunk，split 写入不强迫重传根，省略其他 chunk 保留。修改整个 chunk 必须保留其所需正文。
+        - layer confirm 只从对应 creating 阶段推进，提交本层；没有写入不能从 prd-confirm 直接 fsd confirm。layer revert 只从同层 confirm 回该层 creating，不能任意向上跳。已逐层确认后通常无需 version commit，否则 COMMIT_EMPTY。上层返工从当前后续相位无直接跳转，先诊断并规划新的受控迭代，不教人手改 phase。
+        - version confirm 会执行验收、重检、保存确认计划，并可能提交宿主 Git；merge 要求已有有效确认计划并提升基线。confirm 不是查询。revert 不带 --confirm 只返回 USAGE_ERROR，不提供影响预览。回滚须明确用户目标与授权，可先查 version status/state 和双仓 Git；只读 Node API version.list/inspect 可辅助，但 CLI 没有对应命令。
+        - acceptance set <command>/show/run；未配置 {ran:false,passed:true} 是跳过。图诊断外层成功后检查 passed/violations 以及 policy_violations/warnings；回执 report 下 findings 非空可能仍 passed:true。push 检查 host.status/docs.status；失败可藏在内层 detail，不能只看 code 或退出码。
+        - search <q> --scope baseline|all，默认 baseline；baseline-summary --scope prd|all。deps <id> --direction in|out|both；specgraph query 另有 --derives/--decomposes/--details/--depends-on/--version；旧 --deps 等无效。specgraph export [--version] 输出存储图 JSON，默认基线，不是组合视图或 DOT。没有 graph-html、通用 help、signal/cancel。sync/reindex 是写操作，不可用作只读诊断。
+        - 四关系：PRD 根→FSD 根 derives 一对一；PRD 需求→FSD 功能 split derives 多对多；FSD split→子 FSD 根 decomposes；叶 split→TDD details；同父兄弟功能 split 之间 depends_on。FSD split 中临时 YAML derives 用完整 PRD ID，depends_on 用兄弟短名；合法键消费后移入图。每个 chunk 每种关系省略键保留，显式 [] 清除本次声明所有的该类边；不清除命令出生边。:TEST 不作为 derives 目标，测试 TDD 可 details 到 :TEST。
+        - CLI codegen prepare <TDD> [--version] 固定返回仓外文件指针 {bundle_path,sha256,bytes,version,target_file,tdd_root,source_file,generation_token}，会写交付元数据。内存正文 content/target_state 只在 Node API delivery.prepare 默认 memory 模式提供。CLI 目标 loaded/absent/unreadable 在 bundle 内；不可读则停止。
+        - 对磁盘完整字节核对 SHA256/bytes 不等于模型已收到全文；须完整读取或分段拼齐并确认没有截断。输入缺失/损坏时停止。调用隔离生成 agent，只有该目标的完整 bundle 作为项目规格输入；全局宿主规则仍生效。只改唯一 target_file，需要第二文件则返回主编排者用独立 TDD 安排。技术栈由目标 TDD 决定，AIT 不依赖 Python 不等于禁止生成 Python 制品。
+        - 生成并验证目标后由主编排者用 generation_token 调 codegen receipt，再 codegen verify --version，执行项目验收，最终 confirm→merge。重复 prepare 使旧令牌和回执失效；后续制品变化须重新交付核对/调整/测试并重新登记。基线 version=null 可登记回执但无基线 verify。回执证明字节绑定，不证明 agent 身份或测试正确性。
+        - core 不创建 agent。guard 是同步 Node API core.guard.evaluate({toolName,input})，CLI 没有 guard 命令；没有工具拦截接入时只有约定性治理，不能宣称普通 Skill 自动强制拦截。能调用时按真实宿主字段映射 write/edit/shell 并执行 block；目标文件独占限制仍由宿主另外落实。agent 不自行 prepare/receipt/confirm/merge。
+        - 受管 project-docs/docs、versions、.meta 不直接写。草稿在仓外临时目录，交给正式 create。旧 Python 历史只承诺 Node 单向接管；不要重写历史或两套 writer 混用。中途流程接续/真实宿主 UI 加载/真实 LLM 语义质量须独立验证，不宣称已完成。
+
+
+        ### 实现与验证
+
+        按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
+
+        ### 本轮明确增量（覆盖此前冲突描述）
+
+        将硬编码项目/插件0.2.0更新为0.3.0，core0.2.1；npm test脚本改node --test tests/*.test.mjs。唯一属主检查从公开version.list选择当前活动版本，否则baseline；不能固定v0.2导致后续无法自举，当前图query选择同一scope。保留所有原行为测试，在fixture merge后再codegen verify要求findings为空，旧token仍被拒绝。新外层installer文件/TDD同样纳管。
+
+        ### 生成执行与验收边界
+        仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。
+    - file: tdd/[TDD]-ait-skill-asset-package-manifest
+      chunk_id: "[TDD]-ait-skill-asset-package-manifest"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-package-manifest"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-asset-package-manifest -->
+        ## package.json Node 迁移与验收
+
+        ```yaml
+        target_file: package.json
+        ```
+
+        ### 文件职责与范围
+
+        仓库开发package.json，name ait-skills version0.2.0 private:true type:module engines.node >=22，scripts.test="node --test tests/asset-contracts.test.mjs"；不添加网络依赖/无lock必要，不宣称npm发布。此文件只用于运行验收不冒充core包/Skill安装包。
+
+        只负责本 target_file，不改其他目标、规格、Git历史或真实历史项目。保持原Skill有用的写作方法，移除与当前Node契约冲突的旧运行说明。不把未实现的安装器、宿主钩子或测试说成已有。
+
+        ### 已核对的 ait-core 0.2.0 契约
+
+        - Node.js >=22；Skill 的 bin/ait.cmd（Windows）或 bin/ait（POSIX）可通过 AIT_CORE_BIN 显式覆盖，默认用 Skill 自身 node_modules/ait-core/dist/src/bin.js。install.mjs --core-tarball <tgz> 只安装 core 依赖；--check 只读检查安装。tarball 的传递依赖可能访问 npm 配置的 registry；离线须预先缓存且设置 npm_config_offline=true。安装器不会复制 Skill 到用户目录，也不替换占位符，不安装宿主钩子。
+        - 引导命令必须从目标项目根运行，不能 cd 到 Skill 目录后初始化用户项目。定位本次读取的 SKILL.md 的绝对目录，调用同目录 bin 下入口。文档不依赖 {{AIT_ENTRY}} 被未实现的安装器替换，不使用未定义的宿主环境变量定位。初始化后优先项目 wrapper；切换包/Node 路径用新入口 init --refresh-wrapper。只刷新 wrapper，不清理历史 config.local.yaml 的旧 skill_dir/cli_path 字段。
+        - stdout 通常是单 JSON {ok:true,data} / {ok:false,code,error}；baseline-summary 成功缺省是 YAML 数组，--format json 是 {ok:true,data:items}。stderr 是阶段进度 JSON 行。exit 0/1 只反映外层 ok。
+        - init --check 返回内层 {ok,missing}，检查骨架、索引/图是否存在、根文档和入口，不替代图/元数据完整性验证。--version 返回文档版本 JSON，不是 npm 包版本；包版本读已安装 package.json 或 install.mjs --check。
+        - version create/commit/status/confirm/merge <v>；version revert <v> --confirm；backfill-tags 无位置参数。layer create/confirm/revert、fsd decompose 不接受 --version。version commit 无 -m/--message；confirm 无 conflict-policy；merge 无 allow-dirty-git；create 无 based-on。
+        - create 无正文取 background/context_token，有正文携同一意图令牌。--content 与 --content-file 互斥。默认 action 对已存在基线 ID 为 modify，否则 add。--file 允许本层前缀与可选 .md，split 默认父文件；正文包含请求的 chunk，split 写入不强迫重传根，省略其他 chunk 保留。修改整个 chunk 必须保留其所需正文。
+        - layer confirm 只从对应 creating 阶段推进，提交本层；没有写入不能从 prd-confirm 直接 fsd confirm。layer revert 只从同层 confirm 回该层 creating，不能任意向上跳。已逐层确认后通常无需 version commit，否则 COMMIT_EMPTY。上层返工从当前后续相位无直接跳转，先诊断并规划新的受控迭代，不教人手改 phase。
+        - version confirm 会执行验收、重检、保存确认计划，并可能提交宿主 Git；merge 要求已有有效确认计划并提升基线。confirm 不是查询。revert 不带 --confirm 只返回 USAGE_ERROR，不提供影响预览。回滚须明确用户目标与授权，可先查 version status/state 和双仓 Git；只读 Node API version.list/inspect 可辅助，但 CLI 没有对应命令。
+        - acceptance set <command>/show/run；未配置 {ran:false,passed:true} 是跳过。图诊断外层成功后检查 passed/violations 以及 policy_violations/warnings；回执 report 下 findings 非空可能仍 passed:true。push 检查 host.status/docs.status；失败可藏在内层 detail，不能只看 code 或退出码。
+        - search <q> --scope baseline|all，默认 baseline；baseline-summary --scope prd|all。deps <id> --direction in|out|both；specgraph query 另有 --derives/--decomposes/--details/--depends-on/--version；旧 --deps 等无效。specgraph export [--version] 输出存储图 JSON，默认基线，不是组合视图或 DOT。没有 graph-html、通用 help、signal/cancel。sync/reindex 是写操作，不可用作只读诊断。
+        - 四关系：PRD 根→FSD 根 derives 一对一；PRD 需求→FSD 功能 split derives 多对多；FSD split→子 FSD 根 decomposes；叶 split→TDD details；同父兄弟功能 split 之间 depends_on。FSD split 中临时 YAML derives 用完整 PRD ID，depends_on 用兄弟短名；合法键消费后移入图。每个 chunk 每种关系省略键保留，显式 [] 清除本次声明所有的该类边；不清除命令出生边。:TEST 不作为 derives 目标，测试 TDD 可 details 到 :TEST。
+        - CLI codegen prepare <TDD> [--version] 固定返回仓外文件指针 {bundle_path,sha256,bytes,version,target_file,tdd_root,source_file,generation_token}，会写交付元数据。内存正文 content/target_state 只在 Node API delivery.prepare 默认 memory 模式提供。CLI 目标 loaded/absent/unreadable 在 bundle 内；不可读则停止。
+        - 对磁盘完整字节核对 SHA256/bytes 不等于模型已收到全文；须完整读取或分段拼齐并确认没有截断。输入缺失/损坏时停止。调用隔离生成 agent，只有该目标的完整 bundle 作为项目规格输入；全局宿主规则仍生效。只改唯一 target_file，需要第二文件则返回主编排者用独立 TDD 安排。技术栈由目标 TDD 决定，AIT 不依赖 Python 不等于禁止生成 Python 制品。
+        - 生成并验证目标后由主编排者用 generation_token 调 codegen receipt，再 codegen verify --version，执行项目验收，最终 confirm→merge。重复 prepare 使旧令牌和回执失效；后续制品变化须重新交付核对/调整/测试并重新登记。基线 version=null 可登记回执但无基线 verify。回执证明字节绑定，不证明 agent 身份或测试正确性。
+        - core 不创建 agent。guard 是同步 Node API core.guard.evaluate({toolName,input})，CLI 没有 guard 命令；没有工具拦截接入时只有约定性治理，不能宣称普通 Skill 自动强制拦截。能调用时按真实宿主字段映射 write/edit/shell 并执行 block；目标文件独占限制仍由宿主另外落实。agent 不自行 prepare/receipt/confirm/merge。
+        - 受管 project-docs/docs、versions、.meta 不直接写。草稿在仓外临时目录，交给正式 create。旧 Python 历史只承诺 Node 单向接管；不要重写历史或两套 writer 混用。中途流程接续/真实宿主 UI 加载/真实 LLM 语义质量须独立验证，不宣称已完成。
+
+
+        ### 实现与验证
+
+        按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
+
+        ### 本轮明确增量（覆盖此前冲突描述）
+
+        更新版本0.3.0，scripts.test为node --test tests/*.test.mjs，无外部测试依赖，其余保持。
+
+        ### 生成执行与验收边界
+        仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。
+    - file: tdd/[TDD]-ait-skill-asset-plugin-manifest
+      chunk_id: "[TDD]-ait-skill-asset-plugin-manifest"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-plugin-manifest"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-asset-plugin-manifest -->
+        ## skill/ait/.claude-plugin/plugin.json Node 迁移与验收
+
+        ```yaml
+        target_file: skill/ait/.claude-plugin/plugin.json
+        ```
+
+        ### 文件职责与范围
+
+        JSON插件元数据 name=ait version=0.2.0 author保持AIT contributors；描述 Node 核心/规格编排。官方插件manifest允许skills路径直接指向含SKILL.md目录；设skills:["./"]，默认agents/位置已有agent定义，可显式agents:["./agents/codegen-generator.md"]。不要指向原Python仓当新项目远端，未配置远端则省略homepage/repository。无Python安装hook，无凭空自动拦截。不声明自动安装npm。
+
+        只负责本 target_file，不改其他目标、规格、Git历史或真实历史项目。保持原Skill有用的写作方法，移除与当前Node契约冲突的旧运行说明。不把未实现的安装器、宿主钩子或测试说成已有。
+
+        ### 已核对的 ait-core 0.2.0 契约
+
+        - Node.js >=22；Skill 的 bin/ait.cmd（Windows）或 bin/ait（POSIX）可通过 AIT_CORE_BIN 显式覆盖，默认用 Skill 自身 node_modules/ait-core/dist/src/bin.js。install.mjs --core-tarball <tgz> 只安装 core 依赖；--check 只读检查安装。tarball 的传递依赖可能访问 npm 配置的 registry；离线须预先缓存且设置 npm_config_offline=true。安装器不会复制 Skill 到用户目录，也不替换占位符，不安装宿主钩子。
+        - 引导命令必须从目标项目根运行，不能 cd 到 Skill 目录后初始化用户项目。定位本次读取的 SKILL.md 的绝对目录，调用同目录 bin 下入口。文档不依赖 {{AIT_ENTRY}} 被未实现的安装器替换，不使用未定义的宿主环境变量定位。初始化后优先项目 wrapper；切换包/Node 路径用新入口 init --refresh-wrapper。只刷新 wrapper，不清理历史 config.local.yaml 的旧 skill_dir/cli_path 字段。
+        - stdout 通常是单 JSON {ok:true,data} / {ok:false,code,error}；baseline-summary 成功缺省是 YAML 数组，--format json 是 {ok:true,data:items}。stderr 是阶段进度 JSON 行。exit 0/1 只反映外层 ok。
+        - init --check 返回内层 {ok,missing}，检查骨架、索引/图是否存在、根文档和入口，不替代图/元数据完整性验证。--version 返回文档版本 JSON，不是 npm 包版本；包版本读已安装 package.json 或 install.mjs --check。
+        - version create/commit/status/confirm/merge <v>；version revert <v> --confirm；backfill-tags 无位置参数。layer create/confirm/revert、fsd decompose 不接受 --version。version commit 无 -m/--message；confirm 无 conflict-policy；merge 无 allow-dirty-git；create 无 based-on。
+        - create 无正文取 background/context_token，有正文携同一意图令牌。--content 与 --content-file 互斥。默认 action 对已存在基线 ID 为 modify，否则 add。--file 允许本层前缀与可选 .md，split 默认父文件；正文包含请求的 chunk，split 写入不强迫重传根，省略其他 chunk 保留。修改整个 chunk 必须保留其所需正文。
+        - layer confirm 只从对应 creating 阶段推进，提交本层；没有写入不能从 prd-confirm 直接 fsd confirm。layer revert 只从同层 confirm 回该层 creating，不能任意向上跳。已逐层确认后通常无需 version commit，否则 COMMIT_EMPTY。上层返工从当前后续相位无直接跳转，先诊断并规划新的受控迭代，不教人手改 phase。
+        - version confirm 会执行验收、重检、保存确认计划，并可能提交宿主 Git；merge 要求已有有效确认计划并提升基线。confirm 不是查询。revert 不带 --confirm 只返回 USAGE_ERROR，不提供影响预览。回滚须明确用户目标与授权，可先查 version status/state 和双仓 Git；只读 Node API version.list/inspect 可辅助，但 CLI 没有对应命令。
+        - acceptance set <command>/show/run；未配置 {ran:false,passed:true} 是跳过。图诊断外层成功后检查 passed/violations 以及 policy_violations/warnings；回执 report 下 findings 非空可能仍 passed:true。push 检查 host.status/docs.status；失败可藏在内层 detail，不能只看 code 或退出码。
+        - search <q> --scope baseline|all，默认 baseline；baseline-summary --scope prd|all。deps <id> --direction in|out|both；specgraph query 另有 --derives/--decomposes/--details/--depends-on/--version；旧 --deps 等无效。specgraph export [--version] 输出存储图 JSON，默认基线，不是组合视图或 DOT。没有 graph-html、通用 help、signal/cancel。sync/reindex 是写操作，不可用作只读诊断。
+        - 四关系：PRD 根→FSD 根 derives 一对一；PRD 需求→FSD 功能 split derives 多对多；FSD split→子 FSD 根 decomposes；叶 split→TDD details；同父兄弟功能 split 之间 depends_on。FSD split 中临时 YAML derives 用完整 PRD ID，depends_on 用兄弟短名；合法键消费后移入图。每个 chunk 每种关系省略键保留，显式 [] 清除本次声明所有的该类边；不清除命令出生边。:TEST 不作为 derives 目标，测试 TDD 可 details 到 :TEST。
+        - CLI codegen prepare <TDD> [--version] 固定返回仓外文件指针 {bundle_path,sha256,bytes,version,target_file,tdd_root,source_file,generation_token}，会写交付元数据。内存正文 content/target_state 只在 Node API delivery.prepare 默认 memory 模式提供。CLI 目标 loaded/absent/unreadable 在 bundle 内；不可读则停止。
+        - 对磁盘完整字节核对 SHA256/bytes 不等于模型已收到全文；须完整读取或分段拼齐并确认没有截断。输入缺失/损坏时停止。调用隔离生成 agent，只有该目标的完整 bundle 作为项目规格输入；全局宿主规则仍生效。只改唯一 target_file，需要第二文件则返回主编排者用独立 TDD 安排。技术栈由目标 TDD 决定，AIT 不依赖 Python 不等于禁止生成 Python 制品。
+        - 生成并验证目标后由主编排者用 generation_token 调 codegen receipt，再 codegen verify --version，执行项目验收，最终 confirm→merge。重复 prepare 使旧令牌和回执失效；后续制品变化须重新交付核对/调整/测试并重新登记。基线 version=null 可登记回执但无基线 verify。回执证明字节绑定，不证明 agent 身份或测试正确性。
+        - core 不创建 agent。guard 是同步 Node API core.guard.evaluate({toolName,input})，CLI 没有 guard 命令；没有工具拦截接入时只有约定性治理，不能宣称普通 Skill 自动强制拦截。能调用时按真实宿主字段映射 write/edit/shell 并执行 block；目标文件独占限制仍由宿主另外落实。agent 不自行 prepare/receipt/confirm/merge。
+        - 受管 project-docs/docs、versions、.meta 不直接写。草稿在仓外临时目录，交给正式 create。旧 Python 历史只承诺 Node 单向接管；不要重写历史或两套 writer 混用。中途流程接续/真实宿主 UI 加载/真实 LLM 语义质量须独立验证，不宣称已完成。
+
+
+        ### 实现与验证
+
+        按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
+
+        ### 本轮明确增量（覆盖此前冲突描述）
+
+        更新version0.3.0；远端仓用户已确定 https://github.com/AIT-Squad/ait-skills.git 可记录repository；保留name/skills/agents布局，真实claude plugin validate校验，不加自动安装hook。
+
+        ### 生成执行与验收边界
+        仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。
+    - file: tdd/[TDD]-ait-skill-asset-readme
+      chunk_id: "[TDD]-ait-skill-asset-readme"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-readme"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-asset-readme -->
+        ## skill/ait/README.md Node 迁移与验收
+
+        ```yaml
+        target_file: skill/ait/README.md
+        ```
+
+        ### 文件职责与范围
+
+        给出真正可执行的手工分发说明：把本目录的分发资产复制到用户指定独立 Skill 安装位置，不复制 node_modules/运行缓存；再在该最终位置用绝对路径 node <skill>/install.mjs --core-tarball <tgz>，--check。POSIX 设置 bin/ait 执行位。使用时保持用户项目 cwd，调用安装位置绝对 bin，首次 init 或已有项目 refresh；说明 guard/agent 可用性依宿主，Markdown不等于钩子；引用代码生成agent定义，由宿主加载或注入，不保证所有宿主自动发现嵌套 agent。核心包版本用安装器check，项目--version是文档版本。本地tgz可能下载yaml/zod，离线仅缓存充分时可 npm_config_offline。外层自动复制/卸载器目前未实现，手工移除仅该安装目录（不删项目）。插件 manifest 提供本地插件描述，实际客户端加载尚未此测试验证；不捏造新远端仓URL或发布状态。列维护的7参考+3模板，其他元数据模板不作为分发入口。测试在仓库根 npm test；保持现实证据与限制。
+
+        只负责本 target_file，不改其他目标、规格、Git历史或真实历史项目。保持原Skill有用的写作方法，移除与当前Node契约冲突的旧运行说明。不把未实现的安装器、宿主钩子或测试说成已有。
+
+        ### 已核对的 ait-core 0.2.0 契约
+
+        - Node.js >=22；Skill 的 bin/ait.cmd（Windows）或 bin/ait（POSIX）可通过 AIT_CORE_BIN 显式覆盖，默认用 Skill 自身 node_modules/ait-core/dist/src/bin.js。install.mjs --core-tarball <tgz> 只安装 core 依赖；--check 只读检查安装。tarball 的传递依赖可能访问 npm 配置的 registry；离线须预先缓存且设置 npm_config_offline=true。安装器不会复制 Skill 到用户目录，也不替换占位符，不安装宿主钩子。
+        - 引导命令必须从目标项目根运行，不能 cd 到 Skill 目录后初始化用户项目。定位本次读取的 SKILL.md 的绝对目录，调用同目录 bin 下入口。文档不依赖 {{AIT_ENTRY}} 被未实现的安装器替换，不使用未定义的宿主环境变量定位。初始化后优先项目 wrapper；切换包/Node 路径用新入口 init --refresh-wrapper。只刷新 wrapper，不清理历史 config.local.yaml 的旧 skill_dir/cli_path 字段。
+        - stdout 通常是单 JSON {ok:true,data} / {ok:false,code,error}；baseline-summary 成功缺省是 YAML 数组，--format json 是 {ok:true,data:items}。stderr 是阶段进度 JSON 行。exit 0/1 只反映外层 ok。
+        - init --check 返回内层 {ok,missing}，检查骨架、索引/图是否存在、根文档和入口，不替代图/元数据完整性验证。--version 返回文档版本 JSON，不是 npm 包版本；包版本读已安装 package.json 或 install.mjs --check。
+        - version create/commit/status/confirm/merge <v>；version revert <v> --confirm；backfill-tags 无位置参数。layer create/confirm/revert、fsd decompose 不接受 --version。version commit 无 -m/--message；confirm 无 conflict-policy；merge 无 allow-dirty-git；create 无 based-on。
+        - create 无正文取 background/context_token，有正文携同一意图令牌。--content 与 --content-file 互斥。默认 action 对已存在基线 ID 为 modify，否则 add。--file 允许本层前缀与可选 .md，split 默认父文件；正文包含请求的 chunk，split 写入不强迫重传根，省略其他 chunk 保留。修改整个 chunk 必须保留其所需正文。
+        - layer confirm 只从对应 creating 阶段推进，提交本层；没有写入不能从 prd-confirm 直接 fsd confirm。layer revert 只从同层 confirm 回该层 creating，不能任意向上跳。已逐层确认后通常无需 version commit，否则 COMMIT_EMPTY。上层返工从当前后续相位无直接跳转，先诊断并规划新的受控迭代，不教人手改 phase。
+        - version confirm 会执行验收、重检、保存确认计划，并可能提交宿主 Git；merge 要求已有有效确认计划并提升基线。confirm 不是查询。revert 不带 --confirm 只返回 USAGE_ERROR，不提供影响预览。回滚须明确用户目标与授权，可先查 version status/state 和双仓 Git；只读 Node API version.list/inspect 可辅助，但 CLI 没有对应命令。
+        - acceptance set <command>/show/run；未配置 {ran:false,passed:true} 是跳过。图诊断外层成功后检查 passed/violations 以及 policy_violations/warnings；回执 report 下 findings 非空可能仍 passed:true。push 检查 host.status/docs.status；失败可藏在内层 detail，不能只看 code 或退出码。
+        - search <q> --scope baseline|all，默认 baseline；baseline-summary --scope prd|all。deps <id> --direction in|out|both；specgraph query 另有 --derives/--decomposes/--details/--depends-on/--version；旧 --deps 等无效。specgraph export [--version] 输出存储图 JSON，默认基线，不是组合视图或 DOT。没有 graph-html、通用 help、signal/cancel。sync/reindex 是写操作，不可用作只读诊断。
+        - 四关系：PRD 根→FSD 根 derives 一对一；PRD 需求→FSD 功能 split derives 多对多；FSD split→子 FSD 根 decomposes；叶 split→TDD details；同父兄弟功能 split 之间 depends_on。FSD split 中临时 YAML derives 用完整 PRD ID，depends_on 用兄弟短名；合法键消费后移入图。每个 chunk 每种关系省略键保留，显式 [] 清除本次声明所有的该类边；不清除命令出生边。:TEST 不作为 derives 目标，测试 TDD 可 details 到 :TEST。
+        - CLI codegen prepare <TDD> [--version] 固定返回仓外文件指针 {bundle_path,sha256,bytes,version,target_file,tdd_root,source_file,generation_token}，会写交付元数据。内存正文 content/target_state 只在 Node API delivery.prepare 默认 memory 模式提供。CLI 目标 loaded/absent/unreadable 在 bundle 内；不可读则停止。
+        - 对磁盘完整字节核对 SHA256/bytes 不等于模型已收到全文；须完整读取或分段拼齐并确认没有截断。输入缺失/损坏时停止。调用隔离生成 agent，只有该目标的完整 bundle 作为项目规格输入；全局宿主规则仍生效。只改唯一 target_file，需要第二文件则返回主编排者用独立 TDD 安排。技术栈由目标 TDD 决定，AIT 不依赖 Python 不等于禁止生成 Python 制品。
+        - 生成并验证目标后由主编排者用 generation_token 调 codegen receipt，再 codegen verify --version，执行项目验收，最终 confirm→merge。重复 prepare 使旧令牌和回执失效；后续制品变化须重新交付核对/调整/测试并重新登记。基线 version=null 可登记回执但无基线 verify。回执证明字节绑定，不证明 agent 身份或测试正确性。
+        - core 不创建 agent。guard 是同步 Node API core.guard.evaluate({toolName,input})，CLI 没有 guard 命令；没有工具拦截接入时只有约定性治理，不能宣称普通 Skill 自动强制拦截。能调用时按真实宿主字段映射 write/edit/shell 并执行 block；目标文件独占限制仍由宿主另外落实。agent 不自行 prepare/receipt/confirm/merge。
+        - 受管 project-docs/docs、versions、.meta 不直接写。草稿在仓外临时目录，交给正式 create。旧 Python 历史只承诺 Node 单向接管；不要重写历史或两套 writer 混用。中途流程接续/真实宿主 UI 加载/真实 LLM 语义质量须独立验证，不宣称已完成。
+
+
+        ### 实现与验证
+
+        按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
+
+        ### 本轮明确增量（覆盖此前冲突描述）
+
+        按实际install.mjs能力完整重写安装更新卸载说明：实现单个 Node ESM 安装管理入口（无第三方开发依赖），保留旧的 node install.mjs --core-tarball <tgz> 和 --check（原地runtime检查）用法，新增 install/update/uninstall/check --prefix <absolute-or-relative-path> [--core-tarball <tgz>] [--replace-legacy]。
+        所有外层变更必须显式给prefix，不默认全局目录。版本来自分发plugin manifest（本次0.3.0），core要求0.2.1；可从环境AIT_CORE_TARBALL读取tgz但不隐式全局安装。路径在当前cwd解析，sourceDir通过import.meta.url；保持用户cwd，不初始化任何project-docs。成功失败单JSON到stdout，npm stdout/stderr诊断只走stderr；错误exit1，未知/矛盾参数USAGE_ERROR；--check与变更参数互斥，新check只读输出安装/版本/bin/node与managed状态。
+        install目标不存在才安装；已存在拒绝并提示update（不自动覆盖），update要求已受本安装器管理或显式--replace-legacy且目标具name:ait的SKILL.md、bin入口和可辨识Python AIT目录/pyproject；不因为目录叫ait就删除。必须识别阻断空prefix、卷根、用户根、源目录本身、源目录祖先/后代、任意含project-docs/.git的项目根、目标/父链符号链接junction，不能修改非AIT目录。所有操作用fs/path argv不拼shell；验证解析后的绝对路径，后续递归清理只在自己本次mkdtemp staging目录中。拒绝source内symlink，复制资产白名单为SKILL.md README.md install.mjs bin agents references sub-skills templates .claude-plugin；exclude node_modules,Python文件/runtime,.venv,build,cache。必须保留POSIX bin/ait执行位并规范LF，不能复制用户认证配置。
+        外层install/update均先在同文件系统staging复制分发文件，安装core tgz并验证包name/version有效、bin在包内且是regular readable file；用npm-cli.js（env npm_execpath或当前Node安装定位）在Windows直接通过process.execPath执行，不能spawn npm.cmd且不得shell:true。无法定位明确CORE_INSTALL_FAILED，失败保留旧安装。npm --ignore-scripts --no-audit --no-fund --no-save --no-package-lock --prefix staging <tgz>；离线通过npm配置缓存支持，不声称tgz不需要network。可测试真实本地tarball，安装前检查tgz为regular file，不是随意目录。安装runtime完成并以core入口--version验证成功后再切换。
+        运行元数据.at-install.json（或明确唯一名字）记录schemaVersion、kind ait-skills、skillVersion、coreVersion、时间、资产manifest hashes；每个文件摘要不包括runtime/node_modules。check必须验证元数据和内容以及core依赖可导入。更新自动备份旧目录（包含旧依赖/.venv和用户额外文件，保持原bytes）到不被技能递归发现的备份根：默认os.homedir()/.ait-skills-backups可配置 --backup-dir，仅允许新唯一子目录，不覆盖；stage rename到prefix失败应补偿恢复旧目录，跨磁盘备份若rename不支持则先复制完整备份校验后才删除旧目标（更推荐备份选同盘可控路径并不在skills扫描根下），实现不用跨磁盘复制复杂化时明确失败可恢复。uninstall必须先验证管理标识/目录边界，只把已管理安装移到备份后报告（可恢复卸载，不递归抹除用户数据）；不自动卸载旧Python包，旧替换必须显式标志且备份。backup文件冲突不得覆盖。旧安装的额外自定义文件在备份保留并在结果清楚提示。
+        升级目标应使用--prefix处最终路径，不能留下staging绝对路径写到配置；Skill指令从自身文件定位bin。不得改用户其他配置、不移动源仓项目、不中止宿主会话。文档要提示已生成项目wrapper指向旧路径需由新入口refresh，正常同prefix覆盖Node bin路径保持可用。当前用户授权替换两处旧AIT安装但生成agent不能执行；只实现安装器。 增补受控备份/旧Python切换、主Skill定位、core0.2.1，用户目录可显式传C:/Users/.../.codex/skills/ait和.claude/skills/ait。Codex官方推荐.agents/skills，但已安装兼容路径使用真实host发现验证，不随意多装同名；Claude插件实际命名以host inventory为准。历史回执核验在merged可用、旧token不可登记。清楚列本机与其他平台验证范围，不先写不存在的成功结论。
+
+        ### 生成执行与验收边界
+        仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。
+    - file: tdd/[TDD]-ait-skill-asset-skill-manifest
+      chunk_id: "[TDD]-ait-skill-asset-skill-manifest"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-skill-manifest"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-asset-skill-manifest -->
+        ## skill/ait/SKILL.md Node 迁移与验收
+
+        ```yaml
+        target_file: skill/ait/SKILL.md
+        ```
+
+        ### 文件职责与范围
+
+        主路由。保留用户已经形成的 PRD 用户故事/EARS、按共同角色和价值优先 modify 既有需求、完整 chunk 更新而非无变更重传、FSD 黑盒/TDD 文件级白盒、唯一目标和隔离生成原则。精简主文但链接所有7个 references（各说明何时读）、两个 sub-skills（实际相对链接）、3个模板与 agent 定义。修正 CLI/YAML、confirm 副作用、backfill-tags 无参数、Node API 才有 memory/guard、不能假装钩子已安装。首次入口从加载的 SKILL.md 文件实际路径解析，无未实现的替换占位符。示例包括 acceptance run 并核对 ran/passed；流水线中先写三层再确认；不能以无活动版本/merged state 判代码完整。保留 name: ait，description 简洁且精准。支持用户授权持续，不因普通步骤反复要确认；危险回滚需明确授权，单个 /ait 请求不隐含合入或推远端。
+
+        只负责本 target_file，不改其他目标、规格、Git历史或真实历史项目。保持原Skill有用的写作方法，移除与当前Node契约冲突的旧运行说明。不把未实现的安装器、宿主钩子或测试说成已有。
+
+        ### 已核对的 ait-core 0.2.0 契约
+
+        - Node.js >=22；Skill 的 bin/ait.cmd（Windows）或 bin/ait（POSIX）可通过 AIT_CORE_BIN 显式覆盖，默认用 Skill 自身 node_modules/ait-core/dist/src/bin.js。install.mjs --core-tarball <tgz> 只安装 core 依赖；--check 只读检查安装。tarball 的传递依赖可能访问 npm 配置的 registry；离线须预先缓存且设置 npm_config_offline=true。安装器不会复制 Skill 到用户目录，也不替换占位符，不安装宿主钩子。
+        - 引导命令必须从目标项目根运行，不能 cd 到 Skill 目录后初始化用户项目。定位本次读取的 SKILL.md 的绝对目录，调用同目录 bin 下入口。文档不依赖 {{AIT_ENTRY}} 被未实现的安装器替换，不使用未定义的宿主环境变量定位。初始化后优先项目 wrapper；切换包/Node 路径用新入口 init --refresh-wrapper。只刷新 wrapper，不清理历史 config.local.yaml 的旧 skill_dir/cli_path 字段。
+        - stdout 通常是单 JSON {ok:true,data} / {ok:false,code,error}；baseline-summary 成功缺省是 YAML 数组，--format json 是 {ok:true,data:items}。stderr 是阶段进度 JSON 行。exit 0/1 只反映外层 ok。
+        - init --check 返回内层 {ok,missing}，检查骨架、索引/图是否存在、根文档和入口，不替代图/元数据完整性验证。--version 返回文档版本 JSON，不是 npm 包版本；包版本读已安装 package.json 或 install.mjs --check。
+        - version create/commit/status/confirm/merge <v>；version revert <v> --confirm；backfill-tags 无位置参数。layer create/confirm/revert、fsd decompose 不接受 --version。version commit 无 -m/--message；confirm 无 conflict-policy；merge 无 allow-dirty-git；create 无 based-on。
+        - create 无正文取 background/context_token，有正文携同一意图令牌。--content 与 --content-file 互斥。默认 action 对已存在基线 ID 为 modify，否则 add。--file 允许本层前缀与可选 .md，split 默认父文件；正文包含请求的 chunk，split 写入不强迫重传根，省略其他 chunk 保留。修改整个 chunk 必须保留其所需正文。
+        - layer confirm 只从对应 creating 阶段推进，提交本层；没有写入不能从 prd-confirm 直接 fsd confirm。layer revert 只从同层 confirm 回该层 creating，不能任意向上跳。已逐层确认后通常无需 version commit，否则 COMMIT_EMPTY。上层返工从当前后续相位无直接跳转，先诊断并规划新的受控迭代，不教人手改 phase。
+        - version confirm 会执行验收、重检、保存确认计划，并可能提交宿主 Git；merge 要求已有有效确认计划并提升基线。confirm 不是查询。revert 不带 --confirm 只返回 USAGE_ERROR，不提供影响预览。回滚须明确用户目标与授权，可先查 version status/state 和双仓 Git；只读 Node API version.list/inspect 可辅助，但 CLI 没有对应命令。
+        - acceptance set <command>/show/run；未配置 {ran:false,passed:true} 是跳过。图诊断外层成功后检查 passed/violations 以及 policy_violations/warnings；回执 report 下 findings 非空可能仍 passed:true。push 检查 host.status/docs.status；失败可藏在内层 detail，不能只看 code 或退出码。
+        - search <q> --scope baseline|all，默认 baseline；baseline-summary --scope prd|all。deps <id> --direction in|out|both；specgraph query 另有 --derives/--decomposes/--details/--depends-on/--version；旧 --deps 等无效。specgraph export [--version] 输出存储图 JSON，默认基线，不是组合视图或 DOT。没有 graph-html、通用 help、signal/cancel。sync/reindex 是写操作，不可用作只读诊断。
+        - 四关系：PRD 根→FSD 根 derives 一对一；PRD 需求→FSD 功能 split derives 多对多；FSD split→子 FSD 根 decomposes；叶 split→TDD details；同父兄弟功能 split 之间 depends_on。FSD split 中临时 YAML derives 用完整 PRD ID，depends_on 用兄弟短名；合法键消费后移入图。每个 chunk 每种关系省略键保留，显式 [] 清除本次声明所有的该类边；不清除命令出生边。:TEST 不作为 derives 目标，测试 TDD 可 details 到 :TEST。
+        - CLI codegen prepare <TDD> [--version] 固定返回仓外文件指针 {bundle_path,sha256,bytes,version,target_file,tdd_root,source_file,generation_token}，会写交付元数据。内存正文 content/target_state 只在 Node API delivery.prepare 默认 memory 模式提供。CLI 目标 loaded/absent/unreadable 在 bundle 内；不可读则停止。
+        - 对磁盘完整字节核对 SHA256/bytes 不等于模型已收到全文；须完整读取或分段拼齐并确认没有截断。输入缺失/损坏时停止。调用隔离生成 agent，只有该目标的完整 bundle 作为项目规格输入；全局宿主规则仍生效。只改唯一 target_file，需要第二文件则返回主编排者用独立 TDD 安排。技术栈由目标 TDD 决定，AIT 不依赖 Python 不等于禁止生成 Python 制品。
+        - 生成并验证目标后由主编排者用 generation_token 调 codegen receipt，再 codegen verify --version，执行项目验收，最终 confirm→merge。重复 prepare 使旧令牌和回执失效；后续制品变化须重新交付核对/调整/测试并重新登记。基线 version=null 可登记回执但无基线 verify。回执证明字节绑定，不证明 agent 身份或测试正确性。
+        - core 不创建 agent。guard 是同步 Node API core.guard.evaluate({toolName,input})，CLI 没有 guard 命令；没有工具拦截接入时只有约定性治理，不能宣称普通 Skill 自动强制拦截。能调用时按真实宿主字段映射 write/edit/shell 并执行 block；目标文件独占限制仍由宿主另外落实。agent 不自行 prepare/receipt/confirm/merge。
+        - 受管 project-docs/docs、versions、.meta 不直接写。草稿在仓外临时目录，交给正式 create。旧 Python 历史只承诺 Node 单向接管；不要重写历史或两套 writer 混用。中途流程接续/真实宿主 UI 加载/真实 LLM 语义质量须独立验证，不宣称已完成。
+
+
+        ### 实现与验证
+
+        按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
+
+        ### 本轮明确增量（覆盖此前冲突描述）
+
+        保留v0.2方法论，开头运行时要求core0.2.1+；补安装器install/update/uninstall/check简要路由并链接README；codegen verify历史版现在只读比对record/当前制品，不用历史token重新登记。Codex可用$ait/自然请求加载，Claude standalone /ait，插件命名可能/ait:ait以实际发现为准；不宣称所有host识别相同trigger。已有授权延续，不自动修改其它项目；scope保持。
+
+        ### 生成执行与验收边界
+        仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。
+    - file: tdd/[TDD]-ait-skill-ref-version-manager
+      chunk_id: "[TDD]-ait-skill-ref-version-manager"
+      action: modify
+      target_id: "[TDD]-ait-skill-ref-version-manager"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-ref-version-manager -->
+        ## skill/ait/references/version-manager.md Node 迁移与验收
+
+        ```yaml
+        target_file: skill/ait/references/version-manager.md
+        ```
+
+        ### 文件职责与范围
+
+        精确说明每层phase确认返工的前置，不能从后续任意回上层或无内容confirm；规格committed不是制品已完成。confirm验收/计划/自动宿主提交副作用，merge需要有效计划、docs标签。revert需显式确认，缺确认无影响摘要；读version status/state与Git核对后计划，未合入清理版本/已合入回历史锚有影响后续历史。acceptance本地配置，未跑不证明通过，receipt报告策略。push host/docs内层状态，当前分支及docs ait标签，不强推/擅自建远端。
+
+        只负责本 target_file，不改其他目标、规格、Git历史或真实历史项目。保持原Skill有用的写作方法，移除与当前Node契约冲突的旧运行说明。不把未实现的安装器、宿主钩子或测试说成已有。
+
+        ### 已核对的 ait-core 0.2.0 契约
+
+        - Node.js >=22；Skill 的 bin/ait.cmd（Windows）或 bin/ait（POSIX）可通过 AIT_CORE_BIN 显式覆盖，默认用 Skill 自身 node_modules/ait-core/dist/src/bin.js。install.mjs --core-tarball <tgz> 只安装 core 依赖；--check 只读检查安装。tarball 的传递依赖可能访问 npm 配置的 registry；离线须预先缓存且设置 npm_config_offline=true。安装器不会复制 Skill 到用户目录，也不替换占位符，不安装宿主钩子。
+        - 引导命令必须从目标项目根运行，不能 cd 到 Skill 目录后初始化用户项目。定位本次读取的 SKILL.md 的绝对目录，调用同目录 bin 下入口。文档不依赖 {{AIT_ENTRY}} 被未实现的安装器替换，不使用未定义的宿主环境变量定位。初始化后优先项目 wrapper；切换包/Node 路径用新入口 init --refresh-wrapper。只刷新 wrapper，不清理历史 config.local.yaml 的旧 skill_dir/cli_path 字段。
+        - stdout 通常是单 JSON {ok:true,data} / {ok:false,code,error}；baseline-summary 成功缺省是 YAML 数组，--format json 是 {ok:true,data:items}。stderr 是阶段进度 JSON 行。exit 0/1 只反映外层 ok。
+        - init --check 返回内层 {ok,missing}，检查骨架、索引/图是否存在、根文档和入口，不替代图/元数据完整性验证。--version 返回文档版本 JSON，不是 npm 包版本；包版本读已安装 package.json 或 install.mjs --check。
+        - version create/commit/status/confirm/merge <v>；version revert <v> --confirm；backfill-tags 无位置参数。layer create/confirm/revert、fsd decompose 不接受 --version。version commit 无 -m/--message；confirm 无 conflict-policy；merge 无 allow-dirty-git；create 无 based-on。
+        - create 无正文取 background/context_token，有正文携同一意图令牌。--content 与 --content-file 互斥。默认 action 对已存在基线 ID 为 modify，否则 add。--file 允许本层前缀与可选 .md，split 默认父文件；正文包含请求的 chunk，split 写入不强迫重传根，省略其他 chunk 保留。修改整个 chunk 必须保留其所需正文。
+        - layer confirm 只从对应 creating 阶段推进，提交本层；没有写入不能从 prd-confirm 直接 fsd confirm。layer revert 只从同层 confirm 回该层 creating，不能任意向上跳。已逐层确认后通常无需 version commit，否则 COMMIT_EMPTY。上层返工从当前后续相位无直接跳转，先诊断并规划新的受控迭代，不教人手改 phase。
+        - version confirm 会执行验收、重检、保存确认计划，并可能提交宿主 Git；merge 要求已有有效确认计划并提升基线。confirm 不是查询。revert 不带 --confirm 只返回 USAGE_ERROR，不提供影响预览。回滚须明确用户目标与授权，可先查 version status/state 和双仓 Git；只读 Node API version.list/inspect 可辅助，但 CLI 没有对应命令。
+        - acceptance set <command>/show/run；未配置 {ran:false,passed:true} 是跳过。图诊断外层成功后检查 passed/violations 以及 policy_violations/warnings；回执 report 下 findings 非空可能仍 passed:true。push 检查 host.status/docs.status；失败可藏在内层 detail，不能只看 code 或退出码。
+        - search <q> --scope baseline|all，默认 baseline；baseline-summary --scope prd|all。deps <id> --direction in|out|both；specgraph query 另有 --derives/--decomposes/--details/--depends-on/--version；旧 --deps 等无效。specgraph export [--version] 输出存储图 JSON，默认基线，不是组合视图或 DOT。没有 graph-html、通用 help、signal/cancel。sync/reindex 是写操作，不可用作只读诊断。
+        - 四关系：PRD 根→FSD 根 derives 一对一；PRD 需求→FSD 功能 split derives 多对多；FSD split→子 FSD 根 decomposes；叶 split→TDD details；同父兄弟功能 split 之间 depends_on。FSD split 中临时 YAML derives 用完整 PRD ID，depends_on 用兄弟短名；合法键消费后移入图。每个 chunk 每种关系省略键保留，显式 [] 清除本次声明所有的该类边；不清除命令出生边。:TEST 不作为 derives 目标，测试 TDD 可 details 到 :TEST。
+        - CLI codegen prepare <TDD> [--version] 固定返回仓外文件指针 {bundle_path,sha256,bytes,version,target_file,tdd_root,source_file,generation_token}，会写交付元数据。内存正文 content/target_state 只在 Node API delivery.prepare 默认 memory 模式提供。CLI 目标 loaded/absent/unreadable 在 bundle 内；不可读则停止。
+        - 对磁盘完整字节核对 SHA256/bytes 不等于模型已收到全文；须完整读取或分段拼齐并确认没有截断。输入缺失/损坏时停止。调用隔离生成 agent，只有该目标的完整 bundle 作为项目规格输入；全局宿主规则仍生效。只改唯一 target_file，需要第二文件则返回主编排者用独立 TDD 安排。技术栈由目标 TDD 决定，AIT 不依赖 Python 不等于禁止生成 Python 制品。
+        - 生成并验证目标后由主编排者用 generation_token 调 codegen receipt，再 codegen verify --version，执行项目验收，最终 confirm→merge。重复 prepare 使旧令牌和回执失效；后续制品变化须重新交付核对/调整/测试并重新登记。基线 version=null 可登记回执但无基线 verify。回执证明字节绑定，不证明 agent 身份或测试正确性。
+        - core 不创建 agent。guard 是同步 Node API core.guard.evaluate({toolName,input})，CLI 没有 guard 命令；没有工具拦截接入时只有约定性治理，不能宣称普通 Skill 自动强制拦截。能调用时按真实宿主字段映射 write/edit/shell 并执行 block；目标文件独占限制仍由宿主另外落实。agent 不自行 prepare/receipt/confirm/merge。
+        - 受管 project-docs/docs、versions、.meta 不直接写。草稿在仓外临时目录，交给正式 create。旧 Python 历史只承诺 Node 单向接管；不要重写历史或两套 writer 混用。中途流程接续/真实宿主 UI 加载/真实 LLM 语义质量须独立验证，不宣称已完成。
+
+
+        ### 实现与验证
+
+        按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
+
+        ### 本轮明确增量（覆盖此前冲突描述）
+
+        只更新receipt章节：已合入版本的 verify/status 是历史交付身份和当前制品字节比对，不重新判断旧令牌是否可写入；旧令牌仍不得 registerReceipt。历史核验不得套用当前 baseline 的 TDD target_file，应按该版本保留的TDD/交付定位；不能因之后新版本改路径/规格而误查新制品。记录已存在且字节相同不应因 phase=merged 报 TOKEN_STALE；缺回执/MISSING/UNREADABLE/CHANGED 仍诊断。历史记录身份 version/created_at/receipt-vs-delivery/schema 一致性不可放宽。历史source损坏/缺失保留诊断，不谎报当前文件 absent。历史比对不重新认证旧上下文完整指纹或业务语义，文档明确与活动版本严格现状核验的区别。完全只读，无临时bundle/重新prepare/文件写入，不为过期令牌创建新记录。API形状不改，report/block含义保持。 其他版本命令/失败范围保持。
+
+        ### 生成执行与验收边界
+        仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。
+    - file: tdd/[TDD]-ait-skill-asset-resume-subskill
+      chunk_id: "[TDD]-ait-skill-asset-resume-subskill"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-resume-subskill"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-asset-resume-subskill -->
+        ## skill/ait/sub-skills/ait-resume/SKILL.md Node 迁移与验收
+
+        ```yaml
+        target_file: skill/ait/sub-skills/ait-resume/SKILL.md
+        ```
+
+        ### 文件职责与范围
+
+        保留 name: ait-resume。诊断只读先行，列环境/phase/token/回执/业务内层失败/确认过期/回滚/发布分类。去掉不带 confirm 可预览回滚的错误指引，不把 layer revert 视作任意向上退。CONFIG_UNREADABLE 等保留原始定位，失败后不可笼统承诺全回滚。无对应读取方法时不编造命令。COMMIT_EMPTY 在层确认后可正常；缺生成回执需真正完成交付及目标验证而非补造记录。不能仅因代码报错就删除版本、手改元数据、自动 push；恢复延续用户已授权目标。主 Skill 和 version-manager 参考链接。
+
+        只负责本 target_file，不改其他目标、规格、Git历史或真实历史项目。保持原Skill有用的写作方法，移除与当前Node契约冲突的旧运行说明。不把未实现的安装器、宿主钩子或测试说成已有。
+
+        ### 已核对的 ait-core 0.2.0 契约
+
+        - Node.js >=22；Skill 的 bin/ait.cmd（Windows）或 bin/ait（POSIX）可通过 AIT_CORE_BIN 显式覆盖，默认用 Skill 自身 node_modules/ait-core/dist/src/bin.js。install.mjs --core-tarball <tgz> 只安装 core 依赖；--check 只读检查安装。tarball 的传递依赖可能访问 npm 配置的 registry；离线须预先缓存且设置 npm_config_offline=true。安装器不会复制 Skill 到用户目录，也不替换占位符，不安装宿主钩子。
+        - 引导命令必须从目标项目根运行，不能 cd 到 Skill 目录后初始化用户项目。定位本次读取的 SKILL.md 的绝对目录，调用同目录 bin 下入口。文档不依赖 {{AIT_ENTRY}} 被未实现的安装器替换，不使用未定义的宿主环境变量定位。初始化后优先项目 wrapper；切换包/Node 路径用新入口 init --refresh-wrapper。只刷新 wrapper，不清理历史 config.local.yaml 的旧 skill_dir/cli_path 字段。
+        - stdout 通常是单 JSON {ok:true,data} / {ok:false,code,error}；baseline-summary 成功缺省是 YAML 数组，--format json 是 {ok:true,data:items}。stderr 是阶段进度 JSON 行。exit 0/1 只反映外层 ok。
+        - init --check 返回内层 {ok,missing}，检查骨架、索引/图是否存在、根文档和入口，不替代图/元数据完整性验证。--version 返回文档版本 JSON，不是 npm 包版本；包版本读已安装 package.json 或 install.mjs --check。
+        - version create/commit/status/confirm/merge <v>；version revert <v> --confirm；backfill-tags 无位置参数。layer create/confirm/revert、fsd decompose 不接受 --version。version commit 无 -m/--message；confirm 无 conflict-policy；merge 无 allow-dirty-git；create 无 based-on。
+        - create 无正文取 background/context_token，有正文携同一意图令牌。--content 与 --content-file 互斥。默认 action 对已存在基线 ID 为 modify，否则 add。--file 允许本层前缀与可选 .md，split 默认父文件；正文包含请求的 chunk，split 写入不强迫重传根，省略其他 chunk 保留。修改整个 chunk 必须保留其所需正文。
+        - layer confirm 只从对应 creating 阶段推进，提交本层；没有写入不能从 prd-confirm 直接 fsd confirm。layer revert 只从同层 confirm 回该层 creating，不能任意向上跳。已逐层确认后通常无需 version commit，否则 COMMIT_EMPTY。上层返工从当前后续相位无直接跳转，先诊断并规划新的受控迭代，不教人手改 phase。
+        - version confirm 会执行验收、重检、保存确认计划，并可能提交宿主 Git；merge 要求已有有效确认计划并提升基线。confirm 不是查询。revert 不带 --confirm 只返回 USAGE_ERROR，不提供影响预览。回滚须明确用户目标与授权，可先查 version status/state 和双仓 Git；只读 Node API version.list/inspect 可辅助，但 CLI 没有对应命令。
+        - acceptance set <command>/show/run；未配置 {ran:false,passed:true} 是跳过。图诊断外层成功后检查 passed/violations 以及 policy_violations/warnings；回执 report 下 findings 非空可能仍 passed:true。push 检查 host.status/docs.status；失败可藏在内层 detail，不能只看 code 或退出码。
+        - search <q> --scope baseline|all，默认 baseline；baseline-summary --scope prd|all。deps <id> --direction in|out|both；specgraph query 另有 --derives/--decomposes/--details/--depends-on/--version；旧 --deps 等无效。specgraph export [--version] 输出存储图 JSON，默认基线，不是组合视图或 DOT。没有 graph-html、通用 help、signal/cancel。sync/reindex 是写操作，不可用作只读诊断。
+        - 四关系：PRD 根→FSD 根 derives 一对一；PRD 需求→FSD 功能 split derives 多对多；FSD split→子 FSD 根 decomposes；叶 split→TDD details；同父兄弟功能 split 之间 depends_on。FSD split 中临时 YAML derives 用完整 PRD ID，depends_on 用兄弟短名；合法键消费后移入图。每个 chunk 每种关系省略键保留，显式 [] 清除本次声明所有的该类边；不清除命令出生边。:TEST 不作为 derives 目标，测试 TDD 可 details 到 :TEST。
+        - CLI codegen prepare <TDD> [--version] 固定返回仓外文件指针 {bundle_path,sha256,bytes,version,target_file,tdd_root,source_file,generation_token}，会写交付元数据。内存正文 content/target_state 只在 Node API delivery.prepare 默认 memory 模式提供。CLI 目标 loaded/absent/unreadable 在 bundle 内；不可读则停止。
+        - 对磁盘完整字节核对 SHA256/bytes 不等于模型已收到全文；须完整读取或分段拼齐并确认没有截断。输入缺失/损坏时停止。调用隔离生成 agent，只有该目标的完整 bundle 作为项目规格输入；全局宿主规则仍生效。只改唯一 target_file，需要第二文件则返回主编排者用独立 TDD 安排。技术栈由目标 TDD 决定，AIT 不依赖 Python 不等于禁止生成 Python 制品。
+        - 生成并验证目标后由主编排者用 generation_token 调 codegen receipt，再 codegen verify --version，执行项目验收，最终 confirm→merge。重复 prepare 使旧令牌和回执失效；后续制品变化须重新交付核对/调整/测试并重新登记。基线 version=null 可登记回执但无基线 verify。回执证明字节绑定，不证明 agent 身份或测试正确性。
+        - core 不创建 agent。guard 是同步 Node API core.guard.evaluate({toolName,input})，CLI 没有 guard 命令；没有工具拦截接入时只有约定性治理，不能宣称普通 Skill 自动强制拦截。能调用时按真实宿主字段映射 write/edit/shell 并执行 block；目标文件独占限制仍由宿主另外落实。agent 不自行 prepare/receipt/confirm/merge。
+        - 受管 project-docs/docs、versions、.meta 不直接写。草稿在仓外临时目录，交给正式 create。旧 Python 历史只承诺 Node 单向接管；不要重写历史或两套 writer 混用。中途流程接续/真实宿主 UI 加载/真实 LLM 语义质量须独立验证，不宣称已完成。
+
+
+        ### 实现与验证
+
+        按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
+
+        ### 本轮明确增量（覆盖此前冲突描述）
+
+        补merged历史回执核验语义，新core0.2.1过期write token≠历史记录无效；当前制品变化报告current drift，处理需新版本不以历史prepare/登记洗白。安装器失败分辨PATH/npm/CORE_INSTALL_FAILED/NOT_MANAGED，检查backup_path不要乱删prefix。其他规则保持。
+
+        ### 生成执行与验收边界
+        仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。
+  input_fingerprint: 6d8f5d1e8ddb9a48724a2ba941e5f2269b8ad93cfea03537c371bfecdc8ce403
+  conflict_policy: use-version
+revert_anchor: null
+recovery_journal: null
+historical_anchor_repairs:
+  []
+generation:
+  epoch: 6dfe9e28-7bca-4179-9a7a-88808b9b34d1
+  deliveries:
+    - delivery_id: 74d01011-485a-4eda-8ae5-e09be263b6ed
+      token_digest: b1d4af86624c2617a6f3848458af83074a7a12271c59dc294b5595e3f429b7bb
+      version: v0.3
+      version_created_at: 2026-10-25T13:28:31.429Z
+      tdd_root: "[TDD]-ait-skill-asset-contract-tests"
+      target_file: tests/asset-contracts.test.mjs
+      bundle_sha256: b6949713e9d4e059e8ce7d91ccad82a80146b81ee784a69497562727d5c3f92d
+      spec_fingerprint: f2243fd5febc10281f0e65bd752c25f58be11c9324b6d00f1684b4bde1a5e7d3
+      before_artifact:
+        state: loaded
+        sha256: 57f314ff2456996287ad7a38baf01ad4405feafc6324281b0b34bf7a07aed7fc
+      receipt:
+        version: v0.3
+        tdd_root: "[TDD]-ait-skill-asset-contract-tests"
+        target_file: tests/asset-contracts.test.mjs
+        bundle_sha256: b6949713e9d4e059e8ce7d91ccad82a80146b81ee784a69497562727d5c3f92d
+        artifact_sha256: 0f3b333c8317fbe432e88bfff8f487914a2d0aed50c49cc3b454bc2478a50917
+        generated_at: 2026-10-25T14:15:42.013Z
+        delivery_id: 74d01011-485a-4eda-8ae5-e09be263b6ed
+    - delivery_id: ddd64298-9858-4cca-8a44-5747157654d8
+      token_digest: c28a2a57b8771fc8fbbc87675f8394e3fa2a0a71b134ccac80c04996707a5f43
+      version: v0.3
+      version_created_at: 2026-10-25T13:28:31.429Z
+      tdd_root: "[TDD]-ait-skill-asset-package-manifest"
+      target_file: package.json
+      bundle_sha256: 0e914798fadd50ce6387a428963adb8ae972eb8702da228f5e514d7efb840148
+      spec_fingerprint: 8408a0023fe697ea6aa74c307b9373f0ce86085589fe13508c30bb59af272a41
+      before_artifact:
+        state: loaded
+        sha256: afeb341a5cf748f03a172a0b77afb5eb2deeda35e20b6f39d3748c000bda1ef4
+      receipt:
+        version: v0.3
+        tdd_root: "[TDD]-ait-skill-asset-package-manifest"
+        target_file: package.json
+        bundle_sha256: 0e914798fadd50ce6387a428963adb8ae972eb8702da228f5e514d7efb840148
+        artifact_sha256: 2e01a722feff6187bca1839d5b85d040c9781ec540d76b8431a480cf63d031fb
+        generated_at: 2026-10-25T14:15:42.480Z
+        delivery_id: ddd64298-9858-4cca-8a44-5747157654d8
+    - delivery_id: 45332fec-8ebc-4537-b0ca-608daf6af173
+      token_digest: 9efa17eab3d1d18eeccba35814e1f5aad7ad3ba18065d913d63641335b1d51e0
+      version: v0.3
+      version_created_at: 2026-10-25T13:28:31.429Z
+      tdd_root: "[TDD]-ait-skill-asset-plugin-manifest"
+      target_file: skill/ait/.claude-plugin/plugin.json
+      bundle_sha256: f0fd84b42fff14797383a01a045974007559030cc0b45c9e3185895c5e663f20
+      spec_fingerprint: 710c9125b81b68edd513415d05a37a42033d8acf74358f8fbe70d0a5495cd48f
+      before_artifact:
+        state: loaded
+        sha256: 1ce5500781d920e7ba549605a09942fc4f95afe45ac9ff6f753ee6ffd7693c03
+      receipt:
+        version: v0.3
+        tdd_root: "[TDD]-ait-skill-asset-plugin-manifest"
+        target_file: skill/ait/.claude-plugin/plugin.json
+        bundle_sha256: f0fd84b42fff14797383a01a045974007559030cc0b45c9e3185895c5e663f20
+        artifact_sha256: ba98a65161e21dd38975b826d6a43c8b0cf1ba4ec35fd2cfa0d84d8a06bc7725
+        generated_at: 2026-10-25T14:15:42.913Z
+        delivery_id: 45332fec-8ebc-4537-b0ca-608daf6af173
+    - delivery_id: 90f65e93-4188-41ca-8134-bfc517c749de
+      token_digest: 65f0c6663ed6b98bfe79d8460e5813a439746bf0cc701d24724cdda04665726b
+      version: v0.3
+      version_created_at: 2026-10-25T13:28:31.429Z
+      tdd_root: "[TDD]-ait-skill-asset-readme"
+      target_file: skill/ait/readme.md
+      bundle_sha256: d2cea3af9d7fa6ead3b9e1be4e2ed556800043fbd75385ee25099e547f2c3eb0
+      spec_fingerprint: 5da03244ad4ac87cbbe5538832b87400a735520504e57b1378db8073406ff5fa
+      before_artifact:
+        state: loaded
+        sha256: 606728990a64959b52f69a56e206f6110e6410b9047670dff7b2d9fb26f93f36
+      receipt:
+        version: v0.3
+        tdd_root: "[TDD]-ait-skill-asset-readme"
+        target_file: skill/ait/readme.md
+        bundle_sha256: d2cea3af9d7fa6ead3b9e1be4e2ed556800043fbd75385ee25099e547f2c3eb0
+        artifact_sha256: a3adfd4c11cea9c80b4a183fadb6f367b772934a5100e1eca0f7d063d76f3cac
+        generated_at: 2026-10-25T14:15:43.371Z
+        delivery_id: 90f65e93-4188-41ca-8134-bfc517c749de
+    - delivery_id: dcbb5b8a-f224-44cd-88f6-bcdcfcb64d46
+      token_digest: 155715f87332adefd3da8205a7a855ddc6bf6bde5a2c80d8034f2d20b0817229
+      version: v0.3
+      version_created_at: 2026-10-25T13:28:31.429Z
+      tdd_root: "[TDD]-ait-skill-asset-resume-subskill"
+      target_file: skill/ait/sub-skills/ait-resume/skill.md
+      bundle_sha256: 147359755d2fb0f4b12eb1c6e9945a0b8d5ec7c31298dc5ea4a4996c7da2d4f4
+      spec_fingerprint: e40b8b193aa7af3af9edd1573a16e1fad2502dfab3cd483f913a3b3874f74050
+      before_artifact:
+        state: loaded
+        sha256: 05545adff0f9b804b4c44645a92b681971e8baa90480d78f9093c0c563949bf1
+      receipt:
+        version: v0.3
+        tdd_root: "[TDD]-ait-skill-asset-resume-subskill"
+        target_file: skill/ait/sub-skills/ait-resume/skill.md
+        bundle_sha256: 147359755d2fb0f4b12eb1c6e9945a0b8d5ec7c31298dc5ea4a4996c7da2d4f4
+        artifact_sha256: a74f5b5ec16737ebec717f2afb82fb21fcf313974bd2229abe4f827458e50be8
+        generated_at: 2026-10-25T14:15:44.758Z
+        delivery_id: dcbb5b8a-f224-44cd-88f6-bcdcfcb64d46
+    - delivery_id: 1674be5e-6612-4660-b2ac-7561635f859d
+      token_digest: bcc47c89fb3fce92f28f9a3827068b700444c6e1fc5996cd845c50e30199c550
+      version: v0.3
+      version_created_at: 2026-10-25T13:28:31.429Z
+      tdd_root: "[TDD]-ait-skill-asset-skill-manifest"
+      target_file: skill/ait/skill.md
+      bundle_sha256: 8b0fea1fce3837de5b141131b373744d7e9650fdddc6987ba81474f51c790e2b
+      spec_fingerprint: 787ca20c657d6e8b5e5ec1d2defc4a782f432a51bec3000a2f690f2bce4f8db3
+      before_artifact:
+        state: loaded
+        sha256: a4bdcefebc548a3ed5807050dd49ea99e0769eb08234413994c57fedba2fc0ef
+      receipt:
+        version: v0.3
+        tdd_root: "[TDD]-ait-skill-asset-skill-manifest"
+        target_file: skill/ait/skill.md
+        bundle_sha256: 8b0fea1fce3837de5b141131b373744d7e9650fdddc6987ba81474f51c790e2b
+        artifact_sha256: 668b287a41824c38d9607fde116d911e94723559226e55b83921f18f2cd99d47
+        generated_at: 2026-10-25T14:15:43.813Z
+        delivery_id: 1674be5e-6612-4660-b2ac-7561635f859d
+    - delivery_id: ad390a88-416e-4b1f-ae68-b4949ef7e540
+      token_digest: d7c2c283e6c00a5bcd8e2aa3a63b0b8cdcbab3c1abe89854afb644f0fff21660
+      version: v0.3
+      version_created_at: 2026-10-25T13:28:31.429Z
+      tdd_root: "[TDD]-ait-skill-ref-version-manager"
+      target_file: skill/ait/references/version-manager.md
+      bundle_sha256: 65507e12d7fd98473cd44fbbd8d60ea6911b63ac7d848d65a60e48ba48f452ee
+      spec_fingerprint: 4e37ef73e2104fb68278c2c8164e506f87f9ce8574bd8be42bfa0667d243c141
+      before_artifact:
+        state: loaded
+        sha256: 75babc7fc413b9a2dd3029c272510e9a281d3ceb917ba9e51749e383d436322d
+      receipt:
+        version: v0.3
+        tdd_root: "[TDD]-ait-skill-ref-version-manager"
+        target_file: skill/ait/references/version-manager.md
+        bundle_sha256: 65507e12d7fd98473cd44fbbd8d60ea6911b63ac7d848d65a60e48ba48f452ee
+        artifact_sha256: 94617a7101705318559799b8c5caa325dfe48535cfd19fe33c8e1c3cb3f4dff3
+        generated_at: 2026-10-25T14:15:44.288Z
+        delivery_id: ad390a88-416e-4b1f-ae68-b4949ef7e540
+    - delivery_id: 06acd387-1272-4b5e-8922-068393e89289
+      token_digest: 95dd826af03781426488b0b9e2d213f88a279f88a9a469540e0438d82dbcfaae
+      version: v0.3
+      version_created_at: 2026-10-25T13:28:31.429Z
+      tdd_root: "[TDD]-ait-skill-runtime-install-tests"
+      target_file: tests/installation.test.mjs
+      bundle_sha256: 50bf7451eaa3ddb3e38b685d3600d477090c8e328e2f8f3793395d1dba0c135f
+      spec_fingerprint: bac05ac5dd30fdb741e2b6becee3a6f9c056ede4644d81ddcdad82233c5c81db
+      before_artifact:
+        state: absent
+        sha256: null
+      receipt:
+        version: v0.3
+        tdd_root: "[TDD]-ait-skill-runtime-install-tests"
+        target_file: tests/installation.test.mjs
+        bundle_sha256: 50bf7451eaa3ddb3e38b685d3600d477090c8e328e2f8f3793395d1dba0c135f
+        artifact_sha256: cfc86c7551ab086c15d2104f388ac48f85831b372f9e9a79851fe7247f0f96fe
+        generated_at: 2026-10-25T14:15:41.383Z
+        delivery_id: 06acd387-1272-4b5e-8922-068393e89289
+    - delivery_id: 58cd64e2-503f-4f05-bc48-5c532a389700
+      token_digest: 4edc388e922b8b8602253e59cefb87123ff06138497c8c479d92a4dfed683d05
+      version: v0.3
+      version_created_at: 2026-10-25T13:28:31.429Z
+      tdd_root: "[TDD]-ait-skill-runtime-installer"
+      target_file: skill/ait/install.mjs
+      bundle_sha256: 27bf3a67d819df3e726aaaecf067b85bcdeeb3a96ea9f07dfe5a1462b1385352
+      spec_fingerprint: d821e019e62efb99b57e3446d157dd428f124c6a34023baf756f9b838077ca13
+      before_artifact:
+        state: loaded
+        sha256: 978def627d9a6c861f1b0b69358f231701fe58a5bd762727d949ed696cdf638f
+      receipt:
+        version: v0.3
+        tdd_root: "[TDD]-ait-skill-runtime-installer"
+        target_file: skill/ait/install.mjs
+        bundle_sha256: 27bf3a67d819df3e726aaaecf067b85bcdeeb3a96ea9f07dfe5a1462b1385352
+        artifact_sha256: e691f81c75030938f1038d2ba55a90d28308f31f4d7d13a4bdd48f62cdd8b4b0
+        generated_at: 2026-10-25T14:15:40.744Z
+        delivery_id: 58cd64e2-503f-4f05-bc48-5c532a389700

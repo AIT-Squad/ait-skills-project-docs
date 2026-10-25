@@ -47,3 +47,10 @@ target_file: tests/asset-contracts.test.mjs
 ### 实现与验证
 
 按上述当前契约生成本文件；UTF-8不带BOM，文本末尾换行。先读取完整 codegen bundle 并核对bytes/sha256，依据本TDD单文件实现。主编排者在目标验证后登记本次generation_token回执、执行node --test tests/asset-contracts.test.mjs，并核对codegen verify findings为空后才版本确认合入。没有真实通过证据则报告未完成，不能用未配置验收或report策略掩盖缺口。
+
+### 本轮明确增量（覆盖此前冲突描述）
+
+将硬编码项目/插件0.2.0更新为0.3.0，core0.2.1；npm test脚本改node --test tests/*.test.mjs。唯一属主检查从公开version.list选择当前活动版本，否则baseline；不能固定v0.2导致后续无法自举，当前图query选择同一scope。保留所有原行为测试，在fixture merge后再codegen verify要求findings为空，旧token仍被拒绝。新外层installer文件/TDD同样纳管。
+
+### 生成执行与验收边界
+仅修改本 target_file。先核对完整 bundle 的bytes/sha256并完整读取，按TDD生成。受管规格/Git/真实用户安装不由生成agent修改。测试只用临时fixture，不改变真实项目。禁止通过删断言、跳过失败或伪造记录冒充通过。主编排者完成测试、receipt/verify并核对findings为空后确认合入。

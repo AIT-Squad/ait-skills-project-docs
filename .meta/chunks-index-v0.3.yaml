@@ -1,0 +1,278 @@
+version: 1
+scope: version
+version_name: v0.3
+based_on_hash: null
+status: merged
+chunks:
+  - id: "[PRD]-ait-skill:node_runtime"
+    file: prd/[PRD]-ait-skill
+    heading: Node AIT 运行时接管
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c1
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:0dcb387e523daa1e032857a4179e66a8a6a83180a2d08bbf93050ec423d0c9ea
+    summary: null
+    metadata:
+      {}
+  - id: "[PRD]-ait-skill:asset_migration"
+    file: prd/[PRD]-ait-skill
+    heading: Skill 资产迁移与 Node 契约对齐
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c1
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:b98df6a4dfaff5e706ef8e33ac779530ea6d428702d12b1560af8a99d7b7c7ce
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:runtime"
+    file: fsd/[FSD]-ait-skill
+    heading: runtime Node 运行时与安装
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:870f983e38ff908a1b71cb58e377aceba6f0ec797e494fd841d497b3a2da17fb
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:distribution"
+    file: fsd/[FSD]-ait-skill
+    heading: distribution Skill 资产与 Node 契约
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:feac9f4e58b8bcdc9f2526bc8e6adbb3d2131b49796d4d6575848b7f444defb9
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-runtime-installer"
+    file: tdd/[TDD]-ait-skill-runtime-installer
+    heading: Node ait-core Skill 安装器
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:5b906a3022addf96bcef0dd4f9cbb9ae3190ac91f5c84707a3ddcc8bcce458c9
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-runtime-install-tests"
+    file: tdd/[TDD]-ait-skill-runtime-install-tests
+    heading: tests/installation.test.mjs 文件级设计
+    level: 2
+    action: add
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:4b9b8900d31ac7a06af5bc4758bf296104d0eb78dc3cab8306b75371a24b7ce7
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-contract-tests"
+    file: tdd/[TDD]-ait-skill-asset-contract-tests
+    heading: tests/asset-contracts.test.mjs Node 迁移与验收
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:0ea942d908a7fe9102bd23df36ebd00b404b1c463163c8b627b440bac269ce04
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-package-manifest"
+    file: tdd/[TDD]-ait-skill-asset-package-manifest
+    heading: package.json Node 迁移与验收
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:badc78e774ea1b5772d189fe939ce5cf44a382c138e8e798b7d5192f661ad691
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-plugin-manifest"
+    file: tdd/[TDD]-ait-skill-asset-plugin-manifest
+    heading: skill/ait/.claude-plugin/plugin.json Node 迁移与验收
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:24d9f97b2d119cfdcf2e0219b79789a3e120b122a2a468a18e6395f2da7f3374
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-readme"
+    file: tdd/[TDD]-ait-skill-asset-readme
+    heading: skill/ait/README.md Node 迁移与验收
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:907ebc7bbfe2f3795ad50b276c7e815d1918e204ba1cf4492740f8bdc6e0bb15
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-skill-manifest"
+    file: tdd/[TDD]-ait-skill-asset-skill-manifest
+    heading: skill/ait/SKILL.md Node 迁移与验收
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:273f21d6f123674e4f66117cb7b8933cb5147652769bdd21ef54301076c7d8d6
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-version-manager"
+    file: tdd/[TDD]-ait-skill-ref-version-manager
+    heading: skill/ait/references/version-manager.md Node 迁移与验收
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:d8b708c672e3cea22e8d935d2ede083d70eea8c1639ea8b153dcbe13819f9e21
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-resume-subskill"
+    file: tdd/[TDD]-ait-skill-asset-resume-subskill
+    heading: skill/ait/sub-skills/ait-resume/SKILL.md Node 迁移与验收
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:6fab3f3ea58b8b5379b3c77122667d7c02347cac672c96fcfbe6537293388553
+    summary: null
+    metadata:
+      {}
+commits:
+  - id: c1
+    timestamp: 2026-10-25T13:28:33.439Z
+    message: prd layer confirm
+    chunks:
+      - "[PRD]-ait-skill:node_runtime"
+      - "[PRD]-ait-skill:asset_migration"
+    req_id: null
+  - id: c2
+    timestamp: 2026-10-25T13:28:35.580Z
+    message: fsd layer confirm
+    chunks:
+      - "[FSD]-ait-skill:runtime"
+      - "[FSD]-ait-skill:distribution"
+    req_id: null
+  - id: c3
+    timestamp: 2026-10-25T13:28:43.920Z
+    message: tdd layer confirm
+    chunks:
+      - "[TDD]-ait-skill-runtime-installer"
+      - "[TDD]-ait-skill-runtime-install-tests"
+      - "[TDD]-ait-skill-asset-contract-tests"
+      - "[TDD]-ait-skill-asset-package-manifest"
+      - "[TDD]-ait-skill-asset-plugin-manifest"
+      - "[TDD]-ait-skill-asset-readme"
+      - "[TDD]-ait-skill-asset-skill-manifest"
+      - "[TDD]-ait-skill-ref-version-manager"
+      - "[TDD]-ait-skill-asset-resume-subskill"
+    req_id: null
+stats:
+  total_chunks: 13
+  by_action:
+    modify: 12
+    add: 1
+  by_state:
+    committed: 13
+  tasks_summary:
+    {}
