@@ -1,0 +1,430 @@
+version: 1
+scope: version
+version_name: v0.2
+based_on_hash: null
+status: merged
+chunks:
+  - id: "[PRD]-ait-skill:asset_migration"
+    file: prd/[PRD]-ait-skill
+    heading: Skill 资产迁移与 Node 契约对齐
+    level: 2
+    action: add
+    state: committed
+    commit_id: c1
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:84fbd1f0ec0d8619974bc2fa6d358f423baada5991f7ce97fc1f64d31ab12cf3
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:distribution"
+    file: fsd/[FSD]-ait-skill
+    heading: distribution Skill 资产与 Node 契约
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:79b33279ff71e7ae98ca73b888c14ad0d5ea15ac0c410ac70e04610bb1f6172e
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-skill-manifest"
+    file: tdd/[TDD]-ait-skill-asset-skill-manifest
+    heading: skill/ait/SKILL.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:88e3010eb5913a8f065480d2e8a31cb63362b50cdec10b8875c7137e3939deea
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-state-subskill"
+    file: tdd/[TDD]-ait-skill-asset-state-subskill
+    heading: skill/ait/sub-skills/ait-state/SKILL.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:0f589211113232cf9b3e025083ddd1f820d940d7bc5c94f35124dd100224ff66
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-resume-subskill"
+    file: tdd/[TDD]-ait-skill-asset-resume-subskill
+    heading: skill/ait/sub-skills/ait-resume/SKILL.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:3e5f7f8c74982f7962a327aeb0bb9c73a30958c5f919b27a662ccc9d5aeeba43
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-codegen-agent"
+    file: tdd/[TDD]-ait-skill-asset-codegen-agent
+    heading: skill/ait/agents/codegen-generator.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:85ad88ce6d6ef423ded439ddcc0420d8a1f8c0e132b2c2271a9f94b8c9bb8745
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-readme"
+    file: tdd/[TDD]-ait-skill-asset-readme
+    heading: skill/ait/README.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:0ee8442a679cce7db6a0689d001bae75c1c1941ebbdb350172da9d7097b71181
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-new-model-format"
+    file: tdd/[TDD]-ait-skill-ref-new-model-format
+    heading: skill/ait/references/new-model-format.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:29d17ab25c5ec371f15c8b70a30fb66502bf9ec5e02f5dea1fd0f18677791e05
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-chunk-system"
+    file: tdd/[TDD]-ait-skill-ref-chunk-system
+    heading: skill/ait/references/chunk-system.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:11be9891759b16f7510180bad1b2a2779c9af445007c1a5e48184f9088870fb9
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-chunk-parser"
+    file: tdd/[TDD]-ait-skill-ref-chunk-parser
+    heading: skill/ait/references/chunk-parser.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:10b3dd187341e73327292c748e8df7d3bc652b55ebb2059621270ff495bef6d2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-index-system"
+    file: tdd/[TDD]-ait-skill-ref-index-system
+    heading: skill/ait/references/index-system.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:63086d17c1d9cef7087a2c7cb9bbc8ae56af8ae885edcb2c9c8048343313a243
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-merge-engine"
+    file: tdd/[TDD]-ait-skill-ref-merge-engine
+    heading: skill/ait/references/merge-engine.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:4f89091af69c631bf94df26a31f058b29d4d91d2dbe82d87e4e674683ea9d918
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-overview"
+    file: tdd/[TDD]-ait-skill-ref-overview
+    heading: skill/ait/references/overview.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:da891aea5665d46bbc81849e0e55f02acb08e8d757e4c781866e2bcc33cf6e98
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-version-manager"
+    file: tdd/[TDD]-ait-skill-ref-version-manager
+    heading: skill/ait/references/version-manager.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:caf2cb7b95b21754487d7c9158f6fca078d4944bfb0f358fba267af717194cc6
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-template-prd"
+    file: tdd/[TDD]-ait-skill-template-prd
+    heading: skill/ait/templates/TEMPLATE-PRD-AIT-DRAFT.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:706c8b4b89e4a0394bb0efcd9299fe8eb83bae3fbcdc1fdf8986aa104e796cc8
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-template-fsd"
+    file: tdd/[TDD]-ait-skill-template-fsd
+    heading: skill/ait/templates/TEMPLATE-FSD-AIT-DRAFT.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:ec834053d41ff58e2ea6fedfc0369393773b3ae75f64bc0c2234fe6f2990887f
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-template-tdd"
+    file: tdd/[TDD]-ait-skill-template-tdd
+    heading: skill/ait/templates/TEMPLATE-TDD-AIT-DRAFT.md Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:efbda762ebad2e9a0eb117e43266492309b96babf392fb4dc5ec6e1b2715bf98
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-plugin-manifest"
+    file: tdd/[TDD]-ait-skill-asset-plugin-manifest
+    heading: skill/ait/.claude-plugin/plugin.json Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:d40548d08840c076d15fa3607bb70c7d564e3dc26a29dc272ce489016a7bfaba
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-package-manifest"
+    file: tdd/[TDD]-ait-skill-asset-package-manifest
+    heading: package.json Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:a0a0a35264f733523f49866f9934003a5854346daa24295adb1b4283f4bc85d0
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-contract-tests"
+    file: tdd/[TDD]-ait-skill-asset-contract-tests
+    heading: tests/asset-contracts.test.mjs Node 迁移与验收
+    level: 2
+    action: add
+    state: committed
+    commit_id: c5
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:846494ddbcd70a3dbb9539e681dea877ae251f61ca7dd81a7cb6dc386791027c
+    summary: null
+    metadata:
+      {}
+commits:
+  - id: c1
+    timestamp: 2026-10-25T09:29:31.684Z
+    message: prd layer confirm
+    chunks:
+      - "[PRD]-ait-skill:asset_migration"
+    req_id: null
+  - id: c2
+    timestamp: 2026-10-25T09:40:02.096Z
+    message: fsd layer confirm
+    chunks:
+      - "[FSD]-ait-skill:distribution"
+    req_id: null
+  - id: c3
+    timestamp: 2026-10-25T09:58:45.364Z
+    message: tdd layer confirm
+    chunks:
+      - "[TDD]-ait-skill-asset-skill-manifest"
+      - "[TDD]-ait-skill-asset-state-subskill"
+      - "[TDD]-ait-skill-asset-resume-subskill"
+      - "[TDD]-ait-skill-asset-codegen-agent"
+    req_id: null
+  - id: c4
+    timestamp: 2026-10-25T10:03:49.535Z
+    message: tdd layer confirm
+    chunks:
+      - "[TDD]-ait-skill-asset-skill-manifest"
+      - "[TDD]-ait-skill-asset-state-subskill"
+      - "[TDD]-ait-skill-asset-resume-subskill"
+      - "[TDD]-ait-skill-asset-codegen-agent"
+      - "[TDD]-ait-skill-asset-readme"
+    req_id: null
+  - id: c5
+    timestamp: 2026-10-25T10:17:50.727Z
+    message: tdd layer confirm
+    chunks:
+      - "[TDD]-ait-skill-asset-skill-manifest"
+      - "[TDD]-ait-skill-asset-state-subskill"
+      - "[TDD]-ait-skill-asset-resume-subskill"
+      - "[TDD]-ait-skill-asset-codegen-agent"
+      - "[TDD]-ait-skill-asset-readme"
+      - "[TDD]-ait-skill-ref-new-model-format"
+      - "[TDD]-ait-skill-ref-chunk-system"
+      - "[TDD]-ait-skill-ref-chunk-parser"
+      - "[TDD]-ait-skill-ref-index-system"
+      - "[TDD]-ait-skill-ref-merge-engine"
+      - "[TDD]-ait-skill-ref-overview"
+      - "[TDD]-ait-skill-ref-version-manager"
+      - "[TDD]-ait-skill-template-prd"
+      - "[TDD]-ait-skill-template-fsd"
+      - "[TDD]-ait-skill-template-tdd"
+      - "[TDD]-ait-skill-asset-plugin-manifest"
+      - "[TDD]-ait-skill-asset-package-manifest"
+      - "[TDD]-ait-skill-asset-contract-tests"
+    req_id: null
+stats:
+  total_chunks: 20
+  by_action:
+    add: 19
+    modify: 1
+  by_state:
+    committed: 20
+  tasks_summary:
+    {}

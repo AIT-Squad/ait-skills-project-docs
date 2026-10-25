@@ -67,18 +67,24 @@
 - Skill 自身不修改 `project-docs/docs`、`versions`、`.meta`，不创建业务代码。
 
 <!-- @id:[FSD]-ait-skill:distribution -->
-## distribution Skill 资产与验收
+## distribution Skill 资产与 Node 契约
 
 ### 功能描述
 
-交付主 Skill、sub-skills、agent 定义、模板、参考文档和安装元数据，并用 Node AIT 管理这些资产的规格与验收。
+交付主 Skill、sub-skills、agent 定义、模板和参考文档，并使每项资产的命令、错误码、Node 版本、wrapper 路径和 codegen 收口说明与当前 `ait-core` 0.2.0 契约一致。
 
 ### 能力契约
 
-- 分发资产的 target_file 唯一且可由 TDD 追溯。
-- 文档中的 CLI 参数、错误码、wrapper 路径和 Node 版本要求与实际 `ait-core` 一致。
-- 验收覆盖安装、升级、首次初始化、历史项目接管、wrapper 刷新、CLI 输出隔离和 codegen 收口。
-- Python 实现、Python venv 和旧运行时入口从正式分发中移除或明确隔离为历史迁移材料。
+- 主 Skill 使用项目本地 `project-docs/.ait/ait-cli`，首次初始化使用随安装位置解析的 Node 入口。
+- 文档不再要求 Python、pip、`.venv` 或 `python -m ait.cli`；Node.js >=22 和 `ait-core` 包是运行时前提。
+- 主 Skill 与 sub-skills 明确 Node CLI 的 stderr progress、单 JSON stdout、退出码和业务检查字段。
+- codegen 流程包含完整 bundle 读取、bytes/SHA-256 校验、目标文件范围、generation receipt、receipt verify、acceptance、version confirm 和 merge。
+- 正式分发包含 Skill 文档资产和 Node wrapper/安装器，不包含 Python 实现、Python 虚拟环境或旧运行时入口。
+- 旧 Python AIT 项目只支持 Node 单向接管；文档必须明确历史数据保留、wrapper 刷新和 Python 反向读取不保证。
+
+### 验收与反向要求
+
+资产验收由各自 target_file 的 TDD 负责，Skill 分发测试验证安装、wrapper、命令契约和 codegen 说明的一致性。本 FSD 不实现 ait-core 内部业务，也不直接写 `project-docs` 受管目录。
 
 <!-- @id:[FSD]-ait-skill:TEST -->
 ## TEST ait-skill Node 接管集成验收

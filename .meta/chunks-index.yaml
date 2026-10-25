@@ -1,6 +1,6 @@
 version: 1
 scope: global
-updated: 2026-10-25T09:25:30.086Z
+updated: 2026-10-25T11:04:17.654Z
 chunks:
   - id: "[FSD]-ait-skill"
     file: fsd/[FSD]-ait-skill
@@ -18,7 +18,7 @@ chunks:
       {}
   - id: "[FSD]-ait-skill:distribution"
     file: fsd/[FSD]-ait-skill
-    heading: distribution Skill 资产与验收
+    heading: distribution Skill 资产与 Node 契约
     level: 2
     summary: null
     metadata:
@@ -58,9 +58,121 @@ chunks:
     summary: null
     metadata:
       {}
+  - id: "[PRD]-ait-skill:asset_migration"
+    file: prd/[PRD]-ait-skill
+    heading: Skill 资产迁移与 Node 契约对齐
+    level: 2
+    summary: null
+    metadata:
+      {}
   - id: "[PRD]-ait-skill:node_runtime"
     file: prd/[PRD]-ait-skill
     heading: Node AIT 运行时接管
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-codegen-agent"
+    file: tdd/[TDD]-ait-skill-asset-codegen-agent
+    heading: skill/ait/agents/codegen-generator.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-contract-tests"
+    file: tdd/[TDD]-ait-skill-asset-contract-tests
+    heading: tests/asset-contracts.test.mjs Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-package-manifest"
+    file: tdd/[TDD]-ait-skill-asset-package-manifest
+    heading: package.json Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-plugin-manifest"
+    file: tdd/[TDD]-ait-skill-asset-plugin-manifest
+    heading: skill/ait/.claude-plugin/plugin.json Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-readme"
+    file: tdd/[TDD]-ait-skill-asset-readme
+    heading: skill/ait/README.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-resume-subskill"
+    file: tdd/[TDD]-ait-skill-asset-resume-subskill
+    heading: skill/ait/sub-skills/ait-resume/SKILL.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-skill-manifest"
+    file: tdd/[TDD]-ait-skill-asset-skill-manifest
+    heading: skill/ait/SKILL.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-state-subskill"
+    file: tdd/[TDD]-ait-skill-asset-state-subskill
+    heading: skill/ait/sub-skills/ait-state/SKILL.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-chunk-parser"
+    file: tdd/[TDD]-ait-skill-ref-chunk-parser
+    heading: skill/ait/references/chunk-parser.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-chunk-system"
+    file: tdd/[TDD]-ait-skill-ref-chunk-system
+    heading: skill/ait/references/chunk-system.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-index-system"
+    file: tdd/[TDD]-ait-skill-ref-index-system
+    heading: skill/ait/references/index-system.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-merge-engine"
+    file: tdd/[TDD]-ait-skill-ref-merge-engine
+    heading: skill/ait/references/merge-engine.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-new-model-format"
+    file: tdd/[TDD]-ait-skill-ref-new-model-format
+    heading: skill/ait/references/new-model-format.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-overview"
+    file: tdd/[TDD]-ait-skill-ref-overview
+    heading: skill/ait/references/overview.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-ref-version-manager"
+    file: tdd/[TDD]-ait-skill-ref-version-manager
+    heading: skill/ait/references/version-manager.md Node 迁移与验收
     level: 2
     summary: null
     metadata:
@@ -82,6 +194,27 @@ chunks:
   - id: "[TDD]-ait-skill-runtime-wrapper-posix"
     file: tdd/[TDD]-ait-skill-runtime-wrapper-posix
     heading: POSIX Node AIT Skill wrapper
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-template-fsd"
+    file: tdd/[TDD]-ait-skill-template-fsd
+    heading: skill/ait/templates/TEMPLATE-FSD-AIT-DRAFT.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-template-prd"
+    file: tdd/[TDD]-ait-skill-template-prd
+    heading: skill/ait/templates/TEMPLATE-PRD-AIT-DRAFT.md Node 迁移与验收
+    level: 2
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-template-tdd"
+    file: tdd/[TDD]-ait-skill-template-tdd
+    heading: skill/ait/templates/TEMPLATE-TDD-AIT-DRAFT.md Node 迁移与验收
     level: 2
     summary: null
     metadata:

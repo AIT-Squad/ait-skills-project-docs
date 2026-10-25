@@ -1,0 +1,41 @@
+id: chg-023
+version: v0.2
+type: ADD
+target: tdd/[TDD]-ait-skill-asset-readme#[TDD]-ait-skill-asset-readme
+author: system
+date: 2026-10-25T10:03:49.535Z
+message: tdd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:5b4cb79ef9c736cc14835aace74e703a3ff9abde713b36e760acbf1c4a7844f6
+base_content: null
+new_content: |-
+  <!-- @id:[TDD]-ait-skill-asset-readme -->
+  ## Node Skill 分发 README
+
+  ```yaml
+  target_file: skill/ait/README.md
+  ```
+
+  ### 技术栈与实现约束
+
+  - **技术栈**：Markdown、Node.js >=22、ait-core 0.2.0 tarball。
+  - **职责**：说明 Skill 资产、Node 安装器、wrapper、首次初始化、升级、历史 project-docs 接管和卸载边界。
+  - **禁止事项**：不得要求 Python、pip、Python venv 或旧 CLI 入口；不得把未发布 registry 写成已可用事实。
+
+  ### 必须包含
+
+  - Node.js >=22 和 npm 前提。
+  - 使用 `node skill/ait/install.mjs --core-tarball <path>` 安装本地 core 包。
+  - 使用 `node skill/ait/install.mjs --check` 检查包版本和 bin。
+  - 首次项目初始化通过 Skill 入口执行 `ait init`，之后使用项目本地 wrapper。
+  - Skill 正式分发资产包括 SKILL.md、sub-skills、agent、templates、references、bin 和 install.mjs；不包含 node_modules。
+  - Python 历史项目可由 Node core 只读接管并刷新 wrapper；Node 写入扩展不保证旧运行时反向读取。
+  - `ait-core` 未发布到公开 registry 时，README 只能描述 tarball 或用户配置 registry 的方式。
+
+  ### 验收要求
+
+  - README 不出现旧运行时安装命令或旧 wrapper 目标。
+  - 安装命令、Node 版本、tarball 约束与 `install.mjs` 和 `ait-core` CLI 文档一致。
+  - 不宣称完整迁移、远端发布或 LLM 生成验收已经完成。

@@ -1,0 +1,44 @@
+id: chg-016
+version: v0.2
+type: ADD
+target: tdd/[TDD]-ait-skill-asset-state-subskill#[TDD]-ait-skill-asset-state-subskill
+author: system
+date: 2026-10-25T09:58:45.364Z
+message: tdd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:26e65e0ceceb5a289ea412aabf28af8300dd36d0c8455ceb4e92c97cc444d2b5
+base_content: null
+new_content: |-
+  <!-- @id:[TDD]-ait-skill-asset-state-subskill -->
+  ## Node ait-state sub-skill
+
+  ```yaml
+  target_file: skill/ait/sub-skills/ait-state/SKILL.md
+  ```
+
+  ### 技术栈与实现约束
+
+  - **技术栈**：Markdown、Node `ait-core` CLI 0.2.0。
+  - **职责**：只读状态、进度和 chunk 三态说明；写入只允许显式 `state --save`。
+  - **禁止事项**：不得直接读取并解释 YAML 取代 CLI；不得把无活动版本当作错误以外的空项目；不得输出 Python 命令。
+
+  ### 必须说明的命令
+
+  - `project-docs/.ait/ait-cli state --version <v>`：默认 Markdown 状态。
+  - `project-docs/.ait/ait-cli state --version <v> --format json`：结构化状态面板。
+  - `project-docs/.ait/ait-cli state --version <v> --save`：保存状态文件。
+  - `project-docs/.ait/ait-cli version status <v>`：补充 phase、working、staged、committed。
+
+  ### 结果处理
+
+  - 读取 `phase`、`prd_locked`、`impl_locked`、`merged`、`working`、`staged`、`committed` 和 `counts`。
+  - `NO_VERSION` 表示没有活动版本；需要查看已合入版本时显式传 `--version`。
+  - stdout 业务结果是单 JSON；stderr 的 progress 只用于观察，不作为状态字段。
+  - 输出给用户时摘要事实和未完成项，不原样倾倒完整 JSON。
+
+  ### 验收要求
+
+  - 不出现 Python、pip、`.venv` 或旧状态文件路径。
+  - 命令和字段与 `docs/cli.md` 的 Node 状态契约一致。

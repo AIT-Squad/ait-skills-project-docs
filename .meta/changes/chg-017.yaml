@@ -1,0 +1,56 @@
+id: chg-017
+version: v0.2
+type: ADD
+target: tdd/[TDD]-ait-skill-asset-resume-subskill#[TDD]-ait-skill-asset-resume-subskill
+author: system
+date: 2026-10-25T09:58:45.364Z
+message: tdd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:04e00444a9d7ffc052e74633167beec2e3ff5d2e8ccc09e6ce7d03f85db63a67
+base_content: null
+new_content: |-
+  <!-- @id:[TDD]-ait-skill-asset-resume-subskill -->
+  ## Node ait-resume sub-skill
+
+  ```yaml
+  target_file: skill/ait/sub-skills/ait-resume/SKILL.md
+  ```
+
+  ### 技术栈与实现约束
+
+  - **技术栈**：Markdown、Node `ait-core` CLI 0.2.0 稳定错误码。
+  - **职责**：读取失败命令的 JSON `code/error`，给出只读诊断和最短恢复命令。
+  - **禁止事项**：不得把错误文本当唯一分支依据；不得为了恢复直接改 project-docs；不得输出 Python 运行时命令。
+
+  ### 必须覆盖的诊断命令
+
+  - `version status <v>`：phase 与三态。
+  - `state --format json`：状态面板。
+  - `specgraph validate-new-model [--version <v>]`：图和治理诊断。
+  - `deps <chunk>`、`impact <chunk>`、`search <query>`：只读定位。
+  - `acceptance show`、`codegen verify --version <v>`：验收和回执事实。
+
+  ### 恢复分类
+
+  - root/cwd：`NOT_AT_PROJECT_ROOT`、`CWD_INSIDE_PROJECT_DOCS`、`PROJECT_DOCS_MALFORMED`。
+  - lifecycle：`NO_ACTIVE_VERSION`、`ACTIVE_VERSION_EXISTS`、`ACTIVE_VERSION_CONFLICT`、`VERSION_NOT_FOUND`。
+  - phase：`PRD_NOT_CONFIRMED`、`FSD_NOT_CONFIRMED`、`TDD_NOT_CONFIRMED`、`*_LAYER_NOT_OPEN`。
+  - content/token：`ROOT_CHUNK_REQUIRED`、`PRD_REQUIREMENT_CONTRACT_VIOLATION`、`CONTEXT_TOKEN_*`、`TDD_TARGET_FILE_REQUIRED`、`DUPLICATE_TARGET_FILE`。
+  - generation：`GENERATION_TOKEN_INVALID`、`GENERATION_TOKEN_STALE`、`GENERATION_SPEC_CHANGED`、`GENERATION_ARTIFACT_CHANGED`、`GENERATION_RECEIPTS_FAILED`。
+  - landing：`ACCEPTANCE_FAILED`、`CONFIRMATION_REQUIRED`、`CONFIRMATION_STALE`、`MERGE_ROLLBACK`、`REVERT_PRECHECK_FAILED`、`PUSH_*`。
+
+  ### 恢复规则
+
+  - 未合入版本不满意时使用 `version revert <v> --confirm`，先读取状态再执行。
+  - 合入版本回滚先执行不带确认的 `version revert <v>`，阅读影响摘要后再确认。
+  - 生成规格或制品发生变化时必须重新 prepare → generate → receipt → verify。
+  - `CONFIG_UNREADABLE`、索引损坏和图损坏必须先修复根因，不能把读取失败当空项目。
+  - 任何失败都先读取事实，再重试写操作；不要用 `sync`、`reindex` 或 `confirm` 代替只读诊断。
+
+  ### 验收要求
+
+  - 每条恢复指引使用 Node wrapper 和当前 CLI 参数。
+  - 错误码、读取命令和恢复命令与 `docs/cli.md` 一致。
+  - 不出现旧 Python 入口或过时命令参数。

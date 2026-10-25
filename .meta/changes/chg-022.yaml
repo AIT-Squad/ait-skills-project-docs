@@ -1,0 +1,39 @@
+id: chg-022
+version: v0.2
+type: ADD
+target: tdd/[TDD]-ait-skill-asset-codegen-agent#[TDD]-ait-skill-asset-codegen-agent
+author: system
+date: 2026-10-25T10:03:49.535Z
+message: tdd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:c04a2a1b17d312b23de1fdefb18c0cc42d4b1887cb7e9dc55ccd46603b191bb9
+base_content: null
+new_content: |-
+  <!-- @id:[TDD]-ait-skill-asset-codegen-agent -->
+  ## Node codegen generator agent
+
+  ```yaml
+  target_file: skill/ait/agents/codegen-generator.md
+  ```
+
+  ### 技术栈与实现约束
+
+  - **技术栈**：Markdown agent 定义、Node `ait-core` codegen bundle。
+  - **工具边界**：agent 只接收调用方提供的 bundle，并只修改 bundle 指定的 `target_file`。
+  - **禁止事项**：不得自行调用 AIT CLI 写规格、不得读取 bundle 之外的规格作为权威、不得调用 Python 运行时作为通用自检、不得修改第二个文件。
+
+  ### 必须包含的行为
+
+  1. 读取 bundle 并校验调用方提供的 SHA-256 与 bytes。
+  2. 解析 `target_file`、TDD 实现规格、父 FSD 契约、依赖契约和目标文件现状。
+  3. 目标文件不可读时停止生成；目标文件存在时做最小增量修改。
+  4. 生成失败或测试失败时拒绝成功返回。
+  5. 返回调用方后，由外层 Skill 执行 `codegen receipt`、`codegen verify`、acceptance 和版本收口。
+
+  ### 验收要求
+
+  - 不出现 Python 专属命令作为通用 agent 流程。
+  - 明确 agent 不负责 receipt、verify、confirm、merge；这些属于 Skill/core 收口。
+  - 明确 bundle 是唯一规格权威，target_file 是唯一允许写入的文件。
