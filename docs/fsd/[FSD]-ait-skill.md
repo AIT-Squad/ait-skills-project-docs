@@ -1,9 +1,9 @@
 <!-- @id:[FSD]-ait-skill -->
-## ait-skill Node 迁移功能分解根
+## AIT Skill 主入口与分发
 
 ### 功能范围
 
-将现有 Claude AIT Skill 从 Python CLI 运行时迁移到 Node 版 `ait-core`，保留 Skill 的规格驱动编排能力，并通过可验证的项目 wrapper、历史数据接管、生成收口和分发验收形成稳定的宿主层。
+为用户项目选择实际 AIT 入口，按当前项目格式组织需求讨论、逐层提交与审阅、单文件交付、受管验收和双仓操作。随包说明、模板、安装器和只读恢复指引描述同一套能力。
 
 ### 能力边界
 
@@ -24,7 +24,7 @@
 - 运行结果遵循 core 的 stdout JSON、stderr progress 和退出码契约。
 
 ### 安装管理与安全切换
-install.mjs保留core安装/check，新增install/update/uninstall/check --prefix <dir>。显式目标、staging验证、备份切换与失败恢复，旧Python安装--replace-legacy才替换。安装管理不修改project-docs/宿主全局配置；Node core更新至0.2.1，离线/缓存限制真实报告。
+分发版本 0.4.0 通过 install.mjs 将 ait-core 0.4.3 安装到独立前缀。沿用 install、update、check、uninstall、原有兼容入口、备份及失败恢复。离线安装使用本地包与完备依赖。检查外层结果、实际版本、valid 及资产差异。业务项目采用其本机入口的实际能力，不能把 npm 版本当文档版或图格式。
 
 <!-- @id:[FSD]-ait-skill:takeover -->
 ## takeover Python 历史 project-docs 接管
@@ -63,25 +63,24 @@ install.mjs保留core安装/check，新增install/update/uninstall/check --prefi
 
 ### 能力契约
 
-- create 前先取得讨论背景和 context token；写入使用同一意图。
-- codegen prepare 后读取完整 bundle，校验 bytes/SHA-256，再派生只接收 bundle 的生成 agent。
-- 生成完成后登记 generation receipt，执行 acceptance 和 receipt verify，再进入 version confirm/merge。
-- 每次实际工具写入前调用 Node guard；Skill 负责执行 block 决定。
-- Skill 自身不修改 `project-docs/docs`、`versions`、`.meta`，不创建业务代码。
+- 从合法项目根读取实际能力、项目格式与所选版。新项目先开活动版本，spec-evolution/1 用原话和整份现行 PRD 讨论，再按同一令牌和范围只提交实际 modify、add 或空差异。修改要替换失效条款。按确认来源、可受理目标和实际前置依次推进。父层待办不能由下层写入代替。接口由实际提供方维护，确认 FSD 前完成所需审阅。旧项目依原有能力使用原入口。
+- 讨论、接口审阅和制品生成按能力选择完整模型正文，按 UTF-8 字节区间复核。每次只交付一个真实属主。生成器核验完整载体，只写本目标。当前 TEST 判据、文件和运行定义一起对照。回执和版本操作留给主编排。
+- 正式确认前核对回执及必要运行范围。独立验收只用于单独需求。确认按实际版本执行本轮必需项，中断用同一入口核对和接续。合入使用仍有效的最终确认。发布先预览并按授权核对两仓与各引用的实际结果。
+- 无直接写入受管目录的路径。宿主按接入情况执行 guard 判定。只读状态、版本返工、主动回退和有副作用的发布分别说明。
 
 <!-- @id:[FSD]-ait-skill:distribution -->
 ## distribution Skill 资产与 Node 契约
 
 ### 功能描述
 
-交付主 Skill、sub-skills、agent 定义、模板和参考文档，并使每项资产的命令、错误码、Node 版本、wrapper 路径和 codegen 收口说明与当前 `ait-core` 0.2.0 契约一致。
+交付主 Skill、sub-skills、agent 定义、模板和参考文档，并使每项资产的命令、错误码、Node 版本、wrapper 路径和 codegen 收口说明与项目实装的 ait-core 0.4.3 和能力声明一致。
 
 ### 能力契约
 
 - 主 Skill 使用项目本地 `project-docs/.ait/ait-cli`，首次初始化使用随安装位置解析的 Node 入口。
 - 文档不再要求 Python、pip、`.venv` 或 `python -m ait.cli`；Node.js >=22 和 `ait-core` 包是运行时前提。
 - 主 Skill 与 sub-skills 明确 Node CLI 的 stderr progress、单 JSON stdout、退出码和业务检查字段。
-- codegen 流程包含完整 bundle 读取、bytes/SHA-256 校验、目标文件范围、generation receipt、receipt verify、acceptance、version confirm 和 merge。
+- /2 的每个具体功能 chunk 单独选择子模块分解或直接实现。当前设计约定一个直接实现职责指向一个普通 TDD，发现既有多目标时按真实图保留并报告。普通根和两类 TEST 分别绑定唯一文件，父模块从公开行为独立验收。图查询、模型正文、版本状态、跨平台边界和历史格式有可定位的说明。
 - 正式分发包含 Skill 文档资产和 Node wrapper/安装器，不包含 Python 实现、Python 虚拟环境或旧运行时入口。
 - 旧 Python AIT 项目只支持 Node 单向接管；文档必须明确历史数据保留、wrapper 刷新和 Python 反向读取不保证。
 
@@ -89,15 +88,16 @@ install.mjs保留core安装/check，新增install/update/uninstall/check --prefi
 
 资产验收由各自 target_file 的 TDD 负责，Skill 分发测试验证安装、wrapper、命令契约和 codegen 说明的一致性。本 FSD 不实现 ait-core 内部业务，也不直接写 `project-docs` 受管目录。
 
-### v0.3 分发与验证
-版本0.3.0，core依赖0.2.1；维护外层install/update/uninstall用法与历史回执只读语义。使用实际宿主加载验证，自动化报告与真实LLM行为分开。没有钩子仍为约定性治理。
+### 分发与验证
+
+安装资产与源仓同版，保留模板、7 份参考、主入口、两个子技能和隔离生成器。示例实际覆盖完整讨论、按原 ID 增量修改与继承、回执、正式确认和合入。区别真实运行、宿主是否发现、工具是否拦截和模型生成质量。
 
 <!-- @id:[FSD]-ait-skill:TEST -->
 ## TEST ait-skill Node 接管集成验收
 
 ### 验收范围
 
-覆盖空项目初始化、现有 Python project-docs 只读接管、Node wrapper、Skill 资产安装、讨论令牌、codegen bundle 校验、目标文件写入边界、receipt/verify、acceptance、version confirm/merge 和失败零部分写入。
+在临时项目用当前安装入口和实际模板验证空基线、能力、分层分析及令牌、真实接口审阅、图和唯一制品属主、三类交付及原始字节、回执与漂移、未通过时的合入门禁、逐项正式结果及历史只读。验证后续版本按原 ID 更新并从已确认来源取得下层讨论。保留未开版、不可写及已合入边界和只读旧格式覆盖。离线真实安装、备份升级、损坏拒绝、恢复及卸载保持独立。
 
 ### 反向要求
 

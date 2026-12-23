@@ -1,0 +1,29 @@
+id: chg-062
+version: v0.4
+type: MODIFY
+target: fsd/[FSD]-ait-skill#[FSD]-ait-skill:TEST
+author: system
+date: 2026-12-23T06:28:56.213Z
+message: fsd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:77ee7b2506f1252dc726776c8954ed374fff0cd612007a147209eb70c0f9a4c4
+base_content: null
+new_content: >-
+  <!-- @id:[FSD]-ait-skill:TEST -->
+
+  ## TEST ait-skill Node 接管集成验收
+
+
+  ### 验收范围
+
+
+  在临时项目用当前安装入口和实际模板验证空基线、能力、分层分析及令牌、真实接口审阅、图和唯一制品属主、三类交付及原始字节、回执与漂移、未通过时的合入门禁、逐项正式结果及历史只读。验证后续版本按原 ID
+  更新并从已确认来源取得下层讨论。保留未开版、不可写及已合入边界和只读旧格式覆盖。离线真实安装、备份升级、损坏拒绝、恢复及卸载保持独立。
+
+
+  ### 反向要求
+
+
+  测试不得依赖 Python AIT CLI 作为被测实现；不得把单纯的文档静态检查当作 Node core 接管闭环；不得修改真实历史项目或远端仓库。

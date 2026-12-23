@@ -1,0 +1,36 @@
+id: chg-060
+version: v0.4
+type: MODIFY
+target: fsd/[FSD]-ait-skill#[FSD]-ait-skill:orchestration
+author: system
+date: 2026-12-23T06:28:56.213Z
+message: fsd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:77ee7b2506f1252dc726776c8954ed374fff0cd612007a147209eb70c0f9a4c4
+base_content: null
+new_content: >-
+  <!-- @id:[FSD]-ait-skill:orchestration -->
+
+  ## orchestration Skill 编排与生成收口
+
+
+  ### 功能描述
+
+
+  保留 Skill 层的讨论、上下文读取、隔离 codegen agent 和目标文件边界，并适配 Node core 的 memory/file delivery、generation receipt、verify 和 guard
+  接口。
+
+
+  ### 能力契约
+
+
+  - 从合法项目根读取实际能力、项目格式与所选版。新项目先开活动版本，spec-evolution/1 用原话和整份现行 PRD 讨论，再按同一令牌和范围只提交实际 modify、add
+  或空差异。修改要替换失效条款。按确认来源、可受理目标和实际前置依次推进。父层待办不能由下层写入代替。接口由实际提供方维护，确认 FSD 前完成所需审阅。旧项目依原有能力使用原入口。
+
+  - 讨论、接口审阅和制品生成按能力选择完整模型正文，按 UTF-8 字节区间复核。每次只交付一个真实属主。生成器核验完整载体，只写本目标。当前 TEST 判据、文件和运行定义一起对照。回执和版本操作留给主编排。
+
+  - 正式确认前核对回执及必要运行范围。独立验收只用于单独需求。确认按实际版本执行本轮必需项，中断用同一入口核对和接续。合入使用仍有效的最终确认。发布先预览并按授权核对两仓与各引用的实际结果。
+
+  - 无直接写入受管目录的路径。宿主按接入情况执行 guard 判定。只读状态、版本返工、主动回退和有副作用的发布分别说明。

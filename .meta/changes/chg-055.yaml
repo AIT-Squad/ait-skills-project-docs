@@ -1,0 +1,17 @@
+id: chg-055
+version: v0.4
+type: MODIFY
+target: prd/[PRD]-ait-skill#[PRD]-ait-skill
+author: system
+date: 2026-12-23T06:28:01.589Z
+message: prd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:8a74fe2b48174455f90c094f2e3552dc1c907aecf3bed53c986fa6063a3ee017
+base_content: null
+new_content: |-
+  <!-- @id:[PRD]-ait-skill -->
+  ## ait-skill 产品 PRD
+
+  让使用者在实际项目入口上讨论需求、逐层演进规格、生成唯一制品并得到可核实的验收与发布结果。Skill 提供编排与安装，具体门禁由对应项目的 AIT 执行。本轮保持既有项目格式和历史，不迁移宿主之外的项目。

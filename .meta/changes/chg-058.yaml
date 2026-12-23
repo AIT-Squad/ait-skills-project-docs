@@ -1,0 +1,29 @@
+id: chg-058
+version: v0.4
+type: MODIFY
+target: fsd/[FSD]-ait-skill#[FSD]-ait-skill
+author: system
+date: 2026-12-23T06:28:56.213Z
+message: fsd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:77ee7b2506f1252dc726776c8954ed374fff0cd612007a147209eb70c0f9a4c4
+base_content: null
+new_content: >-
+  <!-- @id:[FSD]-ait-skill -->
+
+  ## AIT Skill 主入口与分发
+
+
+  ### 功能范围
+
+
+  为用户项目选择实际 AIT 入口，按当前项目格式组织需求讨论、逐层提交与审阅、单文件交付、受管验收和双仓操作。随包说明、模板、安装器和只读恢复指引描述同一套能力。
+
+
+  ### 能力边界
+
+
+  本 FSD 只定义 Skill 对 Node core 的接入和分发契约，不实现 `ait-core` 内部的规格索引、版本门禁、SpecGraph、生成回执或 Git 合入算法；这些能力由 Node 包提供。Skill
+  负责路由、讨论、bundle 校验、隔离生成 agent 和宿主工具边界。

@@ -1,0 +1,41 @@
+id: chg-059
+version: v0.4
+type: MODIFY
+target: fsd/[FSD]-ait-skill#[FSD]-ait-skill:runtime
+author: system
+date: 2026-12-23T06:28:56.213Z
+message: fsd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:77ee7b2506f1252dc726776c8954ed374fff0cd612007a147209eb70c0f9a4c4
+base_content: null
+new_content: >-
+  <!-- @id:[FSD]-ait-skill:runtime -->
+
+  ## runtime Node 运行时与安装
+
+
+  ### 功能描述
+
+
+  提供不依赖 Python AIT 的 Skill 运行入口，使用 Node.js >=22 和可确定版本的 `ait-core` 包完成首次初始化、CLI 调用和升级。
+
+
+  ### 能力契约
+
+
+  - 提供 Windows 与 POSIX 的 Skill 入口。
+
+  - 首次调用能够定位已安装的 Node `ait-core` bin，或报告可恢复的安装错误。
+
+  - 安装、升级和卸载不修改项目规格内容；项目规格写入只由 Node wrapper 完成。
+
+  - 运行结果遵循 core 的 stdout JSON、stderr progress 和退出码契约。
+
+
+  ### 安装管理与安全切换
+
+  分发版本 0.4.0 通过 install.mjs 将 ait-core 0.4.3 安装到独立前缀。沿用
+  install、update、check、uninstall、原有兼容入口、备份及失败恢复。离线安装使用本地包与完备依赖。检查外层结果、实际版本、valid 及资产差异。业务项目采用其本机入口的实际能力，不能把 npm
+  版本当文档版或图格式。

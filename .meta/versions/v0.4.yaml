@@ -1,0 +1,1289 @@
+version: v0.4
+created_at: 2026-12-23T06:27:06.243Z
+merged_at: 2026-12-23T07:35:18.391Z
+owner: system
+changes:
+  - chg-055
+  - chg-056
+  - chg-057
+  - chg-058
+  - chg-059
+  - chg-060
+  - chg-061
+  - chg-062
+  - chg-063
+  - chg-064
+  - chg-065
+  - chg-066
+  - chg-067
+  - chg-068
+  - chg-069
+  - chg-070
+  - chg-071
+  - chg-072
+  - chg-073
+  - chg-074
+  - chg-075
+  - chg-076
+  - chg-077
+  - chg-078
+  - chg-079
+  - chg-080
+  - chg-081
+dependencies:
+  based_on: v0.3
+  conflicts_with:
+    []
+  merge_after:
+    []
+snapshot: null
+phase: merged
+title: null
+prd_locked: true
+impl_locked: true
+docs_commit: null
+code_base: null
+code_result: d86e9c42d3d94012dd3dc7b5dc7a15b1d7a341c1
+confirmed_plan:
+  operations:
+    - file: prd/[PRD]-ait-skill
+      chunk_id: "[PRD]-ait-skill"
+      action: modify
+      target_id: "[PRD]-ait-skill"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[PRD]-ait-skill -->
+        ## ait-skill 产品 PRD
+
+        让使用者在实际项目入口上讨论需求、逐层演进规格、生成唯一制品并得到可核实的验收与发布结果。Skill 提供编排与安装，具体门禁由对应项目的 AIT 执行。本轮保持既有项目格式和历史，不迁移宿主之外的项目。
+    - file: prd/[PRD]-ait-skill
+      chunk_id: "[PRD]-ait-skill:node_runtime"
+      action: modify
+      target_id: "[PRD]-ait-skill:node_runtime"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[PRD]-ait-skill:node_runtime -->
+
+        ## Node AIT 运行时接管
+
+
+        **用户故事:** 作为 ait-skill 维护者，我希望 Skill 的规格版本控制和项目状态读写统一由 Node 版 AIT 执行，以便在移除 Python 运行时后继续稳定开发和维护 ait-skill。
+
+
+        #### 验收标准
+
+
+        1. WHEN 维护者在安装了 Node 版 AIT 的项目根执行 ait-skill 的 AIT 操作 THEN 系统 SHALL 通过 Node
+        运行时完成初始化、规格写入、状态查询、版本确认和合入，并返回统一的结构化结果。
+
+        2. WHEN 维护者接管一个由 Python 版 AIT 已经管理的 project-docs THEN 系统 SHALL 保留既有 PRD、FSD、TDD、版本索引和 SpecGraph 数据，并允许 Node 版
+        AIT 继续读取和创建后续版本。
+
+        3. WHEN 维护者执行 AIT CLI 命令 THEN 系统 SHALL 区分业务输出与阶段诊断，按入口的实际返回判断结果，区分项目文档版本、分发版本、核心版本和已启用能力。
+
+        4. WHEN 项目 wrapper、Node 安装位置或 Skill 安装位置发生变化 THEN 系统 SHALL 提供可重复执行的 wrapper
+        刷新路径，并能区分入口缺失、不可执行和指向不匹配，保留用户的项目入口直到明确刷新。
+
+        5. WHEN 正常使用 ait-skill THEN 系统 SHALL 不要求 Python、Python 虚拟环境或 Python AIT 包参与规格状态的读写、版本确认或版本合入。
+
+        6. WHEN Node 运行时遇到非法参数、损坏的项目状态或不满足版本门禁的操作 THEN 系统 SHALL 返回稳定错误码和可定位信息，写入前的拒绝不得留下部分规格。操作已经执行时应保留实际结果、可恢复范围与失败原因。
+
+
+        7. WHEN 用户安装、升级或移除 Skill THEN 系统 SHALL 提供明确的目标位置和可核验结果，保留既有安装的可恢复备份，并在准备失败时保持旧安装可用。
+
+        8. WHEN 用户明确从旧版切换到新版 THEN 系统 SHALL 避免保留可被继续误调用的旧入口，同时不改变用户的业务项目、认证或其它技能。
+    - file: prd/[PRD]-ait-skill
+      chunk_id: "[PRD]-ait-skill:asset_migration"
+      action: modify
+      target_id: "[PRD]-ait-skill:asset_migration"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[PRD]-ait-skill:asset_migration -->
+
+        ## Skill 资产迁移与 Node 契约对齐
+
+
+        **用户故事:** 作为 ait-skill 使用者，我希望主 Skill、sub-skills、codegen agent、模板和参考文档与 Node 版 AIT 的真实命令和结果契约一致，以便按 `/ait`
+        指令完成规格讨论、代码生成和版本收口时不会触发过时的 Python 语义。
+
+
+        #### 验收标准
+
+
+        1. WHEN 用户读取或触发主 Skill 与 sub-skill THEN 其入口、命令参数、错误码、状态字段和 Node 版本要求 SHALL 与当前 `ait-core` CLI 文档一致。
+
+        2. WHEN 用户执行 codegen 流程 THEN Skill SHALL 依次说明完整交付读取与核验、单文件生成、回执登记与核验、正式确认中的受管验收和合入。正常确认不额外启动独立验收。
+
+        3. WHEN 用户查看或安装 Skill 资产 THEN 正式分发 SHALL 包含主 Skill、sub-skills、agent 定义、模板和参考文档，并 SHALL 排除 Python 实现、Python
+        虚拟环境和旧运行时入口。
+
+        4. WHEN 用户在已有 Python AIT 项目上使用迁移后的 Skill THEN 资产文档 SHALL 明确 Node 单向接管边界、wrapper 刷新方式和不保证 Python 反向读取 Node
+        扩展数据的限制。
+
+        5. WHEN 资产文档、agent 定义或模板发生变更 THEN 每项变更 SHALL 有唯一文件属主和可执行验收，且不得直接修改 `project-docs` 受管目录绕过 AIT。
+
+
+        6. WHEN 用户在真实宿主启用新版 Skill THEN 系统 SHALL 明确区分发现加载、实际生成、工具拦截和测试各自已完成的证据，不以静态清单验证替代真实运行结果。
+
+        7. WHEN 用户迭代现有项目 THEN Skill SHALL 以原始诉求和完整现行需求比较，沿用原身份替换已改变的条款，允许没有差异的层，依本次可受理目标、已确认来源和真实图选择下层设计、模块验收与文件单测。
+
+        8. WHEN 查询进度、处理测试中断或确认过期 THEN Skill SHALL 区分已保存的逐项结果、本次实际启动和整轮通过，保留独立覆盖并按原入口接续，说明合入及远端发布的实际范围与部分成功。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill"
+      action: modify
+      target_id: "[FSD]-ait-skill"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill -->
+
+        ## AIT Skill 主入口与分发
+
+
+        ### 功能范围
+
+
+        为用户项目选择实际 AIT 入口，按当前项目格式组织需求讨论、逐层提交与审阅、单文件交付、受管验收和双仓操作。随包说明、模板、安装器和只读恢复指引描述同一套能力。
+
+
+        ### 能力边界
+
+
+        本 FSD 只定义 Skill 对 Node core 的接入和分发契约，不实现 `ait-core` 内部的规格索引、版本门禁、SpecGraph、生成回执或 Git 合入算法；这些能力由 Node 包提供。Skill
+        负责路由、讨论、bundle 校验、隔离生成 agent 和宿主工具边界。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:runtime"
+      action: modify
+      target_id: "[FSD]-ait-skill:runtime"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill:runtime -->
+
+        ## runtime Node 运行时与安装
+
+
+        ### 功能描述
+
+
+        提供不依赖 Python AIT 的 Skill 运行入口，使用 Node.js >=22 和可确定版本的 `ait-core` 包完成首次初始化、CLI 调用和升级。
+
+
+        ### 能力契约
+
+
+        - 提供 Windows 与 POSIX 的 Skill 入口。
+
+        - 首次调用能够定位已安装的 Node `ait-core` bin，或报告可恢复的安装错误。
+
+        - 安装、升级和卸载不修改项目规格内容；项目规格写入只由 Node wrapper 完成。
+
+        - 运行结果遵循 core 的 stdout JSON、stderr progress 和退出码契约。
+
+
+        ### 安装管理与安全切换
+
+        分发版本 0.4.0 通过 install.mjs 将 ait-core 0.4.3 安装到独立前缀。沿用
+        install、update、check、uninstall、原有兼容入口、备份及失败恢复。离线安装使用本地包与完备依赖。检查外层结果、实际版本、valid 及资产差异。业务项目采用其本机入口的实际能力，不能把 npm
+        版本当文档版或图格式。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:orchestration"
+      action: modify
+      target_id: "[FSD]-ait-skill:orchestration"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill:orchestration -->
+
+        ## orchestration Skill 编排与生成收口
+
+
+        ### 功能描述
+
+
+        保留 Skill 层的讨论、上下文读取、隔离 codegen agent 和目标文件边界，并适配 Node core 的 memory/file delivery、generation receipt、verify 和
+        guard 接口。
+
+
+        ### 能力契约
+
+
+        - 从合法项目根读取实际能力、项目格式与所选版。新项目先开活动版本，spec-evolution/1 用原话和整份现行 PRD 讨论，再按同一令牌和范围只提交实际 modify、add
+        或空差异。修改要替换失效条款。按确认来源、可受理目标和实际前置依次推进。父层待办不能由下层写入代替。接口由实际提供方维护，确认 FSD 前完成所需审阅。旧项目依原有能力使用原入口。
+
+        - 讨论、接口审阅和制品生成按能力选择完整模型正文，按 UTF-8 字节区间复核。每次只交付一个真实属主。生成器核验完整载体，只写本目标。当前 TEST 判据、文件和运行定义一起对照。回执和版本操作留给主编排。
+
+        - 正式确认前核对回执及必要运行范围。独立验收只用于单独需求。确认按实际版本执行本轮必需项，中断用同一入口核对和接续。合入使用仍有效的最终确认。发布先预览并按授权核对两仓与各引用的实际结果。
+
+        - 无直接写入受管目录的路径。宿主按接入情况执行 guard 判定。只读状态、版本返工、主动回退和有副作用的发布分别说明。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:distribution"
+      action: modify
+      target_id: "[FSD]-ait-skill:distribution"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill:distribution -->
+
+        ## distribution Skill 资产与 Node 契约
+
+
+        ### 功能描述
+
+
+        交付主 Skill、sub-skills、agent 定义、模板和参考文档，并使每项资产的命令、错误码、Node 版本、wrapper 路径和 codegen 收口说明与项目实装的 ait-core 0.4.3
+        和能力声明一致。
+
+
+        ### 能力契约
+
+
+        - 主 Skill 使用项目本地 `project-docs/.ait/ait-cli`，首次初始化使用随安装位置解析的 Node 入口。
+
+        - 文档不再要求 Python、pip、`.venv` 或 `python -m ait.cli`；Node.js >=22 和 `ait-core` 包是运行时前提。
+
+        - 主 Skill 与 sub-skills 明确 Node CLI 的 stderr progress、单 JSON stdout、退出码和业务检查字段。
+
+        - /2 的每个具体功能 chunk 单独选择子模块分解或直接实现。当前设计约定一个直接实现职责指向一个普通 TDD，发现既有多目标时按真实图保留并报告。普通根和两类 TEST
+        分别绑定唯一文件，父模块从公开行为独立验收。图查询、模型正文、版本状态、跨平台边界和历史格式有可定位的说明。
+
+        - 正式分发包含 Skill 文档资产和 Node wrapper/安装器，不包含 Python 实现、Python 虚拟环境或旧运行时入口。
+
+        - 旧 Python AIT 项目只支持 Node 单向接管；文档必须明确历史数据保留、wrapper 刷新和 Python 反向读取不保证。
+
+
+        ### 验收与反向要求
+
+
+        资产验收由各自 target_file 的 TDD 负责，Skill 分发测试验证安装、wrapper、命令契约和 codegen 说明的一致性。本 FSD 不实现 ait-core 内部业务，也不直接写
+        `project-docs` 受管目录。
+
+
+        ### 分发与验证
+
+
+        安装资产与源仓同版，保留模板、7 份参考、主入口、两个子技能和隔离生成器。示例实际覆盖完整讨论、按原 ID 增量修改与继承、回执、正式确认和合入。区别真实运行、宿主是否发现、工具是否拦截和模型生成质量。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:TEST"
+      action: modify
+      target_id: "[FSD]-ait-skill:TEST"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill:TEST -->
+
+        ## TEST ait-skill Node 接管集成验收
+
+
+        ### 验收范围
+
+
+        在临时项目用当前安装入口和实际模板验证空基线、能力、分层分析及令牌、真实接口审阅、图和唯一制品属主、三类交付及原始字节、回执与漂移、未通过时的合入门禁、逐项正式结果及历史只读。验证后续版本按原 ID
+        更新并从已确认来源取得下层讨论。保留未开版、不可写及已合入边界和只读旧格式覆盖。离线真实安装、备份升级、损坏拒绝、恢复及卸载保持独立。
+
+
+        ### 反向要求
+
+
+        测试不得依赖 Python AIT CLI 作为被测实现；不得把单纯的文档静态检查当作 Node core 接管闭环；不得修改真实历史项目或远端仓库。
+    - file: tdd/[TDD]-ait-skill-asset-contract-tests
+      chunk_id: "[TDD]-ait-skill-asset-contract-tests"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-contract-tests"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-asset-contract-tests -->
+
+        ## tests/asset-contracts.test.mjs
+
+
+        ```yaml
+
+        target_file: tests/asset-contracts.test.mjs
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        以 Node 内置 node:test、assert、真实 Skill 的 .cmd 或 POSIX 入口、核心公开 API 和填充后的三个模板验收 0.4.0 分发与 ait-core
+        0.4.3。保持安装检查只读、相对链接及 frontmatter、明确包与插件版本、真实路径大小写、完整分发资产唯一属主、宿主根与 UTF-8 传参、无活动版和历史结果。源仓沿用 legacy-v019 的既有 TDD 和
+        details。从运行时读取当前活动版本或基线。
+
+
+        用测试自有临时小项目走实际 /2 CLI。先查能力，开活动版本，登记用 node 运行绑定文件的共享运行器。以 spec-evolution/1、kind analyze、contentMode model
+        读取完整讨论，按相同 userRequest 和上下文令牌用 apply 增量写入真实节点/边、属主、TEST 覆盖。PRD 根连唯一根 FSD，一个具体功能连普通 TDD 根。FSD 和 TDD 的 :TEST
+        各独立绑定自己的测试文件。填充模板的功能 chunk 对外接口有完整行为、参数、返回及错误，启用审阅时按实际契约和每项判据、场景、来源行号完成针对本小项目的审阅。检查实际模型输入、图投影及三个属主的生成包
+        SHA-256、来源和唯一目标。普通制品先生成，测试通过同一公开实现核对独立行为。保留重新交付拒绝旧令牌、字节变化、report
+        策略及核验、验收失败阻断合入、修正后正式确认与合入、历史只读和旧令牌拒绝。失败使用临时外部控制条件使受管 TEST
+        真失败，然后修正该条件用同一确认入口完成。独立验收只用于验证其独立行为，正常确认不预跑。同版再次检查来源、phase、state 和真实旧记录。用后续版本验证完整 PRD、原 ID
+        modify、未改块继承和下层实际来源。保留有效旧边界检查，按真实错误码校准。只用自有临时项目和临时交付目录，按已核实根及前缀清理。不得跳过或伪造业务结果。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-runtime-install-tests
+      chunk_id: "[TDD]-ait-skill-runtime-install-tests"
+      action: modify
+      target_id: "[TDD]-ait-skill-runtime-install-tests"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-runtime-install-tests -->
+
+        ## tests/installation.test.mjs
+
+
+        ```yaml
+
+        target_file: tests/installation.test.mjs
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        在已有 node:test 安装用例验证分发 0.4.0 与 core 0.4.3 安装、可导入、check
+        只读、备份、原子切换失败、update、uninstall、旧版显式替换、用户附加文件与未知目录保护、损坏、符号链接和跨盘拒绝。保持既有断言、真实 CLI、路径和临时目录安全检查。以实际安装的 core 生成离线
+        tarball，携带运行依赖的完整生产闭包。兼顾 @inquirer/prompts、simple-git、synckit、yaml、zod 的传递依赖及包导出，不要求整套脚本联网。可将独立安装的 node_modules
+        按原相对布局移入测试自有打包目录，排除 core 本身、缓存、链接和非运行资产，核实直接依赖均打包，允许真实传递包。禁止操作真实用户安装。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-runtime-installer
+      chunk_id: "[TDD]-ait-skill-runtime-installer"
+      action: modify
+      target_id: "[TDD]-ait-skill-runtime-installer"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-runtime-installer -->
+
+        ## Node ait-core Skill 安装器
+
+
+        ```yaml
+
+        target_file: skill/ait/install.mjs
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        保留 Node
+        >=22、ESM、install/update/check/uninstall、--prefix、--backup-dir、--replace-legacy、--core-tarball、AIT_CORE_TARBALL
+        及兼容 --check 接口。只把所要求的核心版本切到 0.4.3。技能版本仍从分发清单读取。完整保留前缀/链接/设备、资产白名单、.ait-install.json、hash、受管检查、同卷暂存备份和失败恢复、npm
+        参数、导入及 bin 检查、POSIX 执行位和用户定制保护。安装器不改用户项目，不把包版本、文档版本、技能版本混用。验证见 tests/installation.test.mjs。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-asset-skill-manifest
+      chunk_id: "[TDD]-ait-skill-asset-skill-manifest"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-skill-manifest"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-asset-skill-manifest -->
+
+        ## skill/ait/SKILL.md
+
+
+        ```yaml
+
+        target_file: skill/ait/SKILL.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        保留 name ait、/ait、$ait 和明确 AIT 请求的路由，简明中文。链接所有 7 份参考、两个子技能、三个模板和隔离 agent，按需引导。区分 Node
+        >=22、分发和核心包版本以及项目文档版，从实际技能目录定位首次 bin/ait.cmd 或 bin/ait，项目根优先本地入口，切换须显式刷新。先 init --check、version status
+        --capabilities 与选定版 graph_schema，按项目格式分流，拒绝静默降级。
+
+
+        说明正常活动版的完整逐层示例。新格式用 --evolution-file，原话和完整现行 PRD 比较，优先
+        modify，省略保留，允许无差异，阶段结果驱动下一步。用同次令牌文件、实际可写目标、前置状态、测试现状、接口审阅和图绑定。按每个具体功能选择分解或实现，测试不再递归。生产文件和两种直接 TEST
+        各自生成并签收，模型交付完整正文只读一次。核验 report findings，按图推导清单，version confirm 触发唯一正式验收，合入前查有效确认，独立 acceptance run
+        另计轮。说明恢复、进度、版本与制品预览回退、发布和 guard 的边界。保持既有授权范围，任何操作都从真实返回继续，不预写连跑全流程脚本，不擅改阶段，不泄露令牌。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-asset-state-subskill
+      chunk_id: "[TDD]-ait-skill-asset-state-subskill"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-state-subskill"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-asset-state-subskill -->
+
+        ## skill/ait/sub-skills/ait-state/SKILL.md
+
+
+        ```yaml
+
+        target_file: skill/ait/sub-skills/ait-state/SKILL.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        保留 name ait-state。给出真实只读项目入口、state 可选版本和 --format json，锁位、by_action、三态与 counts、Markdown data.content、仅请求保存时
+        --save 和 saved_to。无活动版不创建。version status <v> --inspect 提炼来源待办、ready/blocked、confirmation、历史和活动版
+        acceptance.evidence，acceptance show 为当前范围，区分规格、制品与逐运行进度。按唯一 run_id 及当轮统计，结构化时间，质量组、准备和运行分别说明。不推断 CPU
+        或累计秒数为墙钟，不私读账本或 sync。保留相对链接。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-asset-resume-subskill
+      chunk_id: "[TDD]-ait-skill-asset-resume-subskill"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-resume-subskill"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-asset-resume-subskill -->
+
+        ## skill/ait/sub-skills/ait-resume/SKILL.md
+
+
+        ```yaml
+
+        target_file: skill/ait/sub-skills/ait-resume/SKILL.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        保留 name ait-resume。先区分无活动版本、旧格式、入口缺失/不可执行/错配、来源或配置错误、层待办、过时讨论或生成令牌、TEST 登记与发现冲突、失败超时和确认过期、Git 发布/回退部分结果。恢复应读
+        version status --inspect、acceptance show
+        等实际结果。使用原入口续验，区分缺项、完整有效整轮尚未最终写入、成功后重验及代码变更的全量语义。已完成原轮不再重复确认。有意返工只重开真实所需层，按预览与授权处理回退，不能把独立验收当最终确认。保持相对链接。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-asset-codegen-agent
+      chunk_id: "[TDD]-ait-skill-asset-codegen-agent"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-codegen-agent"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-asset-codegen-agent -->
+
+        ## skill/ait/agents/codegen-generator.md
+
+
+        ```yaml
+
+        target_file: skill/ait/agents/codegen-generator.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        保留 name codegen-generator、model inherit 和原 tools。指针与完整交付是唯一项目规格来源。按实际版本区分 legacy、/1 和 /2 三种属主形式，提供可执行 Node argv
+        字节数与哈希核验。model 先验证 JSON 原字节，再完整读 text，按有序半开 UTF-8 ranges 还原来源，读取 Generation context 的真实 owner、target、artifacts
+        和状态。references 按有序引用还原，inline 全读。上下文缺失/截断不生成，不把程序校验冒充模型读完。单文件被测实现只作输入，核对 testReview、Current TEST execution 和适用
+        runner 选择，保留独立判据、替换陈旧断言、消除重复运行。不得自行调用版本、验收、回执或发布，返回唯一目标及实际核验范围。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-asset-readme
+      chunk_id: "[TDD]-ait-skill-asset-readme"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-readme"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-asset-readme -->
+
+        ## skill/ait/README.md
+
+
+        ```yaml
+
+        target_file: skill/ait/README.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        说明技能 0.4.0、适配 ait-core 0.4.3 与文档版本独立。保留安装/更新/检查/卸载及备份恢复、兼容入口、旧安装的显式替换、同卷边界、npm 缓存、真实根目录、首次入口与本机 wrapper
+        选择、显式刷新、跨平台按合入版本交接。说明已有安装更新前比较自定义文件。给出现行图驱动正式验收和可用的验证命令入口。说明旧项目单向接管、agent 和宿主 guard
+        约束，保留有效相对链接。区分真实接入、模板流程与测试结果，不写开发机目录。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-ref-new-model-format
+      chunk_id: "[TDD]-ait-skill-ref-new-model-format"
+      action: modify
+      target_id: "[TDD]-ait-skill-ref-new-model-format"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-ref-new-model-format -->
+
+        ## skill/ait/references/new-model-format.md
+
+
+        ```yaml
+
+        target_file: skill/ait/references/new-model-format.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        写作与正式请求参考，链接现有三个模板。按项目实际能力区分 legacy-v019、spec-evolution/1 的 /1 与 /2。给出 analyze、apply 的有效 JSON
+        示例和选择依据，令牌同次同范围，PRD 用整体现行需求和用户原话，用户故事及编号 EARS。优先替换旧实现描述，未改省略、不写 keep/delete。逐层确认与接口审阅，按 ready 提供方先行、待办和
+        upstream_changes 来源定位。区分根、具体功能、:TEST。根对根 derives，父具体功能对下级根 decomposes，直接实现职责对普通根 details，同层消费者对提供者
+        depends_on。设计上保持一个直接实现职责对应一个 TDD，说明现有内核允许同职责多个实现，遇旧图不擅改。提供者维护完整接口和必要类型，正文不声明关系。/2 图绑定、只读父 TEST
+        和同文件可写范围、test_artifact、真实运行定义与 testReview、单文件交付、接续和正式确认。给出项目内相对路径规则，不重复展开其他参考。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-ref-chunk-system
+      chunk_id: "[TDD]-ait-skill-ref-chunk-system"
+      action: modify
+      target_id: "[TDD]-ait-skill-ref-chunk-system"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-ref-chunk-system -->
+
+        ## skill/ait/references/chunk-system.md
+
+
+        ```yaml
+
+        target_file: skill/ait/references/chunk-system.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        讲清 @id 边界、根和具体功能 chunk、同文件 :TEST 归属与图上真实方向。沿图回溯只取提供的祖先职责，定位根不扩大来源，模块 TEST 读取本模块根及公开承诺。保持标题与 ID 区别、@summary 可选。现行
+        PRD 先比较用户目标，modify 写完整新块并移除失效条款，新增说明独立价值，省略保留和空差异。区分旧格式，链接格式和合入参考。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-ref-chunk-parser
+      chunk_id: "[TDD]-ait-skill-ref-chunk-parser"
+      action: modify
+      target_id: "[TDD]-ait-skill-ref-chunk-parser"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-ref-chunk-parser -->
+
+        ## skill/ait/references/chunk-parser.md
+
+
+        ```yaml
+
+        target_file: skill/ait/references/chunk-parser.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        保持作者可读的独立 @id、围栏、标题、可选 @summary 和错误示例。区分解析、内容和图约束。说明现行 --evolution-file、UTF-8、终端多行和讨论令牌文件，正文不声明图关系，旧输入单列。说明模型正文按
+        UTF-8 半开区间核对，不能用摘要代替原文。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-ref-index-system
+      chunk_id: "[TDD]-ait-skill-ref-index-system"
+      action: modify
+      target_id: "[TDD]-ait-skill-ref-index-system"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-ref-index-system -->
+
+        ## skill/ait/references/index-system.md
+
+
+        ```yaml
+
+        target_file: skill/ait/references/index-system.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        说明用 version status --capabilities、选定版普通状态与 --inspect、specgraph query、specgraph
+        export、deps、impact、search、baseline-summary、state、validate-new-model 读取事实。当前 spec-evolution/1 export
+        默认基线，指定版本返回含继承的完整有效图，edges 以 uri 连接，取
+        chunk_id、metadata.containingChunk、artifact_binding、test_coverage、interface_exports 等。查询与存储格式号区别。按同文件可写
+        TEST、真实就绪状态和有效来源推进，标记原来源的只读选项。旧图解释、索引损坏规则、sync 和 reindex 副作用。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-ref-merge-engine
+      chunk_id: "[TDD]-ait-skill-ref-merge-engine"
+      action: modify
+      target_id: "[TDD]-ait-skill-ref-merge-engine"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-ref-merge-engine -->
+
+        ## skill/ait/references/merge-engine.md
+
+
+        ```yaml
+
+        target_file: skill/ait/references/merge-engine.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        按动态协议区分普通新图和历史。按已受理 chunk ID 合入，modify 取最后有效整块并替换旧表达，add 防冲突，未改继承，普通流程无显式 keep/delete 或重命名。version confirm
+        按本版完整要求取得实际确认和宿主提交，merge
+        不重跑测试且需要有效确认。解释合入结果、标签与证据保留警告、失败和本地双仓恢复边界。发布先只读预览，代码分支先行，文档分支和登记标签成批原子推送，两仓非同一事务，显式重试按逐仓逐引用实际结果判定。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-ref-overview
+      chunk_id: "[TDD]-ait-skill-ref-overview"
+      action: modify
+      target_id: "[TDD]-ait-skill-ref-overview"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-ref-overview -->
+
+        ## skill/ait/references/overview.md
+
+
+        ```yaml
+
+        target_file: skill/ait/references/overview.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        短篇介绍项目、宿主与核心职责及阶段。按格式和能力选择；根、具体功能与 TEST、接口单一事实来源、每个文件唯一绑定。逐层确认、有据的模型输入、单目标交付、正式确认含受管验收、合入和独立发布。区分真实运行、guard
+        宿主集成、旧项目与历史边界。保留相对链接，不承诺通用工具安全拦截。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-ref-version-manager
+      chunk_id: "[TDD]-ait-skill-ref-version-manager"
+      action: modify
+      target_id: "[TDD]-ait-skill-ref-version-manager"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-ref-version-manager -->
+
+        ## skill/ait/references/version-manager.md
+
+
+        ```yaml
+
+        target_file: skill/ait/references/version-manager.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        说明版本/包/图格式与阶段流转、只读 inspect、冻结进度、实际待办与接口审阅、逐层空差异或增量、阶段重开、合法旧格式的限制，合入和主动回退的不同含义。准确说明当前版 TEST 从图和 runner 的
+        file/group/list/session 自动推导，额外
+        after、prepare、超时、前置、并发、签收枚举仅验证选择。兼容显式配置单列。独立与最终确认分轮、每项真实结果保存、同轮补验、成功后的全量、未实际启动但整轮完整的判断、未配置的跳过、历史结果来源及日志。说明
+        --preview、--rollback-file、--expected-fingerprint 与 --confirm，发布链接合入参考。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-template-fsd
+      chunk_id: "[TDD]-ait-skill-template-fsd"
+      action: modify
+      target_id: "[TDD]-ait-skill-template-fsd"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-template-fsd -->
+
+        ## skill/ait/templates/TEMPLATE-FSD-AIT-DRAFT.md
+
+
+        ```yaml
+
+        target_file: skill/ait/templates/TEMPLATE-FSD-AIT-DRAFT.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        现行 /2 中文 Markdown 骨架。稳定占位 [FSD]-{semantic_name} 根、:{split_name} 具体功能、:TEST。每块保留独立 ### 对外接口
+        区段，测试填充时允许空区段，普通职责的填写示例含可识别接口名、调用签名、参数、返回、错误和外部行为，复杂类型按需引用。区分分解与实现是逐职责选择，父子不能抄整张合同。不得内嵌图声明或
+        target_file。独立模块黑盒验收只依可见契约，保留正常、边界、失败和负向要求，TEST 文件绑定及运行选择交给图。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-template-tdd
+      chunk_id: "[TDD]-ait-skill-template-tdd"
+      action: modify
+      target_id: "[TDD]-ait-skill-template-tdd"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-template-tdd -->
+
+        ## skill/ait/templates/TEMPLATE-TDD-AIT-DRAFT.md
+
+
+        ```yaml
+
+        target_file: skill/ait/templates/TEMPLATE-TDD-AIT-DRAFT.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        现行 /2 中文 Markdown 骨架。保留 [TDD]-{semantic_name} 根，增加同文件 :TEST
+        两项独立属主。根只设计一个普通制品，单测直接拥有对应测试文件。覆盖技术栈、现行接口消费、单文件职责与反向约束、实现和错误、验证。单测指向可观察行为、原断言取舍、边界和失败，实际运行项及前置由图与项目运行器提供，单测不递归生成
+        TDD。不得嵌入关系、测试命令清单或手填 target_file YAML。模板兼容当前项目模板渲染测试。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-asset-plugin-manifest
+      chunk_id: "[TDD]-ait-skill-asset-plugin-manifest"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-plugin-manifest"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-asset-plugin-manifest -->
+
+        ## skill/ait/.claude-plugin/plugin.json
+
+
+        ```yaml
+
+        target_file: skill/ait/.claude-plugin/plugin.json
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        保留合法 JSON、name ait、相对 skills 和 agents 所有位置、英文简述、作者 AIT contributors，唯独将技能分发版本从 0.3.0 更新到 0.4.0，与仓库 package.json
+        同步。仅维护分发元数据，不宣称真实宿主发现。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-asset-package-manifest
+      chunk_id: "[TDD]-ait-skill-asset-package-manifest"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-package-manifest"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-asset-package-manifest -->
+
+        ## package.json
+
+
+        ```yaml
+
+        target_file: package.json
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        仅将仓库开发包版本更新为 0.4.0。保留名称 ait-skills、private、type module、Node >=22 和 test 入口 node --test
+        tests/*.test.mjs，不加依赖或发布。区别技能版本与核心 npm 版本。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+  input_fingerprint: 3bd18670f222c74487f6dbeb87a5febe73782baf37187e7dad57a108fdf3adbe
+  conflict_policy: use-version
+revert_anchor:
+  docs_ref: v0.4
+  code_result: d86e9c42d3d94012dd3dc7b5dc7a15b1d7a341c1
+historical_anchor_repairs:
+  []
+generation:
+  epoch: f8e6693c-d998-4b7f-a5e6-8953bfdaf3f7
+  deliveries:
+    - delivery_id: ef1bb170-d769-4344-a12f-890a44071ebe
+      token_digest: d98946ff1d1b074b5fa63269861eef827c817307680a60d2884c53b0f4d91bcc
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-asset-codegen-agent"
+      target_file: skill/ait/agents/codegen-generator.md
+      bundle_sha256: c9adf98bbe8ddfb459e487f17b75e0be2c984068ccabb7bb59c3b1d315360909
+      spec_fingerprint: 463fc55de222ed7c153b97a526ca37a43e24da2495225a9a97ef2a1ee0d89a88
+      before_artifact:
+        state: loaded
+        sha256: 243829692f0e1858863e6e702b800395b9efba2e6cc8f88a41f0bbf3a27c5e3e
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-asset-codegen-agent"
+        target_file: skill/ait/agents/codegen-generator.md
+        bundle_sha256: c9adf98bbe8ddfb459e487f17b75e0be2c984068ccabb7bb59c3b1d315360909
+        artifact_sha256: 9c06e3b9aa9c5e0d7e6b65e42d7e96e225d556ed423c03c5787cda3601cdfb58
+        generated_at: 2026-12-23T07:02:47.055Z
+        delivery_id: ef1bb170-d769-4344-a12f-890a44071ebe
+    - delivery_id: dcfb2d20-8d79-457d-92e3-61f413be09e3
+      token_digest: e2d4478974d5be99048dfe8e57de17d088c1e777953b1d3543fd33924c8dd992
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-asset-contract-tests"
+      target_file: tests/asset-contracts.test.mjs
+      bundle_sha256: 91b5ed42abc77cab735e332c60ec6fd05a2a9f9c7c3efed8c6247b8f1007a431
+      spec_fingerprint: 5ecaedbf21d3f56c2c50d5092f86ccfbe1cf088e8dbb853c1e9cea518c9b4af6
+      before_artifact:
+        state: loaded
+        sha256: 35d80e0f5adba53182fe324570048a0459aeee3f4eab99a834ea9e268feba4e9
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-asset-contract-tests"
+        target_file: tests/asset-contracts.test.mjs
+        bundle_sha256: 91b5ed42abc77cab735e332c60ec6fd05a2a9f9c7c3efed8c6247b8f1007a431
+        artifact_sha256: 3aea7d1f89783c86cf9b934e223e127245e6eff034570b979c1a620a601bf4e7
+        generated_at: 2026-12-23T07:24:52.625Z
+        delivery_id: dcfb2d20-8d79-457d-92e3-61f413be09e3
+    - delivery_id: 648e8feb-ddf2-42b9-885a-9b99be1bd95f
+      token_digest: 9ce62b524167571aebc8bf574d5f31b1591e7de530dec2c7aa6df7a44dfa674c
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-asset-package-manifest"
+      target_file: package.json
+      bundle_sha256: f3ebf96cb8e9c545e63d1c51bc44f7ec2205c1f8cf5137ed8ef3107a3b1d4105
+      spec_fingerprint: 49b5a7822d42dbf72fbf9fbaddf823d56b445ef40c73001b30edbc3aee3397bd
+      before_artifact:
+        state: loaded
+        sha256: 2e01a722feff6187bca1839d5b85d040c9781ec540d76b8431a480cf63d031fb
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-asset-package-manifest"
+        target_file: package.json
+        bundle_sha256: f3ebf96cb8e9c545e63d1c51bc44f7ec2205c1f8cf5137ed8ef3107a3b1d4105
+        artifact_sha256: ece39ed5541412911f08b9f21aed9cd154833bbe9458912440de8288d389f792
+        generated_at: 2026-12-23T06:57:54.030Z
+        delivery_id: 648e8feb-ddf2-42b9-885a-9b99be1bd95f
+    - delivery_id: b1ee687b-efab-4fa2-bed3-04ed99fc7a74
+      token_digest: 3429bc6270495c2e9a210e2ec43b3530667cddea9e33eb1889efebcf19e10bee
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-asset-plugin-manifest"
+      target_file: skill/ait/.claude-plugin/plugin.json
+      bundle_sha256: 80e2acea09f531beb4dd3c8a02c554a9dbbb15dfcbdbe74c2b76a5c1f1d9d79a
+      spec_fingerprint: 6a8699c96b37370e20c3ab5616420c68f823d4f72dca8ca4b84bcc6965fc640d
+      before_artifact:
+        state: loaded
+        sha256: ba98a65161e21dd38975b826d6a43c8b0cf1ba4ec35fd2cfa0d84d8a06bc7725
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-asset-plugin-manifest"
+        target_file: skill/ait/.claude-plugin/plugin.json
+        bundle_sha256: 80e2acea09f531beb4dd3c8a02c554a9dbbb15dfcbdbe74c2b76a5c1f1d9d79a
+        artifact_sha256: 116fe44be98fe081abaf316d79ffb91324ccb05eb3e367bfeda1e35e4b9f155c
+        generated_at: 2026-12-23T06:52:56.075Z
+        delivery_id: b1ee687b-efab-4fa2-bed3-04ed99fc7a74
+    - delivery_id: 616f266e-bece-458e-8809-41c608feebbe
+      token_digest: 08124166fa64f821058f6608b62ca71a22d88ac38d63eaea91752b684eaa12c0
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-asset-readme"
+      target_file: skill/ait/readme.md
+      bundle_sha256: 674227345f2e47b9e7cbfe1dd38493a1b1b9b63336dcfe3d91eba37a5b72ab2c
+      spec_fingerprint: 7195335765fc28cd7797e641f7a3b4ba0991b651db12b9adbb924ea16045dda7
+      before_artifact:
+        state: loaded
+        sha256: a3adfd4c11cea9c80b4a183fadb6f367b772934a5100e1eca0f7d063d76f3cac
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-asset-readme"
+        target_file: skill/ait/readme.md
+        bundle_sha256: 674227345f2e47b9e7cbfe1dd38493a1b1b9b63336dcfe3d91eba37a5b72ab2c
+        artifact_sha256: b43f7879be44eb932875cbfdac82e42216effc28651ebf4c0566c9a16c2683f4
+        generated_at: 2026-12-23T07:12:28.760Z
+        delivery_id: 616f266e-bece-458e-8809-41c608feebbe
+    - delivery_id: f494a743-0b30-41c9-99c9-361c1897ba56
+      token_digest: ff4a41919777c3c7cbca1213928fecea9b8ed48ee2330b14ddafd9fd7f624c62
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-asset-resume-subskill"
+      target_file: skill/ait/sub-skills/ait-resume/skill.md
+      bundle_sha256: 28a04b799b8eea8b7df21f680a905284440d15bd907c82d5d469f80cce576c18
+      spec_fingerprint: 6a373a802802f3586f0f1614fb25be13c648730021d2bac388ceb2a368901183
+      before_artifact:
+        state: loaded
+        sha256: a74f5b5ec16737ebec717f2afb82fb21fcf313974bd2229abe4f827458e50be8
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-asset-resume-subskill"
+        target_file: skill/ait/sub-skills/ait-resume/skill.md
+        bundle_sha256: 28a04b799b8eea8b7df21f680a905284440d15bd907c82d5d469f80cce576c18
+        artifact_sha256: 9395744e2865585214a46fa68048e1307421d17be7be526fc3cbc5cf2da07622
+        generated_at: 2026-12-23T07:08:52.215Z
+        delivery_id: f494a743-0b30-41c9-99c9-361c1897ba56
+    - delivery_id: 0d06eea4-6177-4e12-9cde-f7e92d56a83d
+      token_digest: 7205108e4393be1af1f338f8ac59c9eb41e9387dc06813787a19241b9ca78a7e
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-asset-skill-manifest"
+      target_file: skill/ait/skill.md
+      bundle_sha256: 2118e2b61a1d242b717dc065ffa80b70e64f1b20c53dbb710f42eb725adead76
+      spec_fingerprint: 86db24ef963a2e91456414a28888a20d46d398f2c42d63a58cc0621d7380aacd
+      before_artifact:
+        state: loaded
+        sha256: db47bf934dc28e5f326891c755cb9a8fcdb50fe28b803a6cd77c51ac941656cb
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-asset-skill-manifest"
+        target_file: skill/ait/skill.md
+        bundle_sha256: 2118e2b61a1d242b717dc065ffa80b70e64f1b20c53dbb710f42eb725adead76
+        artifact_sha256: f9a44b588cc8eb0aaff1e4e23410625a29f49b1f8d7d74ba2771ed30d76089ff
+        generated_at: 2026-12-23T07:31:30.437Z
+        delivery_id: 0d06eea4-6177-4e12-9cde-f7e92d56a83d
+    - delivery_id: 8f8ea718-fb3e-4097-8722-ec18e4843a86
+      token_digest: 8c4c20466de18128dc66ba202c59c040675be4df5b8c855aee04853e692019bd
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-asset-state-subskill"
+      target_file: skill/ait/sub-skills/ait-state/skill.md
+      bundle_sha256: ce2b022d9ae339fe9bdd3bce61538940520234257b6c86b5fbcab77bb11b1192
+      spec_fingerprint: befdabf5af946723806872d324a1dbdc71250369cb08b609c4aa766013ebce34
+      before_artifact:
+        state: loaded
+        sha256: c8fffc30b4cfc27eb9fb90740848ccefbbeb1e745a8a6e7ebd288df7a53bd417
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-asset-state-subskill"
+        target_file: skill/ait/sub-skills/ait-state/skill.md
+        bundle_sha256: ce2b022d9ae339fe9bdd3bce61538940520234257b6c86b5fbcab77bb11b1192
+        artifact_sha256: 84ed6f472ad8090c7388801870a8f3b705c87aaa232cd004ba104716c13fb262
+        generated_at: 2026-12-23T07:06:58.998Z
+        delivery_id: 8f8ea718-fb3e-4097-8722-ec18e4843a86
+    - delivery_id: e82817fa-eb7a-4f49-b1d0-c7844792c1cd
+      token_digest: 628f204211a8c4078ffb4c07380ec9e1d7b32373f134d6d6043085c2aea47e07
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-ref-chunk-parser"
+      target_file: skill/ait/references/chunk-parser.md
+      bundle_sha256: 52be4074ba72018f73dba301a4b6cb3aa9f32d4abe604d10e03e73295d8424d5
+      spec_fingerprint: 718d63b54aeadadb25a5d321626c4c6dce917254f2ec47e01a28be912f93564f
+      before_artifact:
+        state: loaded
+        sha256: 94708842aa133b9c449f8eddbda565d68ff3dd6901bcb26ba3dff80a2f0b9a36
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-ref-chunk-parser"
+        target_file: skill/ait/references/chunk-parser.md
+        bundle_sha256: 52be4074ba72018f73dba301a4b6cb3aa9f32d4abe604d10e03e73295d8424d5
+        artifact_sha256: 45d29f34cb6d0e2f0e95f2fe54813e3ca6459185b5e320b860ce039725c8aff0
+        generated_at: 2026-12-23T07:15:33.362Z
+        delivery_id: e82817fa-eb7a-4f49-b1d0-c7844792c1cd
+    - delivery_id: 8ae17b02-8b73-4448-9cd6-78cbc786a358
+      token_digest: a286c7376b9d046d3ddb9632d63bfda267350565ed1330ec3c5006090547d11c
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-ref-chunk-system"
+      target_file: skill/ait/references/chunk-system.md
+      bundle_sha256: 71bdc2191bb7bc8dc47b3c06d3b0005452e67b16fbe99f45da6a54bcdc83d04b
+      spec_fingerprint: 362b083e966790ae195c7416b9dd6227b7cce13eeaf29ee3ebc9cfe677390fed
+      before_artifact:
+        state: loaded
+        sha256: b1ee32d5b9a80f52f2fca61539ffe019173ce087f8978dcd4857ffcef2b96f54
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-ref-chunk-system"
+        target_file: skill/ait/references/chunk-system.md
+        bundle_sha256: 71bdc2191bb7bc8dc47b3c06d3b0005452e67b16fbe99f45da6a54bcdc83d04b
+        artifact_sha256: 8576f7bb8281b3db93d203ea808a0ea9b29b3a29e01daeed60c5f7032d983b01
+        generated_at: 2026-12-23T07:15:32.421Z
+        delivery_id: 8ae17b02-8b73-4448-9cd6-78cbc786a358
+    - delivery_id: fc060234-b10b-41d0-9229-cfed5da103ca
+      token_digest: f7dcea09df03813f5ab7e05c1e5e6ea6069953d737e8505ce8bf631c68839e05
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-ref-index-system"
+      target_file: skill/ait/references/index-system.md
+      bundle_sha256: 1a2b289b33f95aebb4dd445dfbc6bcbb90adf6acdc0516c82f7666a9df5946a1
+      spec_fingerprint: 5903a77900797d510685deb6eba6d6c115ebbcb699ab5f13b56ff4063ea9e5c8
+      before_artifact:
+        state: loaded
+        sha256: df909e463af23d931550a894efacfbfb78c5988844778afd2354cd8450d42669
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-ref-index-system"
+        target_file: skill/ait/references/index-system.md
+        bundle_sha256: 1a2b289b33f95aebb4dd445dfbc6bcbb90adf6acdc0516c82f7666a9df5946a1
+        artifact_sha256: 541776cf19193a61889a0aae6cd074d83b2cfeb7865065e2619a0e1c71bff3f1
+        generated_at: 2026-12-23T07:12:29.719Z
+        delivery_id: fc060234-b10b-41d0-9229-cfed5da103ca
+    - delivery_id: da2d45dc-f988-4a97-860b-5e1c7ef148e2
+      token_digest: 5d4e50e8c5d10e5136cbfb54bae9a38806d304b19e61cfb1b74bf063e365f950
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-ref-merge-engine"
+      target_file: skill/ait/references/merge-engine.md
+      bundle_sha256: d4f9c325876c0c569c9b748fe59395d18977144ad323d719c7b3b205068f2d76
+      spec_fingerprint: 5b5ea9d998a032e4e6ef5aa7edf0462bc3e4935ea49b27a9ff5ece9e01322273
+      before_artifact:
+        state: loaded
+        sha256: 3575c00a1c69bc7ebd11b74babcc1e0abdf039224d6077113f0c68b0616ee4c3
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-ref-merge-engine"
+        target_file: skill/ait/references/merge-engine.md
+        bundle_sha256: d4f9c325876c0c569c9b748fe59395d18977144ad323d719c7b3b205068f2d76
+        artifact_sha256: 20380764bd22d10023eeba9ba7090b05aa563b87c03c141ebbcc3e6cb505939c
+        generated_at: 2026-12-23T07:10:34.736Z
+        delivery_id: da2d45dc-f988-4a97-860b-5e1c7ef148e2
+    - delivery_id: fcdf458f-6e09-48a7-89b3-f8b9b6952a24
+      token_digest: 3e4dff3c8e9687e56c51faa7c0bfc623a52ddba64acb178efc31cc845049d9dc
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-ref-new-model-format"
+      target_file: skill/ait/references/new-model-format.md
+      bundle_sha256: fda05eaf4fe26735d7c1ba3c0005dd043fe96011aedf55f342404c9a6236ae10
+      spec_fingerprint: c184c33e450d961c6fc577c1d400cc6bc79418314fa6c4cb281b0a993e8b454c
+      before_artifact:
+        state: loaded
+        sha256: 49ad4d249fc9a6958b6c3482032eff5d564d95f5ee41c4da57560a7e446792aa
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-ref-new-model-format"
+        target_file: skill/ait/references/new-model-format.md
+        bundle_sha256: fda05eaf4fe26735d7c1ba3c0005dd043fe96011aedf55f342404c9a6236ae10
+        artifact_sha256: 4f29aa3634212acbf55f66154aeb0ead0acddc3efaea2333a5d8500a75642c02
+        generated_at: 2026-12-23T07:02:46.129Z
+        delivery_id: fcdf458f-6e09-48a7-89b3-f8b9b6952a24
+    - delivery_id: 8126f142-4ba7-494e-9735-29816d18b42c
+      token_digest: 435ded3bed4d50778820dcb04c41593ea86b3076006a1bacfcb4926498559ca1
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-ref-overview"
+      target_file: skill/ait/references/overview.md
+      bundle_sha256: ef27d6ea999694dc0e8e2f62ccc70dfcbae25805912d59daef406a300be7669a
+      spec_fingerprint: e4436d5fa1e311024c97b58df04fb62be0097e70d8efabf90705428ab30bcf5b
+      before_artifact:
+        state: loaded
+        sha256: 7dcf2fe848a22c3271a115c08cf1b05722486253904fd61c8c04472039e3bcea
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-ref-overview"
+        target_file: skill/ait/references/overview.md
+        bundle_sha256: ef27d6ea999694dc0e8e2f62ccc70dfcbae25805912d59daef406a300be7669a
+        artifact_sha256: 5490f1de7ad6d2fbafc2f4c8f1d1326e631fc3f583c7a278bee87dc0b237473b
+        generated_at: 2026-12-23T07:15:43.832Z
+        delivery_id: 8126f142-4ba7-494e-9735-29816d18b42c
+    - delivery_id: 8e693b0d-e801-4729-9f6a-c630c2e82021
+      token_digest: 9bfbd4c6d79fe5ee3f68a57cbfd793cc6ec2883ee053ec86eff1cd05dc396019
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-ref-version-manager"
+      target_file: skill/ait/references/version-manager.md
+      bundle_sha256: e55ba7413b115b32c5cdbb238bee0924437d1f320870da1cdec62c651c6d6fc4
+      spec_fingerprint: 2614430a2d985d4fa7b335041f1dcc2bd4d1ed92e0f748743297d46ee3861fe9
+      before_artifact:
+        state: loaded
+        sha256: 94617a7101705318559799b8c5caa325dfe48535cfd19fe33c8e1c3cb3f4dff3
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-ref-version-manager"
+        target_file: skill/ait/references/version-manager.md
+        bundle_sha256: e55ba7413b115b32c5cdbb238bee0924437d1f320870da1cdec62c651c6d6fc4
+        artifact_sha256: f95f01d9647deec1d163716e9a0cb922293e9d7fc4b281791b6704c0d2caf190
+        generated_at: 2026-12-23T07:04:52.033Z
+        delivery_id: 8e693b0d-e801-4729-9f6a-c630c2e82021
+    - delivery_id: 21f2d1e5-1306-4718-971f-c75367997ed7
+      token_digest: f6dde18eb353b6135575efb066e9861cf6f131988316e03bc33488d196509c1c
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-runtime-install-tests"
+      target_file: tests/installation.test.mjs
+      bundle_sha256: 60cef6b6235fbccd19b0f1acc7c342edb068bc8fc66f0cfb9b47297f259158d2
+      spec_fingerprint: 3150d51cddd0364520ceb9426ef6f22b5d4ae3acc4852c94be334a14e25b4d6d
+      before_artifact:
+        state: loaded
+        sha256: cfc86c7551ab086c15d2104f388ac48f85831b372f9e9a79851fe7247f0f96fe
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-runtime-install-tests"
+        target_file: tests/installation.test.mjs
+        bundle_sha256: 60cef6b6235fbccd19b0f1acc7c342edb068bc8fc66f0cfb9b47297f259158d2
+        artifact_sha256: cca73542a74148d974bfd658bf5bd093c8dfb250e750e23996a1df895b0c604f
+        generated_at: 2026-12-23T06:41:08.668Z
+        delivery_id: 21f2d1e5-1306-4718-971f-c75367997ed7
+    - delivery_id: af43a4f5-bcc2-416e-b49c-01ac48c1016e
+      token_digest: c8980fbae50a820837293e1a1859bbdf9d1accad0cde44a9585dee816dfb4152
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-runtime-installer"
+      target_file: skill/ait/install.mjs
+      bundle_sha256: 1174009b888685f00b06113b6909f8cb21b4074b3e7d1dc88d42728319f34733
+      spec_fingerprint: 030b7442845f7052794cefe58c4184452aec4f4086a5f81724c6987adc3800fd
+      before_artifact:
+        state: loaded
+        sha256: e691f81c75030938f1038d2ba55a90d28308f31f4d7d13a4bdd48f62cdd8b4b0
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-runtime-installer"
+        target_file: skill/ait/install.mjs
+        bundle_sha256: 1174009b888685f00b06113b6909f8cb21b4074b3e7d1dc88d42728319f34733
+        artifact_sha256: 94c29ebfbabd94dc66b389bc2f77f77feda51c5d5b0e37b87ec22ee821d04c6a
+        generated_at: 2026-12-23T06:57:53.129Z
+        delivery_id: af43a4f5-bcc2-416e-b49c-01ac48c1016e
+    - delivery_id: ee306c57-45ad-4b85-94e9-17be0dc20b0e
+      token_digest: 86c2b90cbb5251bdee6df75fcafe9bbe9303ea7ff2de503ca5600de50d201b78
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-template-fsd"
+      target_file: skill/ait/templates/template-fsd-ait-draft.md
+      bundle_sha256: d43d0bc6e6bf0749da75ddcf06753519e3c3699106de5b2c6d7ac343fe3841cb
+      spec_fingerprint: d5906f2b91276e9ba71fbf97459b918a4024456cb2132436d0dfb9fffe1dc474
+      before_artifact:
+        state: loaded
+        sha256: b1bdea561f069970dcf970dc35c65aacb7adeb8e7c43d2ff3a3e64da55d18546
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-template-fsd"
+        target_file: skill/ait/templates/template-fsd-ait-draft.md
+        bundle_sha256: d43d0bc6e6bf0749da75ddcf06753519e3c3699106de5b2c6d7ac343fe3841cb
+        artifact_sha256: 961e9f5ac88d55fb11a57d2b147995909c40706c2d5456f8b8eeb2e53f0d4d13
+        generated_at: 2026-12-23T07:22:52.850Z
+        delivery_id: ee306c57-45ad-4b85-94e9-17be0dc20b0e
+    - delivery_id: 52ee3a24-c310-4510-8de7-e64ae92d6f56
+      token_digest: cce21c33c115b70d31360c1004ffc3de1116d16926498992f35425d6347671f4
+      version: v0.4
+      version_created_at: 2026-12-23T06:27:06.243Z
+      tdd_root: "[TDD]-ait-skill-template-tdd"
+      target_file: skill/ait/templates/template-tdd-ait-draft.md
+      bundle_sha256: 0bb588fbdd26af43ab4de67b6ef49687e65d204269c8135b4d8a264065577918
+      spec_fingerprint: d61922911867ae33153ad4eb868a9f475f01d0210441b23134ef116d28f3301a
+      before_artifact:
+        state: loaded
+        sha256: aede0dcdec13e00996fee8be7e1f1b4266bfb4107f91631c51743357c93061db
+      receipt:
+        version: v0.4
+        tdd_root: "[TDD]-ait-skill-template-tdd"
+        target_file: skill/ait/templates/template-tdd-ait-draft.md
+        bundle_sha256: 0bb588fbdd26af43ab4de67b6ef49687e65d204269c8135b4d8a264065577918
+        artifact_sha256: 1501bbdc36fcae2e05b3b1c54f04a2ca5145ace0d142627ca0e9f42e53e2e19e
+        generated_at: 2026-12-23T06:52:55.103Z
+        delivery_id: 52ee3a24-c310-4510-8de7-e64ae92d6f56

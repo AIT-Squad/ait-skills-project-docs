@@ -1,8 +1,8 @@
 version: 1
-updated: 2026-10-25T14:17:07.759Z
+updated: 2026-12-23T07:35:18.338Z
 specs:
   - uri: spec:fsd:baseline:[FSD]-ait-skill
-    title: ait-skill Node 迁移功能分解根
+    title: AIT Skill 主入口与分发
     type: fsd
     version: baseline
     chunk_id: "[FSD]-ait-skill"
@@ -82,7 +82,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-asset-codegen-agent
-    title: skill/ait/agents/codegen-generator.md Node 迁移与验收
+    title: skill/ait/agents/codegen-generator.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-asset-codegen-agent"
@@ -90,7 +90,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-asset-contract-tests
-    title: tests/asset-contracts.test.mjs Node 迁移与验收
+    title: tests/asset-contracts.test.mjs
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-asset-contract-tests"
@@ -98,7 +98,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-asset-package-manifest
-    title: package.json Node 迁移与验收
+    title: package.json
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-asset-package-manifest"
@@ -106,7 +106,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-asset-plugin-manifest
-    title: skill/ait/.claude-plugin/plugin.json Node 迁移与验收
+    title: skill/ait/.claude-plugin/plugin.json
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-asset-plugin-manifest"
@@ -114,7 +114,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-asset-readme
-    title: skill/ait/README.md Node 迁移与验收
+    title: skill/ait/README.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-asset-readme"
@@ -122,7 +122,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-asset-resume-subskill
-    title: skill/ait/sub-skills/ait-resume/SKILL.md Node 迁移与验收
+    title: skill/ait/sub-skills/ait-resume/SKILL.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-asset-resume-subskill"
@@ -130,7 +130,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-asset-skill-manifest
-    title: skill/ait/SKILL.md Node 迁移与验收
+    title: skill/ait/SKILL.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-asset-skill-manifest"
@@ -138,7 +138,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-asset-state-subskill
-    title: skill/ait/sub-skills/ait-state/SKILL.md Node 迁移与验收
+    title: skill/ait/sub-skills/ait-state/SKILL.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-asset-state-subskill"
@@ -146,7 +146,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-ref-chunk-parser
-    title: skill/ait/references/chunk-parser.md Node 迁移与验收
+    title: skill/ait/references/chunk-parser.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-ref-chunk-parser"
@@ -154,7 +154,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-ref-chunk-system
-    title: skill/ait/references/chunk-system.md Node 迁移与验收
+    title: skill/ait/references/chunk-system.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-ref-chunk-system"
@@ -162,7 +162,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-ref-index-system
-    title: skill/ait/references/index-system.md Node 迁移与验收
+    title: skill/ait/references/index-system.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-ref-index-system"
@@ -170,7 +170,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-ref-merge-engine
-    title: skill/ait/references/merge-engine.md Node 迁移与验收
+    title: skill/ait/references/merge-engine.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-ref-merge-engine"
@@ -178,7 +178,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-ref-new-model-format
-    title: skill/ait/references/new-model-format.md Node 迁移与验收
+    title: skill/ait/references/new-model-format.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-ref-new-model-format"
@@ -186,7 +186,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-ref-overview
-    title: skill/ait/references/overview.md Node 迁移与验收
+    title: skill/ait/references/overview.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-ref-overview"
@@ -194,7 +194,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-ref-version-manager
-    title: skill/ait/references/version-manager.md Node 迁移与验收
+    title: skill/ait/references/version-manager.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-ref-version-manager"
@@ -202,7 +202,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-runtime-install-tests
-    title: tests/installation.test.mjs 文件级设计
+    title: tests/installation.test.mjs
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-runtime-install-tests"
@@ -234,7 +234,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-template-fsd
-    title: skill/ait/templates/TEMPLATE-FSD-AIT-DRAFT.md Node 迁移与验收
+    title: skill/ait/templates/TEMPLATE-FSD-AIT-DRAFT.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-template-fsd"
@@ -250,7 +250,7 @@ specs:
     metadata:
       source: baseline
   - uri: spec:tdd:baseline:[TDD]-ait-skill-template-tdd
-    title: skill/ait/templates/TEMPLATE-TDD-AIT-DRAFT.md Node 迁移与验收
+    title: skill/ait/templates/TEMPLATE-TDD-AIT-DRAFT.md
     type: tdd
     version: baseline
     chunk_id: "[TDD]-ait-skill-template-tdd"

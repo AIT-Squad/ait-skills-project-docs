@@ -1,0 +1,52 @@
+id: chg-061
+version: v0.4
+type: MODIFY
+target: fsd/[FSD]-ait-skill#[FSD]-ait-skill:distribution
+author: system
+date: 2026-12-23T06:28:56.213Z
+message: fsd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:77ee7b2506f1252dc726776c8954ed374fff0cd612007a147209eb70c0f9a4c4
+base_content: null
+new_content: >-
+  <!-- @id:[FSD]-ait-skill:distribution -->
+
+  ## distribution Skill 资产与 Node 契约
+
+
+  ### 功能描述
+
+
+  交付主 Skill、sub-skills、agent 定义、模板和参考文档，并使每项资产的命令、错误码、Node 版本、wrapper 路径和 codegen 收口说明与项目实装的 ait-core 0.4.3 和能力声明一致。
+
+
+  ### 能力契约
+
+
+  - 主 Skill 使用项目本地 `project-docs/.ait/ait-cli`，首次初始化使用随安装位置解析的 Node 入口。
+
+  - 文档不再要求 Python、pip、`.venv` 或 `python -m ait.cli`；Node.js >=22 和 `ait-core` 包是运行时前提。
+
+  - 主 Skill 与 sub-skills 明确 Node CLI 的 stderr progress、单 JSON stdout、退出码和业务检查字段。
+
+  - /2 的每个具体功能 chunk 单独选择子模块分解或直接实现。当前设计约定一个直接实现职责指向一个普通 TDD，发现既有多目标时按真实图保留并报告。普通根和两类 TEST
+  分别绑定唯一文件，父模块从公开行为独立验收。图查询、模型正文、版本状态、跨平台边界和历史格式有可定位的说明。
+
+  - 正式分发包含 Skill 文档资产和 Node wrapper/安装器，不包含 Python 实现、Python 虚拟环境或旧运行时入口。
+
+  - 旧 Python AIT 项目只支持 Node 单向接管；文档必须明确历史数据保留、wrapper 刷新和 Python 反向读取不保证。
+
+
+  ### 验收与反向要求
+
+
+  资产验收由各自 target_file 的 TDD 负责，Skill 分发测试验证安装、wrapper、命令契约和 codegen 说明的一致性。本 FSD 不实现 ait-core 内部业务，也不直接写 `project-docs`
+  受管目录。
+
+
+  ### 分发与验证
+
+
+  安装资产与源仓同版，保留模板、7 份参考、主入口、两个子技能和隔离生成器。示例实际覆盖完整讨论、按原 ID 增量修改与继承、回执、正式确认和合入。区别真实运行、宿主是否发现、工具是否拦截和模型生成质量。

@@ -1,0 +1,42 @@
+id: chg-057
+version: v0.4
+type: MODIFY
+target: prd/[PRD]-ait-skill#[PRD]-ait-skill:asset_migration
+author: system
+date: 2026-12-23T06:28:01.589Z
+message: prd layer confirm
+base_hash: null
+discussion_usage:
+  mode: receipt
+  receipt_digest: sha256:8a74fe2b48174455f90c094f2e3552dc1c907aecf3bed53c986fa6063a3ee017
+base_content: null
+new_content: >-
+  <!-- @id:[PRD]-ait-skill:asset_migration -->
+
+  ## Skill 资产迁移与 Node 契约对齐
+
+
+  **用户故事:** 作为 ait-skill 使用者，我希望主 Skill、sub-skills、codegen agent、模板和参考文档与 Node 版 AIT 的真实命令和结果契约一致，以便按 `/ait`
+  指令完成规格讨论、代码生成和版本收口时不会触发过时的 Python 语义。
+
+
+  #### 验收标准
+
+
+  1. WHEN 用户读取或触发主 Skill 与 sub-skill THEN 其入口、命令参数、错误码、状态字段和 Node 版本要求 SHALL 与当前 `ait-core` CLI 文档一致。
+
+  2. WHEN 用户执行 codegen 流程 THEN Skill SHALL 依次说明完整交付读取与核验、单文件生成、回执登记与核验、正式确认中的受管验收和合入。正常确认不额外启动独立验收。
+
+  3. WHEN 用户查看或安装 Skill 资产 THEN 正式分发 SHALL 包含主 Skill、sub-skills、agent 定义、模板和参考文档，并 SHALL 排除 Python 实现、Python
+  虚拟环境和旧运行时入口。
+
+  4. WHEN 用户在已有 Python AIT 项目上使用迁移后的 Skill THEN 资产文档 SHALL 明确 Node 单向接管边界、wrapper 刷新方式和不保证 Python 反向读取 Node 扩展数据的限制。
+
+  5. WHEN 资产文档、agent 定义或模板发生变更 THEN 每项变更 SHALL 有唯一文件属主和可执行验收，且不得直接修改 `project-docs` 受管目录绕过 AIT。
+
+
+  6. WHEN 用户在真实宿主启用新版 Skill THEN 系统 SHALL 明确区分发现加载、实际生成、工具拦截和测试各自已完成的证据，不以静态清单验证替代真实运行结果。
+
+  7. WHEN 用户迭代现有项目 THEN Skill SHALL 以原始诉求和完整现行需求比较，沿用原身份替换已改变的条款，允许没有差异的层，依本次可受理目标、已确认来源和真实图选择下层设计、模块验收与文件单测。
+
+  8. WHEN 查询进度、处理测试中断或确认过期 THEN Skill SHALL 区分已保存的逐项结果、本次实际启动和整轮通过，保留独立覆盖并按原入口接续，说明合入及远端发布的实际范围与部分成功。
