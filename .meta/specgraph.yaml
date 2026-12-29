@@ -1,5 +1,5 @@
 version: 1
-updated: 2026-12-23T07:35:18.338Z
+updated: 2026-12-29T12:12:29.941Z
 specs:
   - uri: spec:fsd:baseline:[FSD]-ait-skill
     title: AIT Skill 主入口与分发
@@ -401,7 +401,7 @@ edges:
     rel: derives
     weight: 1
     metadata:
-      source: fsd-declaration
+      source: new-model-cli
   - src: spec:fsd:baseline:[FSD]-ait-skill:TEST
     dst: spec:tdd:baseline:[TDD]-ait-skill-runtime-install-tests
     rel: details

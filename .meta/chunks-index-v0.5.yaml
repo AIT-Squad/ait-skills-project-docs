@@ -1,0 +1,144 @@
+version: 1
+scope: version
+version_name: v0.5
+based_on_hash: null
+status: merged
+chunks:
+  - id: "[PRD]-ait-skill:asset_migration"
+    file: prd/[PRD]-ait-skill
+    heading: Skill 资产迁移与 Node 契约对齐
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c1
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:e702d320c891a7e54ac3a1094e16e8207fc798e0a378d9c3640f49497bfdd4d3
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:distribution"
+    file: fsd/[FSD]-ait-skill
+    heading: distribution Skill 资产与 Node 契约
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:b9c148fa55355d2cc362d320224e3b3bae0faff81db6184a9782e5c712a61805
+    summary: null
+    metadata:
+      {}
+  - id: "[FSD]-ait-skill:TEST"
+    file: fsd/[FSD]-ait-skill
+    heading: TEST ait-skill Node 接管集成验收
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c2
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:3f006b9ae82cc85042adc8f9331421f31ee5f8206b9f6f617bac94760334aa45
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-skill-manifest"
+    file: tdd/[TDD]-ait-skill-asset-skill-manifest
+    heading: skill/ait/SKILL.md
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:0f81f8e3abc521bb7138acdb7f3ec64e5ec69858873174829d459b493e7f1085
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-readme"
+    file: tdd/[TDD]-ait-skill-asset-readme
+    heading: skill/ait/README.md
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:5f3ac9fafcd65a2fd5e1c33b780643ba101fb5acf5cc596eb87036591b55d858
+    summary: null
+    metadata:
+      {}
+  - id: "[TDD]-ait-skill-asset-contract-tests"
+    file: tdd/[TDD]-ait-skill-asset-contract-tests
+    heading: tests/asset-contracts.test.mjs
+    level: 2
+    action: modify
+    state: committed
+    commit_id: c3
+    overrides: null
+    amends: null
+    insert_after: null
+    base_hash: null
+    source_req: null
+    discussion_usage:
+      mode: receipt
+      receipt_digest: sha256:bced7995eea9b50c3ef948512d2a55ddaa4fb2bfb86789fbfde9c9e1c176b7c2
+    summary: null
+    metadata:
+      {}
+commits:
+  - id: c1
+    timestamp: 2026-12-29T09:40:25.689Z
+    message: prd layer confirm
+    chunks:
+      - "[PRD]-ait-skill:asset_migration"
+    req_id: null
+  - id: c2
+    timestamp: 2026-12-29T09:47:20.007Z
+    message: fsd layer confirm
+    chunks:
+      - "[FSD]-ait-skill:distribution"
+      - "[FSD]-ait-skill:TEST"
+    req_id: null
+  - id: c3
+    timestamp: 2026-12-29T09:49:47.083Z
+    message: tdd layer confirm
+    chunks:
+      - "[TDD]-ait-skill-asset-skill-manifest"
+      - "[TDD]-ait-skill-asset-readme"
+      - "[TDD]-ait-skill-asset-contract-tests"
+    req_id: null
+stats:
+  total_chunks: 6
+  by_action:
+    modify: 6
+  by_state:
+    committed: 6
+  tasks_summary:
+    {}

@@ -1,0 +1,298 @@
+version: v0.5
+created_at: 2026-12-29T09:24:34.731Z
+merged_at: 2026-12-29T12:12:29.956Z
+owner: system
+changes:
+  - chg-082
+  - chg-083
+  - chg-084
+  - chg-085
+  - chg-086
+  - chg-087
+dependencies:
+  based_on: v0.4
+  conflicts_with:
+    []
+  merge_after:
+    []
+snapshot: null
+phase: merged
+title: null
+prd_locked: true
+impl_locked: true
+docs_commit: null
+code_base: null
+code_result: da63fbc16ea72e9f6faaed74ef48580e620f2351
+confirmed_plan:
+  operations:
+    - file: prd/[PRD]-ait-skill
+      chunk_id: "[PRD]-ait-skill:asset_migration"
+      action: modify
+      target_id: "[PRD]-ait-skill:asset_migration"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[PRD]-ait-skill:asset_migration -->
+
+        ## Skill 资产迁移与 Node 契约对齐
+
+
+        **用户故事:** 作为 ait-skill 使用者，我希望主 Skill、sub-skills、codegen agent、模板和参考文档与 Node 版 AIT 的真实命令和结果契约一致，以便按 `/ait`
+        指令完成规格讨论、代码生成和版本收口时不会触发过时的 Python 语义。
+
+
+        #### 验收标准
+
+
+        1. WHEN 用户读取或触发主 Skill 与 sub-skill THEN 其入口、命令参数、错误码、状态字段和 Node 版本要求 SHALL 与当前 `ait-core` CLI 文档一致。
+
+        2. WHEN 用户执行 codegen 流程 THEN Skill SHALL 依次说明完整交付读取与核验、单文件生成、回执登记与核验、正式确认中的受管验收和合入。正常确认不额外启动独立验收。
+
+        3. WHEN 用户查看或安装 Skill 资产 THEN 正式分发 SHALL 包含主 Skill、sub-skills、agent 定义、模板和参考文档，并 SHALL 排除 Python 实现、Python
+        虚拟环境和旧运行时入口。
+
+        4. WHEN 用户在已有 Python AIT 项目上使用迁移后的 Skill THEN 资产文档 SHALL 明确 Node 单向接管边界、wrapper 刷新方式和不保证 Python 反向读取 Node
+        扩展数据的限制。
+
+        5. WHEN 资产文档、agent 定义或模板发生变更 THEN 每项变更 SHALL 有唯一文件属主和可执行验收，且不得直接修改 `project-docs` 受管目录绕过 AIT。
+
+
+        6. WHEN 用户在真实宿主启用新版 Skill THEN 系统 SHALL 明确区分发现加载、实际生成、工具拦截和测试各自已完成的证据，不以静态清单验证替代真实运行结果。
+
+        7. WHEN 用户迭代现有项目 THEN Skill SHALL 以原始诉求和完整现行需求比较，沿用原身份替换已改变的条款，允许没有差异的层，依本次可受理目标、已确认来源和真实图选择下层设计、模块验收与文件单测。
+
+        8. WHEN 查询进度、处理测试中断或确认过期 THEN Skill SHALL 区分已保存的逐项结果、本次实际启动和整轮通过，保留独立覆盖并按原入口接续，说明合入及远端发布的实际范围与部分成功。遇到 clone 或
+        push 的认证中止时，按 AIT 返回的仓库和原因区分独立登录、权限、网络、存储和取消。使用用户可控制的本地终端独立运行 auth
+        login，登录后按原授权和相同参数接续。不得通过对话或参数索取秘密，不推断认证成功或将匿名读取当作写权限。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:distribution"
+      action: modify
+      target_id: "[FSD]-ait-skill:distribution"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill:distribution -->
+
+        ## distribution Skill 资产与 Node 契约
+
+
+        ### 功能描述
+
+
+        交付主 Skill、sub-skills、agent 定义、模板和参考文档，并使每项资产的命令、错误码、Node 版本、wrapper 路径和 codegen 收口说明与项目实装的 ait-core 0.4.3
+        和能力声明一致。
+
+
+        ### 能力契约
+
+
+        - 主 Skill 使用项目本地 `project-docs/.ait/ait-cli`，首次初始化使用随安装位置解析的 Node 入口。
+
+        - 文档不再要求 Python、pip、`.venv` 或 `python -m ait.cli`；Node.js >=22 和 `ait-core` 包是运行时前提。
+
+        - 主 Skill 与 sub-skills 明确 Node CLI 的 stderr progress、JSON 命令单 JSON stdout、退出码和业务检查字段。
+
+        - clone 与 push 的凭据由 Git 凭据助手管理。Skill 根据原命令的实际失败仓、阶段、脱敏地址与固定原因处理。缺失、被拒或需选择账户时只在用户本地交互终端独立启动 `ait auth login
+        <repository-url> [--git-username <account>]`，兼容 Windows、macOS、Linux，尚未建项目时用安装目录的 Node 入口。登录默认按实际执行项和最终结果显示
+        `[success]` 或 `[failed]` 与内置失败原因。明确区分 `--format json`
+        和默认文本。终端不可用、旧入口不支持或安全交接无法建立时，给用户脱敏的本地执行指引并等待反馈。禁止在对话、命令参数、环境或文件中收集口令或令牌。
+
+        - 仅在确认登录完成后按原授权、目录、参数和账号接续原操作，分别核对两仓和引用的真实结果。公开可读不代表有写权，权限、网络、校验、保存、回读失败或取消不触发循环索密，不重复准备已成功部分。
+
+        - /2 的每个具体功能 chunk 单独选择子模块分解或直接实现。当前设计约定一个直接实现职责指向一个普通 TDD，发现既有多目标时按真实图保留并报告。普通根和两类 TEST
+        分别绑定唯一文件，父模块从公开行为独立验收。图查询、模型正文、版本状态、跨平台边界和历史格式有可定位的说明。
+
+        - 正式分发包含 Skill 文档资产和 Node wrapper/安装器，不包含 Python 实现、Python 虚拟环境或旧运行时入口。
+
+        - 旧 Python AIT 项目只支持 Node 单向接管；文档必须明确历史数据保留、wrapper 刷新和 Python 反向读取不保证。
+
+
+        ### 验收与反向要求
+
+
+        资产验收由各自 target_file 的 TDD 负责，Skill 分发测试验证安装、wrapper、命令契约和 codegen 说明的一致性。本 FSD 不实现 ait-core 内部业务，也不直接写
+        `project-docs` 受管目录。
+
+
+        ### 分发与验证
+
+
+        安装资产与源仓同版，保留模板、7 份参考、主入口、两个子技能和隔离生成器。示例实际覆盖完整讨论、按原 ID 增量修改与继承、回执、正式确认和合入。区别真实运行、宿主是否发现、工具是否拦截和模型生成质量。
+    - file: fsd/[FSD]-ait-skill
+      chunk_id: "[FSD]-ait-skill:TEST"
+      action: modify
+      target_id: "[FSD]-ait-skill:TEST"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[FSD]-ait-skill:TEST -->
+
+        ## TEST ait-skill Node 接管集成验收
+
+
+        ### 验收范围
+
+
+        在临时项目用当前安装入口和实际模板验证空基线、能力、分层分析及令牌、真实接口审阅、图和唯一制品属主、三类交付及原始字节、回执与漂移、未通过时的合入门禁、逐项正式结果及历史只读。验证后续版本按原 ID
+        更新并从已确认来源取得下层讨论。保留未开版、不可写及已合入边界和只读旧格式覆盖。离线真实安装、备份升级、损坏拒绝、恢复及卸载保持独立。主入口与安装说明须一致覆盖 clone 与 push
+        认证中止、独立终端、安全交接、固定检查原因和按原授权接续。校验静态指引的范围与真实运行证据分开，不从用户获取或向测试提供真实凭据。
+
+
+        ### 反向要求
+
+
+        测试不得依赖 Python AIT CLI 作为被测实现；不得把单纯的文档静态检查当作 Node core 接管闭环；不得修改真实历史项目或远端仓库。
+    - file: tdd/[TDD]-ait-skill-asset-skill-manifest
+      chunk_id: "[TDD]-ait-skill-asset-skill-manifest"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-skill-manifest"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-asset-skill-manifest -->
+        ## skill/ait/SKILL.md
+
+        ```yaml
+        target_file: skill/ait/SKILL.md
+        ```
+
+        ### 文件职责与约束
+
+        保留 name ait、/ait、$ait 和明确 AIT 请求的路由，简明中文。链接所有 7 份参考、两个子技能、三个模板和隔离 agent，按需引导。区分 Node >=22、分发和核心包版本以及项目文档版，从实际技能目录定位首次 bin/ait.cmd 或 bin/ait，项目根优先本地入口，切换须显式刷新。先 init --check、version status --capabilities 与选定版 graph_schema，按项目格式分流，拒绝静默降级。
+
+        说明正常活动版的完整逐层示例。新格式用 --evolution-file，原话和完整现行 PRD 比较，优先 modify，省略保留，允许无差异，阶段结果驱动下一步。用同次令牌文件、实际可写目标、前置状态、测试现状、接口审阅和图绑定。按每个具体功能选择分解或实现，测试不再递归。生产文件和两种直接 TEST 各自生成并签收，模型交付完整正文只读一次。核验 report findings，按图推导清单，version confirm 触发唯一正式验收，合入前查有效确认，独立 acceptance run 另计轮。说明恢复、进度、版本与制品预览回退、发布和 guard 的边界。保持既有授权范围，任何操作都从真实返回继续，不预写连跑全流程脚本，不擅改阶段，不泄露令牌。
+
+        保留本地命令的入口选择。说明 clone 与 push 遇到认证中止时按命令返回的实际仓、阶段、脱敏 URL 和固定原因分流。用已支持该命令的项目入口或尚无项目时的 Skill 绝对入口，在用户可见可控的独立本机终端运行 ait auth login <repository-url> [--git-username <account>]。默认 [success] / [failed] 显示实际检查项与中文原因，--format json 单独返回结果。区分缺失、拒绝、账号、权限、网络、存储和用户取消，不把中间检查或匿名读取当作最终授权。无终端或入口不支持时提供明确手动交接，不模拟终端或用其他工具收集口令、令牌。用户确认完成或安全取得最终成功后，按授权从原目录以相同参数接续原命令并核对实际双仓结果，禁止自动循环。
+
+        ### 实现与验证
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用 UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-asset-readme
+      chunk_id: "[TDD]-ait-skill-asset-readme"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-readme"
+      insert_after: null
+      base_hash: null
+      new_content: >-
+        <!-- @id:[TDD]-ait-skill-asset-readme -->
+
+        ## skill/ait/README.md
+
+
+        ```yaml
+
+        target_file: skill/ait/README.md
+
+        ```
+
+
+        ### 文件职责与约束
+
+
+        说明技能 0.4.0、适配 ait-core 0.4.3 与文档版本独立。保留安装/更新/检查/卸载及备份恢复、兼容入口、旧安装的显式替换、同卷边界、npm 缓存、真实根目录、首次入口与本机 wrapper
+        选择、显式刷新、跨平台按合入版本交接。说明已有安装更新前比较自定义文件。给出现行图驱动正式验收和可用的验证命令入口。说明旧项目单向接管、agent 和宿主 guard
+        约束，保留有效相对链接。区分真实接入、模板流程与测试结果，不写开发机目录。
+
+
+        增加可供用户照做的 clone / push 中止与独立登录示例。使用无凭据的示例仓库地址，Windows 与 macOS、Linux 用户从已安装且支持该命令的真实入口在自己的终端调用 ait auth login
+        <repository-url> [--git-username <account>]，解释 [success]、[failed]、固定原因、最后状态和 --format
+        json。覆盖已有项目、首次获取与旧版不支持的处理。说明凭据仅输入本机隐藏提示，验证成功才保存，区分凭据助手、回读失败、取消、网络及权限，不以公开读取证明推送权限。完成后在原目录按原授权和参数重试原命令并核对双仓结果。
+
+
+        ### 实现与验证
+
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用
+        UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+    - file: tdd/[TDD]-ait-skill-asset-contract-tests
+      chunk_id: "[TDD]-ait-skill-asset-contract-tests"
+      action: modify
+      target_id: "[TDD]-ait-skill-asset-contract-tests"
+      insert_after: null
+      base_hash: null
+      new_content: |-
+        <!-- @id:[TDD]-ait-skill-asset-contract-tests -->
+        ## tests/asset-contracts.test.mjs
+
+        ```yaml
+        target_file: tests/asset-contracts.test.mjs
+        ```
+
+        ### 文件职责与约束
+
+        以 Node 内置 node:test、assert、真实 Skill 的 .cmd 或 POSIX 入口、核心公开 API 和填充后的三个模板验收 0.4.0 分发与 ait-core 0.4.3。保持安装检查只读、相对链接及 frontmatter、明确包与插件版本、真实路径大小写、完整分发资产唯一属主、宿主根与 UTF-8 传参、无活动版和历史结果。源仓沿用 legacy-v019 的既有 TDD 和 details。从运行时读取当前活动版本或基线。
+
+        用测试自有临时小项目走实际 /2 CLI。先查能力，开活动版本，登记用 node 运行绑定文件的共享运行器。以 spec-evolution/1、kind analyze、contentMode model 读取完整讨论，按相同 userRequest 和上下文令牌用 apply 增量写入真实节点/边、属主、TEST 覆盖。PRD 根连唯一根 FSD，一个具体功能连普通 TDD 根。FSD 和 TDD 的 :TEST 各独立绑定自己的测试文件。填充模板的功能 chunk 对外接口有完整行为、参数、返回及错误，启用审阅时按实际契约和每项判据、场景、来源行号完成针对本小项目的审阅。检查实际模型输入、图投影及三个属主的生成包 SHA-256、来源和唯一目标。普通制品先生成，测试通过同一公开实现核对独立行为。保留重新交付拒绝旧令牌、字节变化、report 策略及核验、验收失败阻断合入、修正后正式确认与合入、历史只读和旧令牌拒绝。失败使用临时外部控制条件使受管 TEST 真失败，然后修正该条件用同一确认入口完成。独立验收只用于验证其独立行为，正常确认不预跑。同版再次检查来源、phase、state 和真实旧记录。用后续版本验证完整 PRD、原 ID modify、未改块继承和下层实际来源。保留有效旧边界检查，按真实错误码校准。只用自有临时项目和临时交付目录，按已核实根及前缀清理。不得跳过或伪造业务结果。
+
+        在已有分发资产验收内增加主 Skill 与随附 README 的实际内容检查，两者均需覆盖 clone / push、auth login <repository-url>、--git-username、--format json、[success] 与 [failed]、按内置原因处理、独立本机终端输入与不通过对话或命令传递秘密、确认后在原目录以相同参数接续。检查有意义的操作和安全边界，不绑定整段中文或举例的空格和标点。该静态检查只证明指引覆盖，不能替代核心登录运行证据，不调用真实账户、远端和用户终端，不增设另一套重型场景。
+
+        ### 实现与验证
+
+        本文件随 AIT Skill 0.4.0 交付，适配 ait-core 0.4.3。只更新此目标并保持已有有效行为，文件使用 UTF-8。项目规格和图仅通过受管接口修改。由主编排者登记本次交付并核对整版回执。由分发项目的正式确认执行 npm test，验证真实安装、分发资产与命令行为。生成器不运行版本操作、安装或验收。
+  input_fingerprint: c0fe3bd285264fae344fdcfe11928a4ee3282515b38b95a6fe8783a096bdaeee
+  conflict_policy: use-version
+revert_anchor:
+  docs_ref: v0.5
+  code_result: da63fbc16ea72e9f6faaed74ef48580e620f2351
+historical_anchor_repairs:
+  []
+generation:
+  epoch: 0a4f4cfd-dc6e-4eee-a0b1-91f3980b24d5
+  deliveries:
+    - delivery_id: a00d6f95-7424-4d87-8010-9752ae4dbdac
+      token_digest: 8053d9281fc9036659329bf8e7c7c091f6704c820c425a72e5e22eded5d019bb
+      version: v0.5
+      version_created_at: 2026-12-29T09:24:34.731Z
+      tdd_root: "[TDD]-ait-skill-asset-contract-tests"
+      target_file: tests/asset-contracts.test.mjs
+      bundle_sha256: 1f7bacde72a9c4ff086d5c8f57e38c8363610d39df2a8bd88e910db2be32b210
+      spec_fingerprint: 7ab2b2df313ef4fa3bd83ae0e488e976627dbf5f6b09322a9485077b1c4adf14
+      before_artifact:
+        state: loaded
+        sha256: 3aea7d1f89783c86cf9b934e223e127245e6eff034570b979c1a620a601bf4e7
+      receipt:
+        version: v0.5
+        tdd_root: "[TDD]-ait-skill-asset-contract-tests"
+        target_file: tests/asset-contracts.test.mjs
+        bundle_sha256: 1f7bacde72a9c4ff086d5c8f57e38c8363610d39df2a8bd88e910db2be32b210
+        artifact_sha256: ebea58ab9cb254f996f2776a7ab38e2e1d62995a1f9b5d24b45a168f298d93f1
+        generated_at: 2026-12-29T10:02:31.882Z
+        delivery_id: a00d6f95-7424-4d87-8010-9752ae4dbdac
+    - delivery_id: 53da79d1-8e0a-4e13-9d89-0aea519e0a46
+      token_digest: 1e8687a445363f42fa2277cf4e22a18142cf21c33c37c3ee342d98caa1e1cbdf
+      version: v0.5
+      version_created_at: 2026-12-29T09:24:34.731Z
+      tdd_root: "[TDD]-ait-skill-asset-readme"
+      target_file: skill/ait/readme.md
+      bundle_sha256: 257a0b18851350b06181867cb74863db18f43dab29c3e3a528001f83651c4b51
+      spec_fingerprint: 2aebd3a53a951b673234e02145329f5821fc94f0220c4d92cc4439533e3eb494
+      before_artifact:
+        state: loaded
+        sha256: b43f7879be44eb932875cbfdac82e42216effc28651ebf4c0566c9a16c2683f4
+      receipt:
+        version: v0.5
+        tdd_root: "[TDD]-ait-skill-asset-readme"
+        target_file: skill/ait/readme.md
+        bundle_sha256: 257a0b18851350b06181867cb74863db18f43dab29c3e3a528001f83651c4b51
+        artifact_sha256: ceb8a1acb082fa9ede0af598cd4638c42477a0fb76db6c63299d184a2bf964e6
+        generated_at: 2026-12-29T09:56:20.178Z
+        delivery_id: 53da79d1-8e0a-4e13-9d89-0aea519e0a46
+    - delivery_id: 79d775bd-44c3-4e41-a6b8-256263bb03e8
+      token_digest: 423559b0b81b18a8486692ec8736ca2cad2e049780e2537c0f8eb771c0943369
+      version: v0.5
+      version_created_at: 2026-12-29T09:24:34.731Z
+      tdd_root: "[TDD]-ait-skill-asset-skill-manifest"
+      target_file: skill/ait/skill.md
+      bundle_sha256: d3dd4a8b55217f4026b1f57693cc95a3f759ea157c6395b2d42f4cfaa2284805
+      spec_fingerprint: a14cceefee2c9ccc3810b0733fe67db7a799b37b92148881b85f4450e3a1d0ba
+      before_artifact:
+        state: loaded
+        sha256: f9a44b588cc8eb0aaff1e4e23410625a29f49b1f8d7d74ba2771ed30d76089ff
+      receipt:
+        version: v0.5
+        tdd_root: "[TDD]-ait-skill-asset-skill-manifest"
+        target_file: skill/ait/skill.md
+        bundle_sha256: d3dd4a8b55217f4026b1f57693cc95a3f759ea157c6395b2d42f4cfaa2284805
+        artifact_sha256: 7f914824df61776df84bd3c4e0fc82c45e6bf850d5a0f485e4d300356c337ab9
+        generated_at: 2026-12-29T09:54:21.177Z
+        delivery_id: 79d775bd-44c3-4e41-a6b8-256263bb03e8

@@ -1,0 +1,104 @@
+version: 1
+updated: 2026-12-29T09:49:47.115Z
+specs:
+  - uri: spec:fsd:v0.5:[FSD]-ait-skill:TEST
+    title: TEST ait-skill Node 接管集成验收
+    type: fsd
+    version: v0.5
+    chunk_id: "[FSD]-ait-skill:TEST"
+    file: fsd/[FSD]-ait-skill
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c2
+      fsd_declaration_overrides:
+        {}
+  - uri: spec:fsd:v0.5:[FSD]-ait-skill:distribution
+    title: distribution Skill 资产与 Node 契约
+    type: fsd
+    version: v0.5
+    chunk_id: "[FSD]-ait-skill:distribution"
+    file: fsd/[FSD]-ait-skill
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c2
+      fsd_declaration_overrides:
+        {}
+  - uri: spec:prd:v0.5:[PRD]-ait-skill:asset_migration
+    title: Skill 资产迁移与 Node 契约对齐
+    type: prd
+    version: v0.5
+    chunk_id: "[PRD]-ait-skill:asset_migration"
+    file: prd/[PRD]-ait-skill
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c1
+  - uri: spec:tdd:v0.5:[TDD]-ait-skill-asset-contract-tests
+    title: tests/asset-contracts.test.mjs
+    type: tdd
+    version: v0.5
+    chunk_id: "[TDD]-ait-skill-asset-contract-tests"
+    file: tdd/[TDD]-ait-skill-asset-contract-tests
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c3
+  - uri: spec:tdd:v0.5:[TDD]-ait-skill-asset-readme
+    title: skill/ait/README.md
+    type: tdd
+    version: v0.5
+    chunk_id: "[TDD]-ait-skill-asset-readme"
+    file: tdd/[TDD]-ait-skill-asset-readme
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c3
+  - uri: spec:tdd:v0.5:[TDD]-ait-skill-asset-skill-manifest
+    title: skill/ait/SKILL.md
+    type: tdd
+    version: v0.5
+    chunk_id: "[TDD]-ait-skill-asset-skill-manifest"
+    file: tdd/[TDD]-ait-skill-asset-skill-manifest
+    metadata:
+      source: version
+      state: committed
+      action: modify
+      commit_id: c3
+edges:
+  - src: spec:prd:v0.5:[PRD]-ait-skill:asset_migration
+    dst: spec:fsd:v0.5:[FSD]-ait-skill:distribution
+    rel: derives
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:prd:v0.5:[PRD]-ait-skill:node_runtime
+    dst: spec:fsd:v0.5:[FSD]-ait-skill:runtime
+    rel: derives
+    weight: 1
+    metadata:
+      source: fsd-declaration
+  - src: spec:fsd:v0.5:[FSD]-ait-skill:distribution
+    dst: spec:tdd:v0.5:[TDD]-ait-skill-asset-skill-manifest
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:fsd:v0.5:[FSD]-ait-skill:distribution
+    dst: spec:tdd:v0.5:[TDD]-ait-skill-asset-readme
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
+  - src: spec:fsd:v0.5:[FSD]-ait-skill:TEST
+    dst: spec:tdd:v0.5:[TDD]-ait-skill-asset-contract-tests
+    rel: details
+    weight: 1
+    metadata:
+      source: new-model-cli
